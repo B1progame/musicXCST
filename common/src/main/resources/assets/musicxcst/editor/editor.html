@@ -15,10 +15,8 @@ body.classic{
  --bg:#2b1a10;--panel:#5a3320;--panel2:#45291b;--line:#1c0f09;--well:#2f1d13;--text:#f2ddc4;--faint:#c9a283;--accent:#e0a84a;
  --btn:#8f5c40;--btnhover:#ad7350;--go:#4c6912;--gohover:#638a19;--r:0px;
  --bevel:inset 2px 2px 0 rgba(255,255,255,.55),inset -2px -2px 0 rgba(0,0,0,.4);
- background:repeating-conic-gradient(#2b1a10 0 25%,#331f13 0 50%) 0 0/16px 16px}
-body.classic .card{background:repeating-conic-gradient(#5a3320 0 25%,#4e2d1d 0 50%) 0 0/16px 16px;border-color:#92593c}
+ background:repeating-conic-gradient(#2b1a10 0 25%,#341f13 0 50%) 0 0/24px 24px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--bevel)}
-body.classic .card{border-width:3px}
 button,select,.button{font:inherit;color:#fff;background:var(--btn);border:1px solid var(--line);border-radius:calc(var(--r)*.7);
  padding:7px 12px;cursor:pointer;box-shadow:var(--bevel);display:inline-flex;align-items:center;justify-content:center;gap:7px}
 button:hover,.button:hover{background:var(--btnhover)}
@@ -72,15 +70,67 @@ input[type=text]{font:inherit;color:var(--text);background:var(--well);border:1p
 @media (prefers-reduced-motion:reduce){#spin{animation:none}}
 footer{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;color:var(--faint);padding:0 6px;min-height:19px}
 #note.bad{color:#ff9b8a}#note.good{color:#8fe3a8}
+/* the drawn look: checkered wood, tan text fields with black outlines and orange strokes, inventory slots */
+body.classic{--note:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='10' viewBox='0 0 8 10' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M4 0h1v1h-1z'/%3E%3Cpath fill='%23000' d='M5 0h1v1h-1z'/%3E%3Cpath fill='%23000' d='M4 1h1v1h-1z'/%3E%3Cpath fill='%23000' d='M5 1h1v1h-1z'/%3E%3Cpath fill='%23000' d='M6 1h1v1h-1z'/%3E%3Cpath fill='%23000' d='M4 2h1v1h-1z'/%3E%3Cpath fill='%23000' d='M6 2h1v1h-1z'/%3E%3Cpath fill='%23000' d='M7 2h1v1h-1z'/%3E%3Cpath fill='%23000' d='M4 3h1v1h-1z'/%3E%3Cpath fill='%23000' d='M7 3h1v1h-1z'/%3E%3Cpath fill='%23000' d='M4 4h1v1h-1z'/%3E%3Cpath fill='%23000' d='M4 5h1v1h-1z'/%3E%3Cpath fill='%23000' d='M1 6h1v1h-1z'/%3E%3Cpath fill='%23000' d='M2 6h1v1h-1z'/%3E%3Cpath fill='%23000' d='M3 6h1v1h-1z'/%3E%3Cpath fill='%23000' d='M4 6h1v1h-1z'/%3E%3Cpath fill='%23000' d='M0 7h1v1h-1z'/%3E%3Cpath fill='%23000' d='M1 7h1v1h-1z'/%3E%3Cpath fill='%23000' d='M2 7h1v1h-1z'/%3E%3Cpath fill='%23000' d='M3 7h1v1h-1z'/%3E%3Cpath fill='%23000' d='M4 7h1v1h-1z'/%3E%3Cpath fill='%23000' d='M0 8h1v1h-1z'/%3E%3Cpath fill='%23000' d='M1 8h1v1h-1z'/%3E%3Cpath fill='%23000' d='M2 8h1v1h-1z'/%3E%3Cpath fill='%23000' d='M3 8h1v1h-1z'/%3E%3Cpath fill='%23000' d='M4 8h1v1h-1z'/%3E%3Cpath fill='%23000' d='M1 9h1v1h-1z'/%3E%3Cpath fill='%23000' d='M2 9h1v1h-1z'/%3E%3Cpath fill='%23000' d='M3 9h1v1h-1z'/%3E%3C/svg%3E");--pair:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='10' viewBox='0 0 11 10' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M3 0h1v1h-1z'/%3E%3Cpath fill='%23000' d='M4 0h1v1h-1z'/%3E%3Cpath fill='%23000' d='M5 0h1v1h-1z'/%3E%3Cpath fill='%23000' d='M6 0h1v1h-1z'/%3E%3Cpath fill='%23000' d='M7 0h1v1h-1z'/%3E%3Cpath fill='%23000' d='M8 0h1v1h-1z'/%3E%3Cpath fill='%23000' d='M9 0h1v1h-1z'/%3E%3Cpath fill='%23000' d='M10 0h1v1h-1z'/%3E%3Cpath fill='%23000' d='M3 1h1v1h-1z'/%3E%3Cpath fill='%23000' d='M4 1h1v1h-1z'/%3E%3Cpath fill='%23000' d='M5 1h1v1h-1z'/%3E%3Cpath fill='%23000' d='M6 1h1v1h-1z'/%3E%3Cpath fill='%23000' d='M7 1h1v1h-1z'/%3E%3Cpath fill='%23000' d='M8 1h1v1h-1z'/%3E%3Cpath fill='%23000' d='M9 1h1v1h-1z'/%3E%3Cpath fill='%23000' d='M10 1h1v1h-1z'/%3E%3Cpath fill='%23000' d='M3 2h1v1h-1z'/%3E%3Cpath fill='%23000' d='M10 2h1v1h-1z'/%3E%3Cpath fill='%23000' d='M3 3h1v1h-1z'/%3E%3Cpath fill='%23000' d='M10 3h1v1h-1z'/%3E%3Cpath fill='%23000' d='M3 4h1v1h-1z'/%3E%3Cpath fill='%23000' d='M10 4h1v1h-1z'/%3E%3Cpath fill='%23000' d='M3 5h1v1h-1z'/%3E%3Cpath fill='%23000' d='M10 5h1v1h-1z'/%3E%3Cpath fill='%23000' d='M1 6h1v1h-1z'/%3E%3Cpath fill='%23000' d='M2 6h1v1h-1z'/%3E%3Cpath fill='%23000' d='M3 6h1v1h-1z'/%3E%3Cpath fill='%23000' d='M8 6h1v1h-1z'/%3E%3Cpath fill='%23000' d='M9 6h1v1h-1z'/%3E%3Cpath fill='%23000' d='M10 6h1v1h-1z'/%3E%3Cpath fill='%23000' d='M0 7h1v1h-1z'/%3E%3Cpath fill='%23000' d='M1 7h1v1h-1z'/%3E%3Cpath fill='%23000' d='M2 7h1v1h-1z'/%3E%3Cpath fill='%23000' d='M3 7h1v1h-1z'/%3E%3Cpath fill='%23000' d='M7 7h1v1h-1z'/%3E%3Cpath fill='%23000' d='M8 7h1v1h-1z'/%3E%3Cpath fill='%23000' d='M9 7h1v1h-1z'/%3E%3Cpath fill='%23000' d='M10 7h1v1h-1z'/%3E%3Cpath fill='%23000' d='M0 8h1v1h-1z'/%3E%3Cpath fill='%23000' d='M1 8h1v1h-1z'/%3E%3Cpath fill='%23000' d='M2 8h1v1h-1z'/%3E%3Cpath fill='%23000' d='M3 8h1v1h-1z'/%3E%3Cpath fill='%23000' d='M7 8h1v1h-1z'/%3E%3Cpath fill='%23000' d='M8 8h1v1h-1z'/%3E%3Cpath fill='%23000' d='M9 8h1v1h-1z'/%3E%3Cpath fill='%23000' d='M10 8h1v1h-1z'/%3E%3Cpath fill='%23000' d='M1 9h1v1h-1z'/%3E%3Cpath fill='%23000' d='M2 9h1v1h-1z'/%3E%3Cpath fill='%23000' d='M8 9h1v1h-1z'/%3E%3Cpath fill='%23000' d='M9 9h1v1h-1z'/%3E%3C/svg%3E");--tan:#a89186;--ink:#1c0f09;
+ --scribble:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='7' viewBox='0 0 96 7' shape-rendering='crispEdges'%3E%3Cpath fill='%23c37751' d='M3 0h9v2h-9z'/%3E%3Cpath fill='%23c37751' d='M19 0h2v5h-2z'/%3E%3Cpath fill='%23c37751' d='M28 3h2v2h-2z'/%3E%3Cpath fill='%23c37751' d='M30 1h2v2h-2z'/%3E%3Cpath fill='%23c37751' d='M42 1h11v2h-11z'/%3E%3Cpath fill='%23c37751' d='M61 0h2v2h-2z'/%3E%3Cpath fill='%23c37751' d='M63 2h2v2h-2z'/%3E%3Cpath fill='%23c37751' d='M76 0h7v2h-7z'/%3E%3Cpath fill='%23c37751' d='M89 1h2v4h-2z'/%3E%3C/svg%3E") left top/96px 7px repeat-x,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='7' viewBox='0 0 80 7' shape-rendering='crispEdges'%3E%3Cpath fill='%23c37751' d='M8 5h10v2h-10z'/%3E%3Cpath fill='%23c37751' d='M24 2h2v5h-2z'/%3E%3Cpath fill='%23c37751' d='M36 5h2v2h-2z'/%3E%3Cpath fill='%23c37751' d='M38 3h2v2h-2z'/%3E%3Cpath fill='%23c37751' d='M49 4h8v2h-8z'/%3E%3Cpath fill='%23c37751' d='M68 5h5v2h-5z'/%3E%3Cpath fill='%23c37751' d='M74 1h2v3h-2z'/%3E%3C/svg%3E") left bottom/80px 7px repeat-x;
+ font:700 13px/1.35 Consolas,"Cascadia Mono",ui-monospace,monospace}
+body.classic .card{background:repeating-conic-gradient(#5a3420 0 25%,#412818 0 50%) 0 0/12px 12px;
+ border:6px solid transparent;border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' viewBox='0 0 9 9' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M1 0h7v9h-7z'/%3E%3Cpath fill='%23000' d='M0 1h9v7h-9z'/%3E%3Cpath fill='%23945d41' d='M1 1h7v7h-7z'/%3E%3Cpath fill='%2379665c' d='M3 6h5v2h-5z'/%3E%3Cpath fill='%2379665c' d='M6 3h2v5h-2z'/%3E%3C/svg%3E") 3 / 6px stretch;border-radius:0;box-shadow:none}
+body.classic button,body.classic .button{border:2px solid #000;border-radius:0;text-shadow:1px 1px 0 #2b1a10}
+body.classic button[aria-pressed=true]{background:var(--tan);color:var(--ink);text-shadow:none;border-color:#000;box-shadow:inset 0 0 0 2px #c37751}
+body.classic .go{background:repeating-conic-gradient(#5a7019 0 25%,#4c6912 0 50%) 0 0/10px 10px;border-color:#000;box-shadow:var(--bevel)}
+body.classic .go:hover{filter:brightness(1.18)}
+body.classic header h1,body.classic input[type=text],body.classic select{background:var(--scribble),var(--tan);color:var(--ink);
+ border:3px solid #000;border-radius:0;box-shadow:none;text-shadow:none}
+body.classic header h1{padding:6px 12px;font-size:17px}
+body.classic select{padding:5px 8px}
+body.classic select option{background:var(--tan)}
+body.classic header::before{content:"";flex:none;width:33px;height:30px;background:var(--pair) center/contain no-repeat;image-rendering:pixelated}
+/* the tools sit in inventory slots */
+body.classic .tools.card{background:#c6c6c6;border:4px solid #000;border-image:none;padding:2px;gap:0;grid-auto-rows:auto;align-self:start;max-height:100%}
+body.classic .tools button{height:44px;color:#000;background:#8b8b8b;border:2px solid;border-color:#373737 #fff #fff #373737;box-shadow:none}
+body.classic .tools button:hover{background:#a5a5a5}
+body.classic .tools button[aria-pressed=true]{background:var(--tan);box-shadow:inset 0 0 0 3px #c37751}
+body.classic .tools hr{width:100%;height:6px;border:0;background:#c6c6c6;align-self:center}
+body.classic .view.card{background:repeating-conic-gradient(#2b1a10 0 25%,#25160d 0 50%) 0 0/12px 12px}
+body.classic aside{scrollbar-width:thin;scrollbar-color:#945d41 #25160d;gap:8px}
+body.classic aside section{padding:6px;gap:8px}
+body.classic h2{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--text);font-size:13px;border-bottom:3px solid #000;padding-bottom:3px}
+body.classic h2::after{content:"";flex:none;width:14px;height:17px;background:var(--note) center/contain no-repeat}
+body.classic .swatches{gap:3px}
+body.classic .swatches button{border:2px solid #000;box-shadow:none;text-shadow:none;background:var(--c)}
+body.classic .swatches button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px #000,0 0 0 4px #c37751;position:relative}
+body.classic input[type=color]{border:3px solid #000;border-radius:0;padding:0;background:var(--tan)}
+body.classic input[type=color]::-webkit-color-swatch-wrapper{padding:2px}
+body.classic input[type=color]::-webkit-color-swatch{border:0;border-radius:0}
+body.classic input[type=range]{-webkit-appearance:none;appearance:none;background:none;height:20px}
+body.classic input[type=range]::-webkit-slider-runnable-track{height:10px;background:#8b8b8b;border:2px solid #000}
+body.classic input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:20px;margin-top:-7px;background:var(--tan);border:2px solid #000;box-shadow:inset 2px 2px 0 #d9c4b6,inset -2px -2px 0 #c37751}
+body.classic input[type=range]::-moz-range-track{height:6px;background:#8b8b8b;border:2px solid #000}
+body.classic input[type=range]::-moz-range-thumb{width:8px;height:16px;border-radius:0;background:var(--tan);border:2px solid #000}
+body.classic .looks button{background:#8b8b8b;border:2px solid;border-color:#373737 #fff #fff #373737;box-shadow:none;color:#000;text-shadow:none}
+body.classic .looks button[aria-pressed=true]{background:var(--tan);box-shadow:inset 0 0 0 3px #c37751}
+body.classic footer{align-items:center}
+body.classic #spin,body.classic .gloss{width:164px;height:164px}
+body.classic .turn{padding:0}
+body.classic #note::before{content:"";display:inline-block;width:11px;height:14px;margin-right:8px;vertical-align:-2px;background:var(--note) center/contain no-repeat}
+body.classic #note.bad{color:#ff9b8a}body.classic #note.good{color:#8fe3a8}
+.row .sign{min-width:0;color:inherit}
+body.classic .sign{display:none}
+body.classic #mirror svg.px{width:12px;height:12px;margin:0 auto}
+svg.px{display:none;width:24px;height:24px;fill:currentColor;stroke:none;shape-rendering:crispEdges}
+body.classic svg.line{display:none}
+body.classic svg.px{display:block}
 @media (max-width:900px){
  body{height:auto;overflow:auto;grid-template:auto auto 70vh auto auto/minmax(0,1fr)}
  header{flex-wrap:wrap}
  .tools{grid-auto-flow:column;grid-auto-columns:44px;grid-template-columns:none}
  .tools hr{display:none}
+ body.classic .tools.card{max-height:none}
 }
 </style>
 </head>
-<body class="modern">
+<body class="classic">
 <header class="card">
  <h1 id="name">Disc art</h1>
  <select id="size" aria-label="Picture size" title="Picture size"></select>
@@ -88,7 +138,7 @@ footer{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;colo
  <button id="redo" title="Redo (Ctrl+Y)"></button>
  <label class="button" title="Add a picture (you can also drop or paste one)">Add picture<input type="file" id="file" accept="image/*" hidden></label>
  <button id="save" title="Save a copy as PNG">Download</button>
- <button id="theme" title="Switch between the two designs">Original</button>
+ <button id="theme" title="Switch between the two designs">Modern</button>
  <button id="done" class="go">Put on disc</button>
 </header>
 <nav class="tools card" id="tools" aria-label="Tools"></nav>
@@ -150,7 +200,26 @@ const ICONS={
  text:'<path d="M5 7V5h14v2M12 5v14M9 19h6"/>',
  move:'<path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/>',
  undo:'<path d="M9 7L4 12l5 5M4 12h11a5 5 0 010 10"/>',redo:'<path d="M15 7l5 5-5 5M20 12H9a5 5 0 000 10"/>'};
-const icon=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+/* the same icons as 12 by 12 pixel drawings */
+const PIXELS={
+ brush:'..........XX,.........XXX,........XXX.,.......XXX..,......XXX...,....XXXX....,...X.XX.....,..XXX.......,.XXXXX......,.XXXXX......,XXXXX.......,XXX.........',
+ eraser:'............,......XX....,.....XXXX...,....XXXXXX..,...XXXXXXXX.,..X.XXXXXXXX,.X...XXXXXX.,X.....XXXX..,X......XX...,.X....X.....,..XXXX......,XXXXXXXXXXXX',
+ fill:'....X.......,.....X......,....XXX.....,...XXXXX....,..XXXXXXX...,.XXXXXXXXX..,XXXXXXXXXXX.,.XXXXXXXXX.X,..XXXXXXX..X,...XXXXX..XX,....XXX...XX,.....X......',
+ pick:'.........XXX,........XXXX,......X.XXXX,.......XXXX.,......XXXX..,.....X.XX...,....X...X...,...X...X....,..X...X.....,.X...X......,.X..X.......,X.XX........',
+ line:'.........XXX,.........XXX,........XXXX,.......XX...,......XX....,.....XX.....,....XX......,...XX.......,XXXX........,XXX.........,XXX.........,............',
+ rect:'............,XXXXXXXXXXXX,XXXXXXXXXXXX,XX........XX,XX........XX,XX........XX,XX........XX,XX........XX,XX........XX,XXXXXXXXXXXX,XXXXXXXXXXXX,............',
+ ellipse:'....XXXX....,..XXXXXXXX..,.XXX....XXX.,.XX......XX.,XX........XX,XX........XX,XX........XX,XX........XX,.XX......XX.,.XXX....XXX.,..XXXXXXXX..,....XXXX....',
+ text:'XXXXXXXXXXXX,XXXXXXXXXXXX,XX...XX...XX,.....XX.....,.....XX.....,.....XX.....,.....XX.....,.....XX.....,.....XX.....,.....XX.....,...XXXXXX...,...XXXXXX...',
+ move:'.....XX.....,....XXXX....,...XXXXXX...,.....XX.....,..X..XX..X..,.XXXXXXXXXX.,.XXXXXXXXXX.,..X..XX..X..,.....XX.....,...XXXXXX...,....XXXX....,.....XX.....',
+ undo:'............,...X........,..XX........,.XXXXXXXX...,XXXXXXXXXX..,.XXXXXXXXXX.,..XX.....XXX,...X......XX,..........XX,.........XXX,.....XXXXXX.,.....XXXXX..',
+ redo:'............,........X...,........XX..,...XXXXXXXX.,..XXXXXXXXXX,.XXXXXXXXXX.,XXX.....XX..,XX......X...,XX..........,XXX.........,.XXXXXX.....,..XXXXX.....',
+ x:'............,............,............,..X......X..,.XX......XX.,XXXXXXXXXXXX,XXXXXXXXXXXX,.XX......XX.,..X......X..,............,............,............',
+ y:'.....XX.....,....XXXX....,...XXXXXX...,.....XX.....,.....XX.....,.....XX.....,.....XX.....,.....XX.....,.....XX.....,...XXXXXX...,....XXXX....,.....XX.....',
+ xy:'.....XX.....,.....XX.....,.....XX.....,.....XX.....,.....XX.....,XXXXXXXXXXXX,XXXXXXXXXXXX,.....XX.....,.....XX.....,.....XX.....,.....XX.....,.....XX.....',
+ '8':'.....XX.....,.X...XX...X.,..X..XX..X..,...X.XX.X...,....XXXX....,XXXXXXXXXXXX,XXXXXXXXXXXX,....XXXX....,...X.XX.X...,..X..XX..X..,.X...XX...X.,.....XX.....'};
+const runs=n=>PIXELS[n].split(',').flatMap((row,y)=>[...row.matchAll(/X+/g)].map(m=>`M${m.index} ${y}h${m[0].length}v1h-${m[0].length}z`)).join('');
+const pixels=n=>`<svg class="px" viewBox="0 0 12 12" aria-hidden="true"><path d="${runs(n)}"/></svg>`;
+const icon=n=>`<svg class="line" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`+pixels(n);
 const TOOLS=[['brush','Brush','B'],['eraser','Eraser','E'],['fill','Fill','F'],['pick','Pick a colour','I'],null,['line','Line','L'],['rect','Rectangle','R'],['ellipse','Circle','O'],['text','Words','T'],null,['move','Move the picture','V']];
 
 let color='#3b73d8',tool='brush',look=2,recent=[],undo=[],redo=[],grid=false,zoom=1,panX=0,panY=0,fit=500;
@@ -163,6 +232,8 @@ for(const t of TOOLS){
  b.onclick=()=>setTool(t[0]);$('tools').append(b);
 }
 $('undo').innerHTML=icon('undo');$('redo').innerHTML=icon('redo');
+/* the mirror signs are letters in the modern look and drawings in the other */
+for(const b of $('mirror').children)if(PIXELS[b.dataset.v]){b.innerHTML=`<span class="sign">${b.textContent}</span>`+pixels(b.dataset.v)}
 function setTool(t){
  if(t==='move'){liftArt();return}
  commitFloating();tool=t;
@@ -315,7 +386,7 @@ $('grid').onclick=e=>{grid=!grid;e.target.setAttribute('aria-pressed',grid);over
 view.addEventListener('wheel',e=>{
  if(e.target.closest('.floating'))return;e.preventDefault();const r=view.getBoundingClientRect();
  if(floating&&!e.ctrlKey){$('fscale').value=+$('fscale').value*(e.deltaY<0?1.06:1/1.06);drawFloating();return}
- setZoom(zoom*(e.deltaY<0?1.2:1/1.2),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+ setZoom(zoom*(e.deltaY<0?1.2:1/1.2),e.clientX-r.left-view.clientLeft,e.clientY-r.top-view.clientTop)},{passive:false});
 new ResizeObserver(()=>layout()).observe(view);
 
 function overlay(){

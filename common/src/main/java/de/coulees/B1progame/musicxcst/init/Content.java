@@ -3,6 +3,9 @@ package de.coulees.B1progame.musicxcst.init;
 import de.coulees.B1progame.musicxcst.Musicxcst;
 import de.coulees.B1progame.musicxcst.Platform;
 import de.coulees.B1progame.musicxcst.block.CdWriterBlock;
+import de.coulees.B1progame.musicxcst.block.SpeakerBlock;
+import de.coulees.B1progame.musicxcst.block.entity.SpeakerBlockEntity;
+import de.coulees.B1progame.musicxcst.item.SpeakerItem;
 import de.coulees.B1progame.musicxcst.block.entity.CdWriterBlockEntity;
 import de.coulees.B1progame.musicxcst.item.BlueprintCdItem;
 import de.coulees.B1progame.musicxcst.menu.CdWriterMenu;
@@ -25,6 +28,9 @@ public final class Content {
     public static Block CD_WRITER;
     public static Item BLUEPRINT_CD;
     public static Item CD_WRITER_ITEM;
+    public static Block SPEAKER;
+    public static Item SPEAKER_ITEM;
+    public static BlockEntityType<SpeakerBlockEntity> SPEAKER_ENTITY;
     public static BlockEntityType<CdWriterBlockEntity> CD_WRITER_ENTITY;
     public static MenuType<CdWriterMenu> CD_WRITER_MENU;
 
@@ -40,6 +46,9 @@ public final class Content {
         ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, Musicxcst.id("cd_writer"));
         CD_WRITER = platform.register(BuiltInRegistries.BLOCK, key.identifier(),
                 new CdWriterBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.JUKEBOX).noOcclusion().setId(key)));
+        ResourceKey<Block> speaker = ResourceKey.create(Registries.BLOCK, Musicxcst.id("speaker"));
+        SPEAKER = platform.register(BuiltInRegistries.BLOCK, speaker.identifier(),
+                new SpeakerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.JUKEBOX).strength(0.8F).noOcclusion().setId(speaker)));
     }
 
     public static void items(Platform platform) {
@@ -50,11 +59,16 @@ public final class Content {
         ResourceKey<Item> writer = ResourceKey.create(Registries.ITEM, Musicxcst.id("cd_writer"));
         CD_WRITER_ITEM = platform.register(BuiltInRegistries.ITEM, writer.identifier(),
                 new BlockItem(CD_WRITER, new Item.Properties().setId(writer)));
+        ResourceKey<Item> speaker = ResourceKey.create(Registries.ITEM, Musicxcst.id("speaker"));
+        SPEAKER_ITEM = platform.register(BuiltInRegistries.ITEM, speaker.identifier(),
+                new SpeakerItem(SPEAKER, new Item.Properties().setId(speaker).stacksTo(1)));
     }
 
     public static void blockEntities(Platform platform) {
         CD_WRITER_ENTITY = platform.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Musicxcst.id("cd_writer"),
                 platform.blockEntityType(CdWriterBlockEntity::new, CD_WRITER));
+        SPEAKER_ENTITY = platform.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Musicxcst.id("speaker"),
+                platform.blockEntityType(SpeakerBlockEntity::new, SPEAKER));
     }
 
     public static void menus(Platform platform) {

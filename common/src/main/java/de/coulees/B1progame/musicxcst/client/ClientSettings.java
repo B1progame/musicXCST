@@ -64,6 +64,26 @@ public final class ClientSettings {
         set("uiStyle", modern() ? "original" : "modern");
     }
 
+    /** Minecraft's own popup at the top right, or the mod's card that stays in the corner while a song plays. */
+    public enum PopupStyle { TOAST, CARD }
+
+    public static PopupStyle popupStyle() {
+        return "card".equals(get("popupStyle", "toast")) ? PopupStyle.CARD : PopupStyle.TOAST;
+    }
+
+    public static void togglePopupStyle() {
+        set("popupStyle", popupStyle() == PopupStyle.CARD ? "toast" : "card");
+    }
+
+    /** Whether the now playing popup shows the song's progress bar. */
+    public static boolean popupBar() {
+        return !"off".equals(get("popupBar", "on"));
+    }
+
+    public static void togglePopupBar() {
+        set("popupBar", popupBar() ? "off" : "on");
+    }
+
     public static NowPlaying nowPlaying() {
         try {
             return NowPlaying.valueOf(get("nowPlaying", "CARD"));

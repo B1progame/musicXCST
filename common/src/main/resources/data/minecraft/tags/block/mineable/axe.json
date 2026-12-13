@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "musicxcst:cd_writer"
+    "musicxcst:cd_writer",
+    "musicxcst:speaker"
   ]
 }

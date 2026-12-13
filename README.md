@@ -23,9 +23,16 @@ Server and every player need the mod. Players without it can still join, they ju
 3. Optionally drop a picture on the screen, or open the web editor (the **WEB** button) to draw the disc in your browser (16 to 2048 px, any colour). Without a picture, the song's cover art is used. Choose how the disc looks: a 16 px vinyl, a 32 px vinyl, or a picture disc. Erased parts of a picture disc are see-through.
 4. Press **Write**, take the disc and put it in a jukebox.
 
-Sneak and use a jukebox to open its player: song, time, equalizer, volume and looping. While a song plays, a small player shows in the corner; switch it between card, line and off there.
+Sneak and use a jukebox to open its player: song, time, equalizer, volume and looping. When a song starts, a "now playing" popup slides in at the top right, like Minecraft's music popup. In the settings you can use a card that stays in the corner instead.
 
-The screens use a hand drawn wooden design. The button above them switches to a modern one.
+### Portable speaker
+
+Craft it from a note block, planks and iron. Click a written disc onto it in your inventory (or hold the disc in the other hand and use it). It plays while you carry it, while it lies on the floor and while it stands as a block.
+
+* Right click a placed speaker with an empty hand to take the disc out; sneak and right click to pick the speaker up.
+* In the hand, right click switches it on and off, sneak and right click takes the disc out.
+
+The screens use a hand drawn wooden design. The button above them switches to a modern one. The popup, its progress bar and the design can also be set from the mod list (NeoForge: Config; Fabric: Mod Menu).
 
 ## FFmpeg
 

@@ -80,9 +80,36 @@ public final class Packets {
         }
     }
 
+    /** Server to client: a speaker was picked up, dropped or placed; its song goes on from the new spot. */
+    public record Move(BlockPos from, int fromEntity, BlockPos pos, int entity) implements CustomPacketPayload {
+        public static final Type<Move> TYPE = id("move");
+        public static final StreamCodec<RegistryFriendlyByteBuf, Move> CODEC = codec((p, b) -> {
+            b.writeBlockPos(p.from);
+            b.writeInt(p.fromEntity);
+            b.writeBlockPos(p.pos);
+            b.writeInt(p.entity);
+        }, b -> new Move(b.readBlockPos(), b.readInt(), b.readBlockPos(), b.readInt()));
+
+        @Override
+        public Type<Move> type() {
+            return TYPE;
+        }
+    }
+
     /** Server to client: a jukebox near you plays this. */
     public record Play(BlockPos pos, String name, String hash, long size, long elapsedMillis,
-                       int radius, boolean looping, int volume, String artHash, long durationMillis) implements CustomPacketPayload {
+                       int radius, boolean looping, int volume, String artHash, long durationMillis, int entity) implements CustomPacketPayload {
+        /** A jukebox or a placed speaker: the sound stays at the block. */
+        public Play(BlockPos pos, String name, String hash, long size, long elapsedMillis, int radius, boolean looping,
+                    int volume, String artHash, long durationMillis) {
+            this(pos, name, hash, size, elapsedMillis, radius, looping, volume, artHash, durationMillis, -1);
+        }
+
+        /** The same, heard from an entity that carries the speaker; -1 for the block. */
+        public Play from(int entityId) {
+            return new Play(pos, name, hash, size, elapsedMillis, radius, looping, volume, artHash, durationMillis, entityId);
+        }
+
         public static final Type<Play> TYPE = id("play");
         public static final StreamCodec<RegistryFriendlyByteBuf, Play> CODEC = codec((p, b) -> {
             b.writeBlockPos(p.pos);
@@ -95,8 +122,9 @@ public final class Packets {
             b.writeVarInt(p.volume);
             b.writeUtf(p.artHash, 64);
             b.writeVarLong(p.durationMillis);
+            b.writeInt(p.entity);
         }, b -> new Play(b.readBlockPos(), b.readUtf(64), b.readUtf(64), b.readVarLong(), b.readVarLong(),
-                b.readVarInt(), b.readBoolean(), b.readVarInt(), b.readUtf(64), b.readVarLong()));
+                b.readVarInt(), b.readBoolean(), b.readVarInt(), b.readUtf(64), b.readVarLong(), b.readInt()));
 
         @Override
         public Type<Play> type() {
@@ -104,10 +132,17 @@ public final class Packets {
         }
     }
 
-    public record Stop(BlockPos pos) implements CustomPacketPayload {
+    public record Stop(BlockPos pos, int entity) implements CustomPacketPayload {
+        public Stop(BlockPos pos) {
+            this(pos, -1);
+        }
+
         public static final Type<Stop> TYPE = id("stop");
         public static final StreamCodec<RegistryFriendlyByteBuf, Stop> CODEC = codec(
-                (p, b) -> b.writeBlockPos(p.pos), b -> new Stop(b.readBlockPos()));
+                (p, b) -> {
+                    b.writeBlockPos(p.pos);
+                    b.writeInt(p.entity);
+                }, b -> new Stop(b.readBlockPos(), b.readInt()));
 
         @Override
         public Type<Stop> type() {
@@ -244,6 +279,7 @@ public final class Packets {
             new Entry<>(FileChunk.TYPE, FileChunk.CODEC),
             new Entry<>(FileAck.TYPE, FileAck.CODEC),
             new Entry<>(Play.TYPE, Play.CODEC),
+            new Entry<>(Move.TYPE, Move.CODEC),
             new Entry<>(Stop.TYPE, Stop.CODEC),
             new Entry<>(JukeboxState.TYPE, JukeboxState.CODEC),
             new Entry<>(WriteResult.TYPE, WriteResult.CODEC),

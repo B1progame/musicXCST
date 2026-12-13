@@ -48,6 +48,7 @@ public final class MusicxcstNeoForge implements Platform {
             if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
                 event.accept(Content.BLUEPRINT_CD);
                 event.accept(Content.CD_WRITER_ITEM);
+                event.accept(Content.SPEAKER_ITEM);
             }
         });
         NeoForge.EVENT_BUS.addListener(RegisterCommandsEvent.class, event -> MusicCommands.register(event.getDispatcher()));

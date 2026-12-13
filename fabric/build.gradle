@@ -1,9 +1,14 @@
 apply plugin: 'net.fabricmc.fabric-loom'
 
+repositories {
+    maven { url = 'https://maven.terraformersmc.com/releases' }
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${rootProject.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_version}"
     implementation "com.geckolib:geckolib-fabric-${rootProject.minecraft_version}:${rootProject.geckolib_version}"
     include implementation('org.tukaani:xz:1.10')
+    compileOnly "com.terraformersmc:modmenu:${rootProject.modmenu_version}"
 }

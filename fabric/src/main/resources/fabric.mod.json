@@ -17,6 +17,9 @@
     ],
     "client": [
       "de.coulees.B1progame.musicxcst.fabric.MusicxcstFabricClient"
+    ],
+    "modmenu": [
+      "de.coulees.B1progame.musicxcst.fabric.ModMenuIntegration"
     ]
   },
   "mixins": [

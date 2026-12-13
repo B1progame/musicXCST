@@ -38,6 +38,7 @@ public final class MusicServer {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
 
     private final Jukeboxes jukeboxes = new Jukeboxes(this);
+    private final Speakers speakers = new Speakers(this);
     private final Transfers transfers = new Transfers();
     private MinecraftServer server;
     private CstMusicConfig config = new CstMusicConfig();
@@ -46,6 +47,10 @@ public final class MusicServer {
     private Path data;
     private Path imports;
     private Path songs;
+
+    public Speakers speakers() {
+        return speakers;
+    }
 
     public Jukeboxes jukeboxes() {
         return jukeboxes;
@@ -81,6 +86,7 @@ public final class MusicServer {
     }
 
     public void stopping() {
+        speakers.clear();
         server = null;
         transfers.clear();
     }
@@ -92,12 +98,14 @@ public final class MusicServer {
         transfers.tick(server.getPlayerList()::getPlayer, config.transferBytesPerSecond);
         if (server.getTickCount() % 10 == 0) {
             jukeboxes.tick(server);
+            speakers.tick(server);
         }
     }
 
     public void disconnected(ServerPlayer player) {
         transfers.forget(player.getUUID());
         jukeboxes.forget(player.getUUID());
+        speakers.forget(player.getUUID());
     }
 
     /** Every message from a client arrives here. */

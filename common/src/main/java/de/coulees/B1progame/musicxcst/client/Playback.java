@@ -17,6 +17,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.valueproviders.ConstantFloat;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 import java.io.IOException;
@@ -34,19 +35,40 @@ public final class Playback {
     /** Enough to start playing while the rest is still arriving. */
     private static final long START_BYTES = 96 * 1024;
 
-    private static final Map<BlockPos, Track> TRACKS = new HashMap<>();
+    /** A block, or with {@code entity} >= 0 whoever carries a speaker (or the dropped item itself). */
+    private record Source(BlockPos pos, int entity) {
+        static Source block(BlockPos pos) {
+            return new Source(pos, -1);
+        }
+    }
+
+    private static final Map<Source, Track> TRACKS = new HashMap<>();
     private static final Map<Identifier, Track> STREAMS = new HashMap<>();
     private static int nextStream;
     private static volatile long pausedAt;
     private static volatile long pausedTotal;
 
     private static final class Track {
-        private final Packets.Play play;
+        private Packets.Play play;
         private volatile long startedAt;
         private volatile Levels levels;
         private boolean looping;
         private int volume;
         private Instance instance;
+
+        private Source source() {
+            return new Source(play.entity() < 0 ? play.pos() : BlockPos.ZERO, play.entity());
+        }
+
+        private Vec3 center() {
+            if (play.entity() >= 0 && Minecraft.getInstance().level != null) {
+                Entity entity = Minecraft.getInstance().level.getEntity(play.entity());
+                if (entity != null) {
+                    return entity.position().add(0, entity.getBbHeight() * 0.6, 0);
+                }
+            }
+            return Vec3.atCenterOf(play.pos());
+        }
 
         private Track(Packets.Play play) {
             this.play = play;
@@ -60,8 +82,9 @@ public final class Playback {
     }
 
     static void play(Packets.Play play) {
-        stop(play.pos());
-        TRACKS.put(play.pos(), new Track(play));
+        Track added = new Track(play);
+        stop(added.source());
+        TRACKS.put(added.source(), added);
         Downloads.request(Packets.AUDIO, play.hash(), play.size());
         if (!play.artHash().isEmpty()) {
             Downloads.request(Packets.ART, play.artHash(), -1);
@@ -69,8 +92,24 @@ public final class Playback {
         tick();
     }
 
-    static void stop(BlockPos pos) {
-        Track track = TRACKS.remove(pos);
+    /** The same sound carries on from somewhere else, without starting again. */
+    static void move(Packets.Move move) {
+        Track track = TRACKS.remove(new Source(move.fromEntity() < 0 ? move.from() : BlockPos.ZERO, move.fromEntity()));
+        if (track != null) {
+            Packets.Play play = track.play;
+            track.play = new Packets.Play(move.pos(), play.name(), play.hash(), play.size(), play.elapsedMillis(),
+                    play.radius(), play.looping(), play.volume(), play.artHash(), play.durationMillis(), move.entity());
+            stop(track.source());
+            TRACKS.put(track.source(), track);
+        }
+    }
+
+    static void stop(BlockPos pos, int entity) {
+        stop(new Source(entity < 0 ? pos : BlockPos.ZERO, entity));
+    }
+
+    private static void stop(Source source) {
+        Track track = TRACKS.remove(source);
         if (track != null && track.instance != null) {
             Minecraft.getInstance().getSoundManager().stop(track.instance);
         }
@@ -78,7 +117,7 @@ public final class Playback {
 
     /** A change from the server, or from the player's own slider, which must be heard at once. */
     public static void update(BlockPos pos, boolean looping, int volume) {
-        Track track = TRACKS.get(pos);
+        Track track = TRACKS.get(Source.block(pos));
         if (track != null) {
             track.looping = looping;
             track.volume = volume;
@@ -92,7 +131,10 @@ public final class Playback {
 
     /** What this jukebox plays, or null. */
     public static Now now(BlockPos pos) {
-        Track track = TRACKS.get(pos);
+        return now(TRACKS.get(Source.block(pos)));
+    }
+
+    private static Now now(Track track) {
         if (track == null) {
             return null;
         }
@@ -100,7 +142,7 @@ public final class Playback {
         long duration = track.play.durationMillis();
         long shown = duration <= 0 ? played : track.looping ? played % duration : Math.min(played, duration);
         Levels levels = track.levels;
-        return new Now(pos, track.play.name(), track.play.artHash(), Math.max(0, shown), duration, track.looping,
+        return new Now(track.play.pos(), track.play.name(), track.play.artHash(), Math.max(0, shown), duration, track.looping,
                 track.volume, levels == null ? new float[Levels.BANDS] : levels.at(played));
     }
 
@@ -109,14 +151,14 @@ public final class Playback {
         Track closest = null;
         double best = Double.MAX_VALUE;
         for (Track track : TRACKS.values()) {
-            double distance = from.distanceToSqr(Vec3.atCenterOf(track.play.pos()));
+            double distance = from.distanceToSqr(track.center());
             double range = Math.max(16, track.play.radius());
             if (track.instance != null && distance < best && distance <= range * range) {
                 best = distance;
                 closest = track;
             }
         }
-        return closest == null ? null : now(closest.play.pos());
+        return now(closest);
     }
 
     /** Milliseconds that stand still while a singleplayer game is paused, as the sound does. */
@@ -137,13 +179,13 @@ public final class Playback {
     }
 
     public static void clear() {
-        TRACKS.keySet().stream().toList().forEach(Playback::stop);
+        TRACKS.keySet().stream().toList().forEach(source -> stop(source));
         STREAMS.clear();
     }
 
     /** The song title to show above a jukebox, or null. */
     public static String title(BlockPos pos) {
-        Track track = TRACKS.get(pos);
+        Track track = TRACKS.get(Source.block(pos));
         return track == null ? null : track.play.name();
     }
 
@@ -211,9 +253,7 @@ public final class Playback {
             int number = nextStream++;
             this.stream = Musicxcst.id("stream/" + number);
             STREAMS.put(Musicxcst.id("sounds/stream/" + number + ".ogg"), track);
-            this.x = track.play.pos().getX() + 0.5;
-            this.y = track.play.pos().getY() + 0.5;
-            this.z = track.play.pos().getZ() + 0.5;
+            follow();
             this.looping = track.looping;
             this.volume = track.volume / 100.0F;
             this.pitch = 1.0F;
@@ -235,12 +275,20 @@ public final class Playback {
 
         @Override
         public boolean isStopped() {
-            return TRACKS.get(track.play.pos()) != track;
+            return TRACKS.get(track.source()) != track;
         }
 
         @Override
         public void tick() {
             this.volume = track.volume / 100.0F;
+            follow();
+        }
+
+        private void follow() {
+            Vec3 center = track.center();
+            this.x = center.x;
+            this.y = center.y;
+            this.z = center.z;
         }
     }
 }

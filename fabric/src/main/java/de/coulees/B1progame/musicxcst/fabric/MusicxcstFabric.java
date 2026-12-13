@@ -49,6 +49,7 @@ public final class MusicxcstFabric implements ModInitializer, Platform {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(entries -> {
             entries.accept(Content.BLUEPRINT_CD);
             entries.accept(Content.CD_WRITER_ITEM);
+            entries.accept(Content.SPEAKER_ITEM);
         });
         CommandRegistrationCallback.EVENT.register((dispatcher, context, environment) -> MusicCommands.register(dispatcher));
         ServerLifecycleEvents.SERVER_STARTED.register(Musicxcst.SERVER::started);

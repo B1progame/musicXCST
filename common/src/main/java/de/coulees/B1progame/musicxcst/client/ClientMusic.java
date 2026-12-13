@@ -1,5 +1,6 @@
 package de.coulees.B1progame.musicxcst.client;
 
+import de.coulees.B1progame.musicxcst.client.render.NowPlayingToast;
 import de.coulees.B1progame.musicxcst.client.screen.CdWriterScreen;
 import de.coulees.B1progame.musicxcst.client.screen.JukeboxScreen;
 import de.coulees.B1progame.musicxcst.net.Packets;
@@ -39,7 +40,8 @@ public final class ClientMusic {
         Minecraft minecraft = Minecraft.getInstance();
         switch (payload) {
             case Packets.Play play -> Playback.play(play);
-            case Packets.Stop stop -> Playback.stop(stop.pos());
+            case Packets.Stop stop -> Playback.stop(stop.pos(), stop.entity());
+            case Packets.Move move -> Playback.move(move);
             case Packets.JukeboxState state -> {
                 if (!(minecraft.gui.screen() instanceof JukeboxScreen open && open.editing(state.pos()))) {
                     Playback.update(state.pos(), state.looping(), state.volume());
@@ -76,6 +78,7 @@ public final class ClientMusic {
     public static void tick() {
         Playback.tick();
         Uploads.tick();
+        NowPlayingToast.tick();
     }
 
     public static void disconnected() {

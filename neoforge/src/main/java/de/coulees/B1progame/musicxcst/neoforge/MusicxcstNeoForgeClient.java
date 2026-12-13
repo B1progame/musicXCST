@@ -13,7 +13,10 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
+import de.coulees.B1progame.musicxcst.client.screen.SettingsScreen;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
@@ -23,7 +26,8 @@ import net.neoforged.neoforge.common.NeoForge;
 
 @Mod(value = Musicxcst.MOD_ID, dist = Dist.CLIENT)
 public final class MusicxcstNeoForgeClient {
-    public MusicxcstNeoForgeClient(IEventBus bus) {
+    public MusicxcstNeoForgeClient(IEventBus bus, ModContainer container) {
+        container.registerExtensionPoint(IConfigScreenFactory.class, (mod, parent) -> new SettingsScreen(parent));
         bus.addListener(RegisterClientPayloadHandlersEvent.class, event -> Packets.TO_CLIENT.forEach(entry -> receive(event, entry)));
         bus.addListener(RegisterMenuScreensEvent.class, event -> event.register(Content.CD_WRITER_MENU, CdWriterScreen::new));
         bus.addListener(EntityRenderersEvent.RegisterRenderers.class, event -> {

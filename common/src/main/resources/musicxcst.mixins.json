@@ -12,7 +12,6 @@
     "client.ItemStackLayerRenderStateAccessor",
     "client.ItemStackRenderStateAccessor",
     "client.SoundBufferLibraryMixin",
-    "client.SlotAccessor",
     "client.SlotAccessor"
   ],
   "injectors": {

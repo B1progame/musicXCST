@@ -17,7 +17,10 @@ Minecraft `26.3`, Fabric and NeoForge. Every player and the server must update t
 
 ### Added
 
-- Jukebox player with song position and equalizer, and a now playing card in the corner.
+- Jukebox player with song position and equalizer.
+- Portable speaker: holds a disc and plays while carried, on the floor or placed; sneak and right click picks it up.
+- Now playing popup like Minecraft's music popup, or a card that stays in the corner; progress bar can be hidden.
+- Settings in the mod list (NeoForge: Config, Fabric: Mod Menu).
 
 ### Removed
 
