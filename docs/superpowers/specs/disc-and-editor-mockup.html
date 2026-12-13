@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MusicXCST mockup: new disc and editor</title>
+<style>
+  :root{--wood:#3a2517;--plank:#4d311d;--stone:#c6c6c6;--slot:#8b8b8b;--ink:#232323;--diamond:#4fd6c8}
+  *{box-sizing:border-box}
+  body{margin:0;background:repeating-linear-gradient(0deg,var(--wood) 0 31px,#2a190e 31px 32px);color:#fff;font:15px/1.4 "Segoe UI",system-ui,sans-serif;padding:24px}
+  main{max-width:1040px;margin:0 auto;display:grid;gap:20px}
+  .panel{background:var(--stone);color:var(--ink);border:3px solid;border-color:#fff #555 #555 #fff;outline:3px solid #000;padding:16px}
+  h2{margin:0 0 12px;font-size:17px}
+  button{font:inherit;font-weight:600;color:#fff;background:#6f6f6f;border:2px solid;border-color:#aaa #3c3c3c #3c3c3c #aaa;outline:2px solid #000;padding:7px 12px;cursor:pointer;text-shadow:2px 2px 0 #333}
+  button:hover{background:#7f8fc0}
+  button:focus-visible,input:focus-visible{outline:3px solid var(--diamond)}
+  button[aria-pressed=true]{background:#2f8f86;border-color:#1d5a55 #8fe8de #8fe8de #1d5a55}
+  input[type=text]{font:inherit;background:#000;color:#fff;border:2px solid #a0a0a0;padding:7px 10px;min-width:0}
+  canvas{image-rendering:pixelated;display:block}
+  .slot{background:var(--slot);border:3px solid;border-color:#373737 #fff #fff #373737;padding:6px;display:grid;place-items:center}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .discs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .discs figure{margin:0;text-align:center}
+  .discs canvas{width:100%;max-width:160px;aspect-ratio:1}
+  figcaption{margin-top:6px;font-weight:600}
+  figcaption span{display:block;font-weight:400;color:#444;font-size:13px}
+  .editor{display:grid;grid-template-columns:auto minmax(0,1fr) 210px;gap:16px;align-items:start}
+  .tools{display:grid;gap:10px}
+  #paint{width:100%;max-width:520px;aspect-ratio:1;margin:0 auto;cursor:crosshair;touch-action:none}
+  .swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+  .swatches button{aspect-ratio:1;padding:0;text-shadow:none}
+  .swatches button[aria-pressed=true]{outline:3px solid #fff;box-shadow:0 0 0 5px #000}
+  #spin{width:150px;height:150px}
+  @media(max-width:760px){.editor{grid-template-columns:1fr}.tools{display:flex;flex-wrap:wrap}.discs{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main>
+  <section class="panel">
+    <h2>Disc item: choose a look</h2>
+    <div class="discs">
+      <figure><div class="slot"><canvas id="now" width="16" height="16"></canvas></div><figcaption>Today<span>flat oval with a letter</span></figcaption></figure>
+      <figure><div class="slot"><canvas id="a" width="16" height="16"></canvas></div><figcaption>A. Vinyl, 16 px<span>matches vanilla items</span></figcaption></figure>
+      <figure><div class="slot"><canvas id="b" width="32" height="32"></canvas></div><figcaption>B. Vinyl, 32 px<span>finer grooves and shine</span></figcaption></figure>
+      <figure><div class="slot"><canvas id="c" width="32" height="32"></canvas></div><figcaption>C. Picture disc<span>your cover art on the record</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="row" style="justify-content:space-between;margin-bottom:14px">
+      <input type="text" value="My song" aria-label="Song name">
+      <div class="row">
+        <button id="undo">Undo</button>
+        <label><button id="pick">Add picture</button><input id="file" type="file" accept="image/*" hidden></label>
+        <button id="save">Put on disc</button>
+      </div>
+    </div>
+    <div class="editor">
+      <div class="tools">
+        <button data-tool="brush" aria-pressed="true">Brush</button>
+        <button data-tool="erase" aria-pressed="false">Eraser</button>
+        <button data-tool="fill" aria-pressed="false">Fill</button>
+        <button data-tool="pick" aria-pressed="false">Pick colour</button>
+        <button id="mirror" aria-pressed="false">Mirror</button>
+      </div>
+      <div>
+        <canvas id="paint" width="512" height="512" aria-label="Paint your record. Drop a picture here."></canvas>
+      </div>
+      <div style="display:grid;gap:14px">
+        <div class="swatches" id="swatches"></div>
+        <label class="row">Any colour <input type="color" id="any" value="#c93a3a" style="width:64px;height:34px"></label>
+        <div class="slot" style="background:#2a190e"><canvas id="spin" width="150" height="150"></canvas></div>
+        <div class="row" style="justify-content:center">
+          <div class="slot"><canvas id="mini" width="32" height="32" style="width:48px;height:48px"></canvas></div>
+          <span>In your hotbar</span>
+        </div>
+      </div>
+    </div>
+    <p id="status" role="status" style="margin:12px 0 0">Paint straight onto the record, or drop a picture on it.</p>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const COLORS=['#c93a3a','#e8862e','#f2d13b','#59b847','#2f8f86','#4fd6c8','#3b73d9','#7b4fd1','#d455b8','#ffffff','#8b8b8b','#232323'];
+const N=32, art=Array(N*N).fill(null);
+
+/* starting cover: a sunset, so the picture disc has something to show */
+for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+  let c=y<10?'#7b4fd1':y<15?'#d455b8':y<19?'#e8862e':'#3b73d9';
+  if((x-16)**2+(y-17)**2<36&&y<19)c='#f2d13b';
+  if(y>=19&&(x+y*3)%11===0)c='#4fd6c8';
+  art[y*N+x]=c;
+}
+
+const shade=(hex,f)=>{const n=parseInt(hex.slice(1),16);
+  return '#'+[n>>16,(n>>8)&255,n&255].map(v=>Math.max(0,Math.min(255,Math.round(v*f))).toString(16).padStart(2,'0')).join('')};
+
+/* 16 px vinyl, drawn by hand */
+const VINYL16=['................','................','................','................',
+ '.....oooooo.....','..ooohhggvvooo..','.ohhgvLLLLvvvgo.','ogggvLLHHLLvvvgo','ogvvvLLLLLLvghgo',
+ '.ogvvvllllvghho.','..ooovvvgghooo..','..eeeooooooeee..','.....eeeeee.....','................','................','................'];
+function vinyl16(ctx,label){
+  const map={o:'#141418',v:'#2a2a31',g:'#3d3d47',h:'#72727f',e:'#09090b',H:'#0c0c0e',L:label,l:shade(label,.7)};
+  ctx.clearRect(0,0,16,16);
+  VINYL16.forEach((r,y)=>[...r].forEach((k,x)=>{if(k!=='.'){ctx.fillStyle=map[k];ctx.fillRect(x,y,1,1)}}));
+}
+
+/* 32 px record seen at an angle; picture=true puts the cover over the whole face */
+function record32(ctx,pixels,picture,label){
+  ctx.clearRect(0,0,32,32);
+  const rx=15,ry=10,cx=16,cy=15,dot=(x,y,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,1,1)};
+  for(let d=2;d>0;d--)for(let y=0;y<32;y++)for(let x=0;x<32;x++){
+    if(((x+.5-cx)/rx)**2+((y+.5-cy-d)/ry)**2<=1)dot(x,y,'#09090b');
+  }
+  for(let y=0;y<32;y++)for(let x=0;x<32;x++){
+    const u=(x+.5-cx)/rx,v=(y+.5-cy)/ry,r=Math.hypot(u,v);
+    if(r>1)continue;
+    const shine=Math.abs(Math.atan2(v,u)+2.3)<.34||Math.abs(Math.atan2(v,u)-.84)<.34;
+    let c;
+    if(r>.91)c='#141418';
+    else if(r<.11)c='#0c0c0e';
+    else if(picture){
+      const px=Math.min(31,Math.max(0,Math.floor((u+1)*16))),py=Math.min(31,Math.max(0,Math.floor((v+1)*16)));
+      c=pixels[py*32+px]||'#2a2a31';
+      if(shine&&r>.4)c=shade(c,1.3);
+    }else if(r<.4)c=r<.17?shade(label,.65):label;
+    else{
+      c=Math.floor(r*13)%2?'#2a2a31':'#35353e';
+      if(shine)c=r>.62&&r<.8?'#8a8a98':'#55555f';
+    }
+    dot(x,y,c);
+  }
+}
+
+/* today's look, for comparison */
+(()=>{const c=$('now').getContext('2d');
+  const rows=['................','................','.....dddd.......','..dddmmmmddd....','.dmmmBBBmmmmd...','dmllmBmmBmlmmd..','dmlmmBBBmmmllmd.','dmmlmBmmBmlmmmd.','.dmmlBBBmmmmmd..','..ddddmmmmdddd..','......dddd......'];
+  const map={d:'#212121',m:'#616161',l:'#a6a6a6',B:'#101010'};
+  rows.forEach((r,y)=>[...r].forEach((k,x)=>{if(k!=='.'){c.fillStyle=map[k];c.fillRect(x,y+2,1,1)}}));
+})();
+
+let tool='brush',color=COLORS[0],mirror=false,history=[],down=false;
+const paint=$('paint'),pg=paint.getContext('2d');
+
+function draw(){
+  pg.clearRect(0,0,512,512);
+  const s=16;
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+    const r=Math.hypot(x+.5-16,y+.5-16)/16;
+    if(r>1)continue;
+    pg.fillStyle=r<.11?'#0c0c0e':art[y*N+x]||((x+y)%2?'#3a3a43':'#32323a');
+    pg.fillRect(x*s,y*s,s,s);
+  }
+  pg.strokeStyle='rgba(0,0,0,.28)';pg.lineWidth=2;
+  for(let r=5;r<16;r+=2){pg.beginPath();pg.arc(256,256,r*s,0,7);pg.stroke()}
+  pg.strokeStyle='#000';pg.lineWidth=6;pg.beginPath();pg.arc(256,256,253,0,7);pg.stroke();
+  record32($('c').getContext('2d'),art,true);
+  record32($('mini').getContext('2d'),art,true);
+  vinyl16($('a').getContext('2d'),color);
+  record32($('b').getContext('2d'),art,false,color);
+}
+
+function setCell(x,y,v){
+  if(x<0||y<0||x>=N||y>=N)return;
+  art[y*N+x]=v;
+  if(mirror)art[y*N+(N-1-x)]=v;
+}
+function fill(x,y,to){
+  const from=art[y*N+x];if(from===to)return;
+  const q=[[x,y]];
+  while(q.length){const[a,b]=q.pop();
+    if(a<0||b<0||a>=N||b>=N||art[b*N+a]!==from)continue;
+    art[b*N+a]=to;q.push([a+1,b],[a-1,b],[a,b+1],[a,b-1]);}
+}
+function apply(e,first){
+  const r=paint.getBoundingClientRect();
+  const x=Math.floor((e.clientX-r.left)/r.width*N),y=Math.floor((e.clientY-r.top)/r.height*N);
+  if(tool==='pick'){if(art[y*N+x]){color=art[y*N+x];select('brush');marks()}return}
+  if(tool==='fill'){if(first)fill(x,y,color)}else setCell(x,y,tool==='erase'?null:color);
+  draw();
+}
+const remember=()=>{history.push(art.slice());if(history.length>40)history.shift()};
+paint.onpointerdown=e=>{down=true;remember();paint.setPointerCapture(e.pointerId);apply(e,true)};
+paint.onpointermove=e=>{if(down)apply(e,false)};
+paint.onpointerup=()=>down=false;
+
+function select(t){tool=t;document.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===t))}
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>select(b.dataset.tool));
+$('mirror').onclick=e=>{mirror=!mirror;e.target.setAttribute('aria-pressed',mirror)};
+$('undo').onclick=()=>{const p=history.pop();if(p){art.splice(0,art.length,...p);draw()}};
+$('save').onclick=()=>$('status').textContent='Mockup only: in the mod this sends the design to the CD Writer.';
+
+function marks(){[...$('swatches').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===color))}
+COLORS.forEach(c=>{const b=document.createElement('button');b.style.background=c;b.dataset.c=c;b.setAttribute('aria-label','Colour '+c);
+  b.onclick=()=>{color=c;marks();draw()};$('swatches').append(b)});
+
+function load(file){
+  if(!file||!file.type.startsWith('image/'))return;
+  const img=new Image();
+  img.onload=()=>{remember();
+    const t=document.createElement('canvas');t.width=t.height=N;const g=t.getContext('2d');
+    const s=Math.min(img.width,img.height);
+    g.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,N,N);
+    const d=g.getImageData(0,0,N,N).data;
+    for(let i=0;i<N*N;i++)art[i]=d[i*4+3]<128?null:'#'+[0,1,2].map(k=>d[i*4+k].toString(16).padStart(2,'0')).join('');
+    URL.revokeObjectURL(img.src);draw();$('status').textContent='Picture placed on the record.'};
+  img.src=URL.createObjectURL(file);
+}
+$('pick').onclick=()=>$('file').click();
+$('file').onchange=e=>load(e.target.files[0]);
+paint.ondragover=e=>e.preventDefault();
+paint.ondrop=e=>{e.preventDefault();load(e.dataTransfer.files[0])};
+
+$('any').oninput=e=>{color=e.target.value;marks();draw()};
+marks();draw();
+const spin=$('spin').getContext('2d');let angle=0;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function turn(){
+  spin.clearRect(0,0,150,150);spin.save();spin.translate(75,75);spin.scale(1,.62);spin.rotate(angle);
+  spin.imageSmoothingEnabled=false;spin.drawImage(paint,-72,-72,144,144);spin.restore();
+  if(!still)angle+=.02;requestAnimationFrame(turn);
+})();
+</script>
+</body>
+</html>

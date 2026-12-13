@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "musicxcst:item/blueprint_cd",
+    "layer1": "musicxcst:item/blueprint_cd_label"
+  }
+}

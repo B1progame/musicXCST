@@ -1,0 +1,5 @@
+{
+  "blueprint_cd_silence": {
+    "sounds": [{ "name": "musicxcst:silence" }]
+  }
+}

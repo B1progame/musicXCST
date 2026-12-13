@@ -21,3 +21,7 @@ MusicXCST uses GeckoLib for animated block rendering. GeckoLib is a third-party 
 ## Fabric API
 
 MusicXCST is built on Fabric Loader and Fabric API. Fabric components are third-party dependencies distributed under their own upstream licenses.
+
+## XZ for Java
+
+The jar includes `org.tukaani:xz` 1.10 (BSD Zero Clause License, https://tukaani.org/xz/java.html), used to unpack the FFmpeg download on Linux.

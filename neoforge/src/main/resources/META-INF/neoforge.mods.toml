@@ -1,0 +1,27 @@
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "musicxcst"
+version = "${version}"
+displayName = "musicXCST"
+authors = "B1progame"
+iconFile = "assets/musicxcst/icon.png"
+description = "Upload your own music and play it from jukeboxes, with your own disc art."
+
+[[mixins]]
+config = "musicxcst.mixins.json"
+
+[[dependencies.musicxcst]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.3,)"
+
+[[dependencies.musicxcst]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.3,26.4)"
+
+[[dependencies.musicxcst]]
+modId = "geckolib"
+type = "required"
+versionRange = "[5.5.7,)"

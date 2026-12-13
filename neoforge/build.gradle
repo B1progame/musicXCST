@@ -1,0 +1,18 @@
+apply plugin: 'net.neoforged.moddev'
+
+neoForge {
+    version = rootProject.neoforge_version
+    runs {
+        client { client() }
+        server { server(); programArgument '--nogui' }
+    }
+    mods {
+        musicxcst { sourceSet sourceSets.main }
+    }
+}
+
+dependencies {
+    implementation "com.geckolib:geckolib-neoforge-${rootProject.minecraft_version}:${rootProject.geckolib_version}"
+    implementation 'org.tukaani:xz:1.10'
+    jarJar('org.tukaani:xz') { version { strictly '[1.10,2.0)'; prefer '1.10' } }
+}

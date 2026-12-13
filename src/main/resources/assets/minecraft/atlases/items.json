@@ -1,8 +1,0 @@
-{
-  "sources": [
-    {
-      "type": "minecraft:single",
-      "resource": "musicxcst:item/custom_disc_pixel"
-    }
-  ]
-}

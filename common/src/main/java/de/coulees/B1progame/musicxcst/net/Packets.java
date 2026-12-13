@@ -1,0 +1,261 @@
+package de.coulees.B1progame.musicxcst.net;
+
+import de.coulees.B1progame.musicxcst.Musicxcst;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.Identifier;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.BiConsumer;
+import java.util.function.Function;
+
+/** Every message the mod sends. All stay under the vanilla size limits in both directions. */
+public final class Packets {
+    public static final int AUDIO = 0;
+    public static final int ART = 1;
+
+    private Packets() {
+    }
+
+    /** Client to server: send me this file from this offset. */
+    public record FileRequest(int kind, String hash, long offset) implements CustomPacketPayload {
+        public static final Type<FileRequest> TYPE = id("file_request");
+        public static final StreamCodec<RegistryFriendlyByteBuf, FileRequest> CODEC = codec((p, b) -> {
+            b.writeVarInt(p.kind);
+            b.writeUtf(p.hash, 64);
+            b.writeVarLong(p.offset);
+        }, b -> new FileRequest(b.readVarInt(), b.readUtf(64), b.readVarLong()));
+
+        @Override
+        public Type<FileRequest> type() {
+            return TYPE;
+        }
+    }
+
+    /** Client to server: announces an upload. The server answers with the offset to start from. */
+    public record UploadStart(int kind, String hash, long size) implements CustomPacketPayload {
+        public static final Type<UploadStart> TYPE = id("upload_start");
+        public static final StreamCodec<RegistryFriendlyByteBuf, UploadStart> CODEC = codec((p, b) -> {
+            b.writeVarInt(p.kind);
+            b.writeUtf(p.hash, 64);
+            b.writeVarLong(p.size);
+        }, b -> new UploadStart(b.readVarInt(), b.readUtf(64), b.readVarLong()));
+
+        @Override
+        public Type<UploadStart> type() {
+            return TYPE;
+        }
+    }
+
+    /** Both directions. */
+    public record FileChunk(String hash, long offset, byte[] data, long size) implements CustomPacketPayload {
+        public static final Type<FileChunk> TYPE = id("file_chunk");
+        public static final StreamCodec<RegistryFriendlyByteBuf, FileChunk> CODEC = codec((p, b) -> {
+            b.writeUtf(p.hash, 64);
+            b.writeVarLong(p.offset);
+            b.writeByteArray(p.data);
+            b.writeVarLong(p.size);
+        }, b -> new FileChunk(b.readUtf(64), b.readVarLong(), b.readByteArray(32_000), b.readVarLong()));
+
+        @Override
+        public Type<FileChunk> type() {
+            return TYPE;
+        }
+    }
+
+    /** Both directions: how many bytes have arrived. A negative value means the transfer was refused. */
+    public record FileAck(String hash, long received) implements CustomPacketPayload {
+        public static final Type<FileAck> TYPE = id("file_ack");
+        public static final StreamCodec<RegistryFriendlyByteBuf, FileAck> CODEC = codec((p, b) -> {
+            b.writeUtf(p.hash, 64);
+            b.writeLong(p.received);
+        }, b -> new FileAck(b.readUtf(64), b.readLong()));
+
+        @Override
+        public Type<FileAck> type() {
+            return TYPE;
+        }
+    }
+
+    /** Server to client: a jukebox near you plays this. */
+    public record Play(BlockPos pos, String name, String hash, long size, long elapsedMillis,
+                       int radius, boolean looping, int volume, String artHash, long durationMillis) implements CustomPacketPayload {
+        public static final Type<Play> TYPE = id("play");
+        public static final StreamCodec<RegistryFriendlyByteBuf, Play> CODEC = codec((p, b) -> {
+            b.writeBlockPos(p.pos);
+            b.writeUtf(p.name, 64);
+            b.writeUtf(p.hash, 64);
+            b.writeVarLong(p.size);
+            b.writeVarLong(p.elapsedMillis);
+            b.writeVarInt(p.radius);
+            b.writeBoolean(p.looping);
+            b.writeVarInt(p.volume);
+            b.writeUtf(p.artHash, 64);
+            b.writeVarLong(p.durationMillis);
+        }, b -> new Play(b.readBlockPos(), b.readUtf(64), b.readUtf(64), b.readVarLong(), b.readVarLong(),
+                b.readVarInt(), b.readBoolean(), b.readVarInt(), b.readUtf(64), b.readVarLong()));
+
+        @Override
+        public Type<Play> type() {
+            return TYPE;
+        }
+    }
+
+    public record Stop(BlockPos pos) implements CustomPacketPayload {
+        public static final Type<Stop> TYPE = id("stop");
+        public static final StreamCodec<RegistryFriendlyByteBuf, Stop> CODEC = codec(
+                (p, b) -> b.writeBlockPos(p.pos), b -> new Stop(b.readBlockPos()));
+
+        @Override
+        public Type<Stop> type() {
+            return TYPE;
+        }
+    }
+
+    /** Server to client: open the settings screen, or update a playing jukebox. */
+    public record JukeboxState(BlockPos pos, boolean looping, int volume, boolean open) implements CustomPacketPayload {
+        public static final Type<JukeboxState> TYPE = id("jukebox_state");
+        public static final StreamCodec<RegistryFriendlyByteBuf, JukeboxState> CODEC = codec((p, b) -> {
+            b.writeBlockPos(p.pos);
+            b.writeBoolean(p.looping);
+            b.writeVarInt(p.volume);
+            b.writeBoolean(p.open);
+        }, b -> new JukeboxState(b.readBlockPos(), b.readBoolean(), b.readVarInt(), b.readBoolean()));
+
+        @Override
+        public Type<JukeboxState> type() {
+            return TYPE;
+        }
+    }
+
+    public record JukeboxSettings(BlockPos pos, boolean looping, int volume) implements CustomPacketPayload {
+        public static final Type<JukeboxSettings> TYPE = id("jukebox_settings");
+        public static final StreamCodec<RegistryFriendlyByteBuf, JukeboxSettings> CODEC = codec((p, b) -> {
+            b.writeBlockPos(p.pos);
+            b.writeBoolean(p.looping);
+            b.writeVarInt(p.volume);
+        }, b -> new JukeboxSettings(b.readBlockPos(), b.readBoolean(), b.readVarInt()));
+
+        @Override
+        public Type<JukeboxSettings> type() {
+            return TYPE;
+        }
+    }
+
+    /** Client to server: write the disc in the open CD Writer. The files must be uploaded already. */
+    public record WriteDisc(BlockPos pos, String name, String hexColor, String songHash, String artHash,
+                            boolean replaceOldest, int style) implements CustomPacketPayload {
+        public static final Type<WriteDisc> TYPE = id("write_disc");
+        public static final StreamCodec<RegistryFriendlyByteBuf, WriteDisc> CODEC = codec((p, b) -> {
+            b.writeBlockPos(p.pos);
+            b.writeUtf(p.name, 64);
+            b.writeUtf(p.hexColor, 7);
+            b.writeUtf(p.songHash, 64);
+            b.writeUtf(p.artHash, 64);
+            b.writeBoolean(p.replaceOldest);
+            b.writeVarInt(p.style);
+        }, b -> new WriteDisc(b.readBlockPos(), b.readUtf(64), b.readUtf(7), b.readUtf(64), b.readUtf(64), b.readBoolean(), b.readVarInt()));
+
+        @Override
+        public Type<WriteDisc> type() {
+            return TYPE;
+        }
+    }
+
+    /** Server to client: the outcome of writing a disc. */
+    public record WriteResult(boolean ok, boolean limitReached, String message) implements CustomPacketPayload {
+        public static final Type<WriteResult> TYPE = id("write_result");
+        public static final StreamCodec<RegistryFriendlyByteBuf, WriteResult> CODEC = codec((p, b) -> {
+            b.writeBoolean(p.ok);
+            b.writeBoolean(p.limitReached);
+            b.writeUtf(p.message, 256);
+        }, b -> new WriteResult(b.readBoolean(), b.readBoolean(), b.readUtf(256)));
+
+        @Override
+        public Type<WriteResult> type() {
+            return TYPE;
+        }
+    }
+
+    public record Song(String name, String hash) {
+    }
+
+    /** Server to client: your own songs, to pick from in the CD Writer. */
+    public record Songs(List<Song> songs) implements CustomPacketPayload {
+        public static final Type<Songs> TYPE = id("songs");
+        public static final StreamCodec<RegistryFriendlyByteBuf, Songs> CODEC = codec((p, b) -> {
+            b.writeVarInt(p.songs.size());
+            for (Song song : p.songs) {
+                b.writeUtf(song.name, 64);
+                b.writeUtf(song.hash, 64);
+            }
+        }, b -> {
+            int count = Math.min(200, b.readVarInt());
+            List<Song> songs = new ArrayList<>(count);
+            for (int i = 0; i < count; i++) {
+                songs.add(new Song(b.readUtf(64), b.readUtf(64)));
+            }
+            return new Songs(songs);
+        });
+
+        @Override
+        public Type<Songs> type() {
+            return TYPE;
+        }
+    }
+
+    /** Server to client: download these now so they are ready later. */
+    public record Warm(List<String> hashes) implements CustomPacketPayload {
+        public static final Type<Warm> TYPE = id("warm");
+        public static final StreamCodec<RegistryFriendlyByteBuf, Warm> CODEC = codec((p, b) -> {
+            b.writeVarInt(p.hashes.size());
+            p.hashes.forEach(hash -> b.writeUtf(hash, 64));
+        }, b -> {
+            int count = Math.min(400, b.readVarInt());
+            List<String> hashes = new ArrayList<>(count);
+            for (int i = 0; i < count; i++) {
+                hashes.add(b.readUtf(64));
+            }
+            return new Warm(hashes);
+        });
+
+        @Override
+        public Type<Warm> type() {
+            return TYPE;
+        }
+    }
+
+    public record Entry<T extends CustomPacketPayload>(CustomPacketPayload.Type<T> type,
+                                                       StreamCodec<RegistryFriendlyByteBuf, T> codec) {
+    }
+
+    public static final List<Entry<?>> TO_SERVER = List.of(
+            new Entry<>(FileRequest.TYPE, FileRequest.CODEC),
+            new Entry<>(UploadStart.TYPE, UploadStart.CODEC),
+            new Entry<>(FileChunk.TYPE, FileChunk.CODEC),
+            new Entry<>(FileAck.TYPE, FileAck.CODEC),
+            new Entry<>(JukeboxSettings.TYPE, JukeboxSettings.CODEC),
+            new Entry<>(WriteDisc.TYPE, WriteDisc.CODEC));
+
+    public static final List<Entry<?>> TO_CLIENT = List.of(
+            new Entry<>(FileChunk.TYPE, FileChunk.CODEC),
+            new Entry<>(FileAck.TYPE, FileAck.CODEC),
+            new Entry<>(Play.TYPE, Play.CODEC),
+            new Entry<>(Stop.TYPE, Stop.CODEC),
+            new Entry<>(JukeboxState.TYPE, JukeboxState.CODEC),
+            new Entry<>(WriteResult.TYPE, WriteResult.CODEC),
+            new Entry<>(Songs.TYPE, Songs.CODEC),
+            new Entry<>(Warm.TYPE, Warm.CODEC));
+
+    private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> id(String path) {
+        return new CustomPacketPayload.Type<>(Identifier.fromNamespaceAndPath(Musicxcst.MOD_ID, path));
+    }
+
+    private static <T> StreamCodec<RegistryFriendlyByteBuf, T> codec(BiConsumer<T, RegistryFriendlyByteBuf> write,
+                                                                    Function<RegistryFriendlyByteBuf, T> read) {
+        return StreamCodec.of((buffer, value) -> write.accept(value, buffer), read::apply);
+    }
+}

@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.0.0
+
+Minecraft `26.3`, Fabric and NeoForge. Every player and the server must update together.
+
+### Changed
+
+- Rewritten playback: songs go through Minecraft's own sound engine, so volume sliders, pausing and audio mods apply to them.
+- Servers only tell players when something changes, and send files in the background with a speed limit.
+- Songs are converted on the player's computer; the server needs no FFmpeg.
+- Loudness is matched by measuring once, about twice as fast as before.
+- CD Writer and jukebox screens in the hand drawn design, with a modern design as a switch.
+- New web editor: shapes, text, move and scale, mirror, zoom, pictures up to 2048 px.
+- Three disc looks to choose from; erased parts of a picture disc are see-through.
+- New CD Writer turntable: the record turns and the arm moves while a disc is in it.
+
+### Added
+
+- Jukebox player with song position and equalizer, and a now playing card in the corner.
+
+### Removed
+
+- The title screen FFmpeg banner, Design IDs, song previews.
+- `/cstmusic upload`, `createupload`, `download auto`, `admin ffmpeg`, `admin repairindex`.
+
 ## 0.1.8
 
 Release for Minecraft `26.1.2` on Fabric.

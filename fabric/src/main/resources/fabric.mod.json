@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "musicxcst",
+  "version": "${version}",
+  "name": "musicXCST",
+  "description": "Upload your own music and play it from jukeboxes, with your own disc art.",
+  "authors": [
+    "B1progame"
+  ],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/musicxcst/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "de.coulees.B1progame.musicxcst.fabric.MusicxcstFabric"
+    ],
+    "client": [
+      "de.coulees.B1progame.musicxcst.fabric.MusicxcstFabricClient"
+    ]
+  },
+  "mixins": [
+    "musicxcst.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "fabric-api": "*",
+    "geckolib": ">=5.5.7",
+    "minecraft": "26.3"
+  }
+}
