@@ -2,10 +2,8 @@ package de.coulees.B1progame.musicxcst.neoforge;
 
 import de.coulees.B1progame.musicxcst.Musicxcst;
 import de.coulees.B1progame.musicxcst.Platform;
-import de.coulees.B1progame.musicxcst.block.entity.CdWriterBlockEntity;
 import de.coulees.B1progame.musicxcst.command.MusicCommands;
 import de.coulees.B1progame.musicxcst.init.Content;
-import de.coulees.B1progame.musicxcst.menu.CdWriterMenu;
 import de.coulees.B1progame.musicxcst.net.Packets;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
@@ -16,7 +14,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.Block;
@@ -49,6 +46,24 @@ public final class MusicxcstNeoForge implements Platform {
                 event.accept(Content.BLUEPRINT_CD);
                 event.accept(Content.CD_WRITER_ITEM);
                 event.accept(Content.SPEAKER_ITEM);
+                event.accept(Content.SOUNDBAR_ITEM);
+                event.accept(Content.PROJECTOR_ITEM);
+            event.accept(Content.CINEMA_ITEM);
+                event.accept(Content.WRENCH);
+                event.accept(Content.DJ_ITEM);
+                event.accept(Content.TOWER_ITEM);
+                event.accept(Content.SOUND_FINDER);
+                Content.ALBUMS.forEach(event::accept);
+                event.accept(Content.REMOTE);
+                event.accept(Content.VIDEO_ITEM);
+                event.accept(Content.VIDEO_DARK_ITEM);
+                event.accept(Content.BIGTV_ITEM);
+                event.accept(Content.BIGTV_DARK_ITEM);
+                event.accept(Content.SUBWOOFER_ITEM);
+                event.accept(Content.SUBWOOFER_DARK_ITEM);
+                event.accept(Content.SPEAKER_DARK_ITEM);
+                event.accept(Content.SOUNDBAR_DARK_ITEM);
+                event.accept(Content.PROJECTOR_DARK_ITEM);
             }
         });
         NeoForge.EVENT_BUS.addListener(RegisterCommandsEvent.class, event -> MusicCommands.register(event.getDispatcher()));
@@ -120,8 +135,8 @@ public final class MusicxcstNeoForge implements Platform {
     }
 
     @Override
-    public <T extends BlockEntity> BlockEntityType<T> blockEntityType(BlockEntityFactory<T> factory, Block block) {
-        return new BlockEntityType<>(factory::create, java.util.Set.of(block));
+    public <T extends BlockEntity> BlockEntityType<T> blockEntityType(BlockEntityFactory<T> factory, Block... blocks) {
+        return new BlockEntityType<>(factory::create, java.util.Set.of(blocks));
     }
 
     @Override
@@ -130,11 +145,9 @@ public final class MusicxcstNeoForge implements Platform {
     }
 
     @Override
-    public void openCdWriter(ServerPlayer player, CdWriterBlockEntity writer, BlockPos pos) {
-        player.openMenu(new SimpleMenuProvider(
-                (id, inventory, menuPlayer) -> new CdWriterMenu(id, inventory, writer,
-                        ContainerLevelAccess.create(menuPlayer.level(), pos), pos),
-                Component.translatable("block.musicxcst.cd_writer")), buffer -> buffer.writeBlockPos(pos));
+    public void openMenu(ServerPlayer player, Component title, BlockPos pos, ServerMenuFactory factory) {
+        player.openMenu(new SimpleMenuProvider((id, inventory, menuPlayer) -> factory.create(id, inventory), title),
+                buffer -> buffer.writeBlockPos(pos));
     }
 
     @Override

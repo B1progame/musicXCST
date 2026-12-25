@@ -1,0 +1,364 @@
+{
+ "variants": {
+  "facing=north,playing=false,dark=false,turn=0": {
+   "model": "musicxcst:block/video_t0"
+  },
+  "facing=north,playing=false,dark=false,turn=1": {
+   "model": "musicxcst:block/video_t1"
+  },
+  "facing=north,playing=false,dark=false,turn=2": {
+   "model": "musicxcst:block/video"
+  },
+  "facing=north,playing=false,dark=false,turn=3": {
+   "model": "musicxcst:block/video_t3"
+  },
+  "facing=north,playing=false,dark=false,turn=4": {
+   "model": "musicxcst:block/video_t4"
+  },
+  "facing=north,playing=false,dark=false,turn=5": {
+   "model": "musicxcst:block/video_t5"
+  },
+  "facing=north,playing=false,dark=true,turn=0": {
+   "model": "musicxcst:block/video_dark_t0"
+  },
+  "facing=north,playing=false,dark=true,turn=1": {
+   "model": "musicxcst:block/video_dark_t1"
+  },
+  "facing=north,playing=false,dark=true,turn=2": {
+   "model": "musicxcst:block/video_dark"
+  },
+  "facing=north,playing=false,dark=true,turn=3": {
+   "model": "musicxcst:block/video_dark_t3"
+  },
+  "facing=north,playing=false,dark=true,turn=4": {
+   "model": "musicxcst:block/video_dark_t4"
+  },
+  "facing=north,playing=false,dark=true,turn=5": {
+   "model": "musicxcst:block/video_dark_t5"
+  },
+  "facing=north,playing=true,dark=false,turn=0": {
+   "model": "musicxcst:block/video_t0"
+  },
+  "facing=north,playing=true,dark=false,turn=1": {
+   "model": "musicxcst:block/video_t1"
+  },
+  "facing=north,playing=true,dark=false,turn=2": {
+   "model": "musicxcst:block/video"
+  },
+  "facing=north,playing=true,dark=false,turn=3": {
+   "model": "musicxcst:block/video_t3"
+  },
+  "facing=north,playing=true,dark=false,turn=4": {
+   "model": "musicxcst:block/video_t4"
+  },
+  "facing=north,playing=true,dark=false,turn=5": {
+   "model": "musicxcst:block/video_t5"
+  },
+  "facing=north,playing=true,dark=true,turn=0": {
+   "model": "musicxcst:block/video_dark_t0"
+  },
+  "facing=north,playing=true,dark=true,turn=1": {
+   "model": "musicxcst:block/video_dark_t1"
+  },
+  "facing=north,playing=true,dark=true,turn=2": {
+   "model": "musicxcst:block/video_dark"
+  },
+  "facing=north,playing=true,dark=true,turn=3": {
+   "model": "musicxcst:block/video_dark_t3"
+  },
+  "facing=north,playing=true,dark=true,turn=4": {
+   "model": "musicxcst:block/video_dark_t4"
+  },
+  "facing=north,playing=true,dark=true,turn=5": {
+   "model": "musicxcst:block/video_dark_t5"
+  },
+  "facing=east,playing=false,dark=false,turn=0": {
+   "model": "musicxcst:block/video_t0",
+   "y": 90
+  },
+  "facing=east,playing=false,dark=false,turn=1": {
+   "model": "musicxcst:block/video_t1",
+   "y": 90
+  },
+  "facing=east,playing=false,dark=false,turn=2": {
+   "model": "musicxcst:block/video",
+   "y": 90
+  },
+  "facing=east,playing=false,dark=false,turn=3": {
+   "model": "musicxcst:block/video_t3",
+   "y": 90
+  },
+  "facing=east,playing=false,dark=false,turn=4": {
+   "model": "musicxcst:block/video_t4",
+   "y": 90
+  },
+  "facing=east,playing=false,dark=false,turn=5": {
+   "model": "musicxcst:block/video_t5",
+   "y": 90
+  },
+  "facing=east,playing=false,dark=true,turn=0": {
+   "model": "musicxcst:block/video_dark_t0",
+   "y": 90
+  },
+  "facing=east,playing=false,dark=true,turn=1": {
+   "model": "musicxcst:block/video_dark_t1",
+   "y": 90
+  },
+  "facing=east,playing=false,dark=true,turn=2": {
+   "model": "musicxcst:block/video_dark",
+   "y": 90
+  },
+  "facing=east,playing=false,dark=true,turn=3": {
+   "model": "musicxcst:block/video_dark_t3",
+   "y": 90
+  },
+  "facing=east,playing=false,dark=true,turn=4": {
+   "model": "musicxcst:block/video_dark_t4",
+   "y": 90
+  },
+  "facing=east,playing=false,dark=true,turn=5": {
+   "model": "musicxcst:block/video_dark_t5",
+   "y": 90
+  },
+  "facing=east,playing=true,dark=false,turn=0": {
+   "model": "musicxcst:block/video_t0",
+   "y": 90
+  },
+  "facing=east,playing=true,dark=false,turn=1": {
+   "model": "musicxcst:block/video_t1",
+   "y": 90
+  },
+  "facing=east,playing=true,dark=false,turn=2": {
+   "model": "musicxcst:block/video",
+   "y": 90
+  },
+  "facing=east,playing=true,dark=false,turn=3": {
+   "model": "musicxcst:block/video_t3",
+   "y": 90
+  },
+  "facing=east,playing=true,dark=false,turn=4": {
+   "model": "musicxcst:block/video_t4",
+   "y": 90
+  },
+  "facing=east,playing=true,dark=false,turn=5": {
+   "model": "musicxcst:block/video_t5",
+   "y": 90
+  },
+  "facing=east,playing=true,dark=true,turn=0": {
+   "model": "musicxcst:block/video_dark_t0",
+   "y": 90
+  },
+  "facing=east,playing=true,dark=true,turn=1": {
+   "model": "musicxcst:block/video_dark_t1",
+   "y": 90
+  },
+  "facing=east,playing=true,dark=true,turn=2": {
+   "model": "musicxcst:block/video_dark",
+   "y": 90
+  },
+  "facing=east,playing=true,dark=true,turn=3": {
+   "model": "musicxcst:block/video_dark_t3",
+   "y": 90
+  },
+  "facing=east,playing=true,dark=true,turn=4": {
+   "model": "musicxcst:block/video_dark_t4",
+   "y": 90
+  },
+  "facing=east,playing=true,dark=true,turn=5": {
+   "model": "musicxcst:block/video_dark_t5",
+   "y": 90
+  },
+  "facing=south,playing=false,dark=false,turn=0": {
+   "model": "musicxcst:block/video_t0",
+   "y": 180
+  },
+  "facing=south,playing=false,dark=false,turn=1": {
+   "model": "musicxcst:block/video_t1",
+   "y": 180
+  },
+  "facing=south,playing=false,dark=false,turn=2": {
+   "model": "musicxcst:block/video",
+   "y": 180
+  },
+  "facing=south,playing=false,dark=false,turn=3": {
+   "model": "musicxcst:block/video_t3",
+   "y": 180
+  },
+  "facing=south,playing=false,dark=false,turn=4": {
+   "model": "musicxcst:block/video_t4",
+   "y": 180
+  },
+  "facing=south,playing=false,dark=false,turn=5": {
+   "model": "musicxcst:block/video_t5",
+   "y": 180
+  },
+  "facing=south,playing=false,dark=true,turn=0": {
+   "model": "musicxcst:block/video_dark_t0",
+   "y": 180
+  },
+  "facing=south,playing=false,dark=true,turn=1": {
+   "model": "musicxcst:block/video_dark_t1",
+   "y": 180
+  },
+  "facing=south,playing=false,dark=true,turn=2": {
+   "model": "musicxcst:block/video_dark",
+   "y": 180
+  },
+  "facing=south,playing=false,dark=true,turn=3": {
+   "model": "musicxcst:block/video_dark_t3",
+   "y": 180
+  },
+  "facing=south,playing=false,dark=true,turn=4": {
+   "model": "musicxcst:block/video_dark_t4",
+   "y": 180
+  },
+  "facing=south,playing=false,dark=true,turn=5": {
+   "model": "musicxcst:block/video_dark_t5",
+   "y": 180
+  },
+  "facing=south,playing=true,dark=false,turn=0": {
+   "model": "musicxcst:block/video_t0",
+   "y": 180
+  },
+  "facing=south,playing=true,dark=false,turn=1": {
+   "model": "musicxcst:block/video_t1",
+   "y": 180
+  },
+  "facing=south,playing=true,dark=false,turn=2": {
+   "model": "musicxcst:block/video",
+   "y": 180
+  },
+  "facing=south,playing=true,dark=false,turn=3": {
+   "model": "musicxcst:block/video_t3",
+   "y": 180
+  },
+  "facing=south,playing=true,dark=false,turn=4": {
+   "model": "musicxcst:block/video_t4",
+   "y": 180
+  },
+  "facing=south,playing=true,dark=false,turn=5": {
+   "model": "musicxcst:block/video_t5",
+   "y": 180
+  },
+  "facing=south,playing=true,dark=true,turn=0": {
+   "model": "musicxcst:block/video_dark_t0",
+   "y": 180
+  },
+  "facing=south,playing=true,dark=true,turn=1": {
+   "model": "musicxcst:block/video_dark_t1",
+   "y": 180
+  },
+  "facing=south,playing=true,dark=true,turn=2": {
+   "model": "musicxcst:block/video_dark",
+   "y": 180
+  },
+  "facing=south,playing=true,dark=true,turn=3": {
+   "model": "musicxcst:block/video_dark_t3",
+   "y": 180
+  },
+  "facing=south,playing=true,dark=true,turn=4": {
+   "model": "musicxcst:block/video_dark_t4",
+   "y": 180
+  },
+  "facing=south,playing=true,dark=true,turn=5": {
+   "model": "musicxcst:block/video_dark_t5",
+   "y": 180
+  },
+  "facing=west,playing=false,dark=false,turn=0": {
+   "model": "musicxcst:block/video_t0",
+   "y": 270
+  },
+  "facing=west,playing=false,dark=false,turn=1": {
+   "model": "musicxcst:block/video_t1",
+   "y": 270
+  },
+  "facing=west,playing=false,dark=false,turn=2": {
+   "model": "musicxcst:block/video",
+   "y": 270
+  },
+  "facing=west,playing=false,dark=false,turn=3": {
+   "model": "musicxcst:block/video_t3",
+   "y": 270
+  },
+  "facing=west,playing=false,dark=false,turn=4": {
+   "model": "musicxcst:block/video_t4",
+   "y": 270
+  },
+  "facing=west,playing=false,dark=false,turn=5": {
+   "model": "musicxcst:block/video_t5",
+   "y": 270
+  },
+  "facing=west,playing=false,dark=true,turn=0": {
+   "model": "musicxcst:block/video_dark_t0",
+   "y": 270
+  },
+  "facing=west,playing=false,dark=true,turn=1": {
+   "model": "musicxcst:block/video_dark_t1",
+   "y": 270
+  },
+  "facing=west,playing=false,dark=true,turn=2": {
+   "model": "musicxcst:block/video_dark",
+   "y": 270
+  },
+  "facing=west,playing=false,dark=true,turn=3": {
+   "model": "musicxcst:block/video_dark_t3",
+   "y": 270
+  },
+  "facing=west,playing=false,dark=true,turn=4": {
+   "model": "musicxcst:block/video_dark_t4",
+   "y": 270
+  },
+  "facing=west,playing=false,dark=true,turn=5": {
+   "model": "musicxcst:block/video_dark_t5",
+   "y": 270
+  },
+  "facing=west,playing=true,dark=false,turn=0": {
+   "model": "musicxcst:block/video_t0",
+   "y": 270
+  },
+  "facing=west,playing=true,dark=false,turn=1": {
+   "model": "musicxcst:block/video_t1",
+   "y": 270
+  },
+  "facing=west,playing=true,dark=false,turn=2": {
+   "model": "musicxcst:block/video",
+   "y": 270
+  },
+  "facing=west,playing=true,dark=false,turn=3": {
+   "model": "musicxcst:block/video_t3",
+   "y": 270
+  },
+  "facing=west,playing=true,dark=false,turn=4": {
+   "model": "musicxcst:block/video_t4",
+   "y": 270
+  },
+  "facing=west,playing=true,dark=false,turn=5": {
+   "model": "musicxcst:block/video_t5",
+   "y": 270
+  },
+  "facing=west,playing=true,dark=true,turn=0": {
+   "model": "musicxcst:block/video_dark_t0",
+   "y": 270
+  },
+  "facing=west,playing=true,dark=true,turn=1": {
+   "model": "musicxcst:block/video_dark_t1",
+   "y": 270
+  },
+  "facing=west,playing=true,dark=true,turn=2": {
+   "model": "musicxcst:block/video_dark",
+   "y": 270
+  },
+  "facing=west,playing=true,dark=true,turn=3": {
+   "model": "musicxcst:block/video_dark_t3",
+   "y": 270
+  },
+  "facing=west,playing=true,dark=true,turn=4": {
+   "model": "musicxcst:block/video_dark_t4",
+   "y": 270
+  },
+  "facing=west,playing=true,dark=true,turn=5": {
+   "model": "musicxcst:block/video_dark_t5",
+   "y": 270
+  }
+ }
+}

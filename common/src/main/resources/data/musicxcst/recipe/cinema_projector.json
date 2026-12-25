@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GDG",
+    "IPI",
+    "GIG"
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "D": "minecraft:diamond",
+    "I": "minecraft:iron_block",
+    "P": "musicxcst:projector"
+  },
+  "result": {
+    "id": "musicxcst:cinema_projector",
+    "count": 1
+  }
+}

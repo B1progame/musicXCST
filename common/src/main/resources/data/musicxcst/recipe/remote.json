@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "B",
+    "I",
+    "R"
+  ],
+  "key": {
+    "B": "minecraft:stone_button",
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "musicxcst:remote",
+    "count": 1
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "parent": "musicxcst:first_disc",
+  "display": {
+    "icon": {
+      "id": "musicxcst:speaker"
+    },
+    "title": {
+      "translate": "advancements.musicxcst.two_hours.title"
+    },
+    "description": {
+      "translate": "advancements.musicxcst.two_hours.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "listened": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "listened"
+    ]
+  ]
+}

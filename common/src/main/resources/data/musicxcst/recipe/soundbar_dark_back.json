@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "musicxcst:soundbar_dark",
+    "minecraft:white_dye"
+  ],
+  "result": {
+    "id": "musicxcst:soundbar",
+    "count": 1
+  }
+}

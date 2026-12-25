@@ -15,6 +15,7 @@ import de.coulees.B1progame.musicxcst.mixin.client.SlotAccessor;
 import de.coulees.B1progame.musicxcst.net.Packets;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -33,32 +34,39 @@ import java.util.function.Consumer;
 public final class CdWriterScreen extends AbstractContainerScreen<CdWriterMenu> {
     private static final int WIDTH = 276;
     private static final int HEIGHT = 238;
-    private static final int[] COLORS = {0xC93A3A, 0xE8862E, 0xF2D13B, 0x59B84A, 0x2F8F86, 0x3B73D8, 0x7B4FD0, 0xD454B5, 0xF2F2F2, 0x333333};
     private static final List<String> AUDIO = List.of("mp3", "mp4", "wav", "ogg", "flac", "m4a", "aac", "webm", "avi");
     private static final List<String> IMAGES = List.of("png", "jpg", "jpeg", "gif", "bmp");
 
     // The drawn screen: the player's own textures, and where its boxes are.
     private static final int DRAWN_HEIGHT = 166;
+    private static final int DEFAULT_COLOR = 0x3B73D8;
     private static final Identifier DRAWN = gui("cd_writer");
     private static final Identifier DRAWN_PANEL = gui("texture_editor_with_link_placement");
     private static final Identifier DRAWN_FOLDER = gui("explorer_button");
     private static final Identifier DRAWN_PRINT = gui("print_button_with_name");
-    private static final int[] SWATCHES = {0xFF0000, 0xFCFF00, 0x15FF00, 0xDF00FF, 0x4400FF, 0x3A4246};
-
     // What the player has chosen; kept while the screen is closed so nothing is lost.
     private static String name = "";
     private static Path songFile;
     private static Packets.Song ownSong;
     private static byte[] art;
-    private static int color = 0x3B73D8;
+    /** Taken from the picture: it colours the disc's name and, on A and B, its label. */
+    private static int color = DEFAULT_COLOR;
     private static int style = DiscData.VINYL;
+    /** The chosen file when it has a picture track, and how long it is; null for a plain song. */
+    private static Path filmFile;
+    private static long filmLength;
 
     private final Identifier[] artLayers = new Identifier[3];
     private final int[] artSizes = new int[3];
     private EditBox nameBox;
-    private EditBox colorBox;
     private Ui.Button writeButton;
+    private Ui.Button clearButton;
     private Ui.Button ownButton;
+    private Ui.Button filmSizeButton;
+    private Ui.Button filmRateButton;
+    private static int largestSize = 5;
+    private static int largestRate = 3;
+    private long qualityChanged;
     private Component status = Component.empty();
     private boolean confirmReplace;
 
@@ -123,29 +131,18 @@ public final class CdWriterScreen extends AbstractContainerScreen<CdWriterMenu> 
         nameBox.setResponder(value -> name = value);
         nameBox.setTextColor(0xFF2A1A10);
         nameBox.setTextShadow(false);
-        colorBox = addRenderableWidget(box(18, 138, 66, hex(color), 7, text("hex")));
-        colorBox.setTextColor(0xFF202020);
-        colorBox.setTextShadow(false);
-        colorBox.setResponder(value -> {
-            int parsed = DiscData.rgb(value, -1);
-            if (parsed >= 0) {
-                color = parsed;
-            }
-        });
-
         // the second field and the folder next to it both choose the song
         spot(13, 37, 165, 16, "choose", button -> FileDialog.open(AUDIO, this::useFile));
         spot(180, 35, 20, 20, "choose", button -> FileDialog.open(AUDIO, this::useFile));
         writeButton = spot(237, 41, 29, 8, "write", button -> write());
         // on the drawn panel: preview, WEB and the import arrow
-        spot(18, 80, 33, 33, "look" + style, button -> {
+        spot(36, 93, 33, 33, "look" + style, button -> {
             style = (style + 1) % 3;
             rebuildWidgets();
         });
-        spot(65, 115, 28, 11, "web", button -> openEditor());
-        spot(83, 127, 11, 11, "picture", button -> FileDialog.open(IMAGES, this::usePicture));
-        addRenderableWidget(new Ui.Button(leftPos + 44, topPos + 74, 8, 8, Component.literal("x"),
-                button -> setArt(null)).tip(text("clear.tip")));
+        spot(31, 143, 44, 14, "editor.tip", button -> openEditor());
+        clearButton = spot(71, 89, 8, 8, "clear.tip", button -> setArt(null));
+        clearButton.visible = art != null;
 
         styleButton(leftPos + WIDTH - 56, topPos - 16, 56);
         for (int look = DiscData.RETRO; look <= DiscData.PICTURE; look++) {
@@ -173,20 +170,14 @@ public final class CdWriterScreen extends AbstractContainerScreen<CdWriterMenu> 
         ownButton = addRenderableWidget(new Ui.Button(leftPos + 88, topPos + 40, 74, 16, text("mine"), button -> nextOwnSong()));
         ownButton.active = !ClientMusic.songs().isEmpty();
 
-        addRenderableWidget(new Ui.Button(leftPos + 10, topPos + 71, 74, 16, text("picture"),
-                button -> FileDialog.open(IMAGES, this::usePicture)).tip(text("picture.tip")));
-        addRenderableWidget(new Ui.Button(leftPos + 88, topPos + 71, 52, 16, text("editor"), button -> openEditor())
+        filmSizeButton = addRenderableWidget(new Ui.Button(leftPos + 10, topPos + 104, 76, 16, Component.literal(ClientSettings.filmName(largestSize)),
+                button -> qualityClick(true)).tip(text("film_size.tip")));
+        filmRateButton = addRenderableWidget(new Ui.Button(leftPos + 88, topPos + 104, 74, 16, Component.literal(ClientSettings.filmFps(largestRate) + " fps"),
+                button -> qualityClick(false)).tip(text("film_rate.tip")));
+        addRenderableWidget(new Ui.Button(leftPos + 10, topPos + 81, 130, 20, text("editor"), button -> openEditor())
                 .tip(text("editor.tip")));
-        addRenderableWidget(new Ui.Button(leftPos + 144, topPos + 71, 18, 16, Component.literal("x"),
+        addRenderableWidget(new Ui.Button(leftPos + 144, topPos + 81, 18, 20, Component.literal("x"),
                 button -> setArt(null)).tip(text("clear.tip")));
-
-        colorBox = addRenderableWidget(box(92, 96, 66, hex(color), 7, text("color")));
-        colorBox.setResponder(value -> {
-            int parsed = DiscData.rgb(value, -1);
-            if (parsed >= 0) {
-                color = parsed;
-            }
-        });
 
         for (int look = DiscData.RETRO; look <= DiscData.PICTURE; look++) {
             addRenderableWidget(new LookCard(leftPos + 171 + look * 33, topPos + 86, look));
@@ -247,7 +238,24 @@ public final class CdWriterScreen extends AbstractContainerScreen<CdWriterMenu> 
         }
     }
 
+    /** A written disc in the writer and no song chosen: the button copies it. */
+    private boolean copying() {
+        return songFile == null && ownSong == null && DiscData.fromStack(menu.inputStack()) != null;
+    }
+
     private void write() {
+        if (de.coulees.B1progame.musicxcst.item.Albums.is(menu.inputStack())) {
+            if (art == null) {
+                status = text("album_cover");
+                return;
+            }
+            Uploads.write(new Uploads.Disc(menu.pos(), "album", hex(color), null, "", art, false, style), report -> status = report);
+            return;
+        }
+        if (copying()) {
+            ClientMusic.send(new Packets.WriteDisc(menu.pos(), "", "#000000", "", "", false, 0, ""));
+            return;
+        }
         if (name.isBlank() || songFile == null && ownSong == null) {
             status = text("need_song");
             return;
@@ -281,14 +289,51 @@ public final class CdWriterScreen extends AbstractContainerScreen<CdWriterMenu> 
         if (songs.isEmpty()) {
             return;
         }
-        ownSong = songs.get((songs.indexOf(ownSong) + 1) % songs.size());
-        songFile = null;
-        nameBox.setValue(ownSong.name());
+        minecraft.setScreenAndShow(new SongPickerScreen(this, song -> {
+            ownSong = song;
+            songFile = null;
+            nameBox.setValue(song.name());
+        }));
+    }
+
+    private void qualityClick(boolean size) {
+        if (size) {
+            ClientSettings.cycleFilmSize(largestSize);
+            filmSizeButton.setMessage(Component.literal(ClientSettings.filmName(largestSize)));
+        } else {
+            ClientSettings.cycleFilmRate(largestRate);
+            filmRateButton.setMessage(Component.literal(ClientSettings.filmFps(largestRate) + " fps"));
+        }
+        qualityChanged = Util.getMillis();
     }
 
     private void useFile(Path file) {
         songFile = file;
         ownSong = null;
+        filmFile = null;
+        Util.nonCriticalIoPool().execute(() -> {
+            var ffmpeg = ClientFfmpeg.find();
+            try {
+                if (ffmpeg.isPresent() && ffmpeg.get().hasVideo(file)) {
+                    long length = ffmpeg.get().info(file).durationMillis();
+                    int[] own = ffmpeg.get().picture(file);
+                    minecraft.execute(() -> {
+                        if (file.equals(songFile)) {
+                            largestSize = ClientSettings.largestSize(own[0], own[1]);
+                            largestRate = ClientSettings.largestRate(own[2]);
+                            if (filmSizeButton != null) {
+                                filmSizeButton.setMessage(Component.literal(ClientSettings.filmName(largestSize)));
+                                filmRateButton.setMessage(Component.literal(ClientSettings.filmFps(largestRate) + " fps"));
+                            }
+                            filmFile = file;
+                            filmLength = length;
+                        }
+                    });
+                }
+            } catch (IOException exception) {
+                // no picture track as far as we can tell
+            }
+        });
         String fileName = file.getFileName().toString();
         int dot = fileName.lastIndexOf('.');
         String guess = dot > 0 ? fileName.substring(0, dot) : fileName;
@@ -341,6 +386,7 @@ public final class CdWriterScreen extends AbstractContainerScreen<CdWriterMenu> 
         art = png;
         artLayers[0] = artLayers[1] = artLayers[2] = null;
         if (png == null) {
+            color = DEFAULT_COLOR;
             return;
         }
         Util.nonCriticalIoPool().execute(() -> {
@@ -350,6 +396,7 @@ public final class CdWriterScreen extends AbstractContainerScreen<CdWriterMenu> 
                     if (art != png) {
                         return;
                     }
+                    color = mainColor(pictures[DiscData.PICTURE].pixels());
                     for (int look = 0; look < pictures.length; look++) {
                         artLayers[look] = DiscArt.register("preview_" + look, pictures[look]);
                         artSizes[look] = pictures[look].size();
@@ -362,6 +409,43 @@ public final class CdWriterScreen extends AbstractContainerScreen<CdWriterMenu> 
                 });
             }
         });
+    }
+
+    /** The colour that stands out most in the picture, bright enough to read as a disc's name. */
+    private static int mainColor(int[] pixels) {
+        long[][] buckets = new long[512][4];
+        for (int pixel : pixels) {
+            if (pixel >>> 24 < 128) {
+                continue;
+            }
+            int r = pixel >> 16 & 255;
+            int g = pixel >> 8 & 255;
+            int b = pixel & 255;
+            int weight = 8 + Math.max(r, Math.max(g, b)) - Math.min(r, Math.min(g, b));
+            long[] bucket = buckets[r >> 5 << 6 | g >> 5 << 3 | b >> 5];
+            bucket[0] += weight;
+            bucket[1] += (long) r * weight;
+            bucket[2] += (long) g * weight;
+            bucket[3] += (long) b * weight;
+        }
+        long[] best = buckets[0];
+        for (long[] bucket : buckets) {
+            best = bucket[0] > best[0] ? bucket : best;
+        }
+        if (best[0] == 0) {
+            return DEFAULT_COLOR;
+        }
+        int r = (int) (best[1] / best[0]);
+        int g = (int) (best[2] / best[0]);
+        int b = (int) (best[3] / best[0]);
+        int light = Math.max(r, Math.max(g, b));
+        if (light < 140) {
+            int lift = 140 - light;
+            r += lift;
+            g += lift;
+            b += lift;
+        }
+        return r << 16 | g << 8 | b;
     }
 
     @Override
@@ -386,17 +470,9 @@ public final class CdWriterScreen extends AbstractContainerScreen<CdWriterMenu> 
         }
         Ui.panel(g, leftPos, topPos, WIDTH, HEIGHT);
         Ui.well(g, leftPos + 10, topPos + 20, 152, 17);
-        Ui.well(g, leftPos + 88, topPos + 92, 74, 17);
         Ui.well(g, leftPos + 171, topPos + 22, 96, 60);
         disc(g, leftPos + 187, topPos + 20, 64, style);
         menu.slots.forEach(slot -> Ui.slot(g, leftPos + slot.x, topPos + slot.y));
-
-        for (int i = 0; i < COLORS.length; i++) {
-            int x = leftPos + 10 + i % 5 * 15;
-            int y = topPos + 92 + i / 5 * 12;
-            Ui.round(g, x, y, 13, 11, 3, COLORS[i] == color ? 0xFFFFFFFF : 0xFF000000);
-            Ui.round(g, x + 1, y + 1, 11, 9, 2, 0xFF000000 | COLORS[i]);
-        }
 
         progress(g, leftPos + 84, topPos + 144, 108);
     }
@@ -408,8 +484,12 @@ public final class CdWriterScreen extends AbstractContainerScreen<CdWriterMenu> 
         double done = Uploads.progress();
         if (done < 0) {
             // converting: a short piece runs back and forth
-            Ui.bar(g, x, y, width, 3, 0);
-            Ui.round(g, x + (int) (Util.getMillis() / 8 % (width * 3 / 4)), y, width / 4, 3, 1, Ui.ACCENT);
+            if (Uploads.convertLine() != null) {
+                Ui.bar(g, x, y, width, 3, Math.max(0.02, Uploads.convertFraction()));
+            } else {
+                Ui.bar(g, x, y, width, 3, 0);
+                Ui.round(g, x + (int) (Util.getMillis() / 8 % (width * 3 / 4)), y, width / 4, 3, 1, Ui.ACCENT);
+            }
         } else {
             Ui.bar(g, x, y, width, 3, done);
         }
@@ -417,27 +497,18 @@ public final class CdWriterScreen extends AbstractContainerScreen<CdWriterMenu> 
 
     private void drawn(GuiGraphicsExtractor g) {
         g.blit(RenderPipelines.GUI_TEXTURED, DRAWN, leftPos, topPos, 0, 0, WIDTH, DRAWN_HEIGHT, 512, 256);
-        g.blit(RenderPipelines.GUI_TEXTURED, DRAWN_PANEL, leftPos + 9, topPos + 71, 0, 0, 88, 88, 88, 88);
+        g.blit(RenderPipelines.GUI_TEXTURED, DRAWN_PANEL, leftPos + 9, topPos + 71, 0, 0, 88, 90, 88, 90);
         g.blit(RenderPipelines.GUI_TEXTURED, DRAWN_FOLDER, leftPos + 180, topPos + 35, 0, 0, 20, 20, 20, 20);
         g.blit(RenderPipelines.GUI_TEXTURED, DRAWN_PRINT, leftPos + 237, topPos + 41, 0, 0, 29, 8, 29, 8);
-        disc(g, leftPos + 18, topPos + 80, 32, style);
-        for (int i = 0; i < SWATCHES.length; i++) {
-            int x = leftPos + swatchX(i);
-            int y = topPos + swatchY(i);
-            if (SWATCHES[i] == color) {
-                g.fill(x - 1, y - 1, x + 7, y + 8, 0xFFFFFFFF);
-                g.fill(x, y, x + 6, y + 7, 0xFF000000 | color);
+        disc(g, leftPos + 36, topPos + 93, 32, style);
+        if (art != null) {
+            // a small cross beside the preview takes the picture off again
+            for (int i = 0; i < 4; i++) {
+                g.fill(leftPos + 73 + i, topPos + 91 + i, leftPos + 74 + i, topPos + 92 + i, 0xFFFFFFFF);
+                g.fill(leftPos + 76 - i, topPos + 91 + i, leftPos + 77 - i, topPos + 92 + i, 0xFFFFFFFF);
             }
         }
         progress(g, leftPos + 232, topPos + 79, 38);
-    }
-
-    private static int swatchX(int i) {
-        return 57 + i % 3 * 11;
-    }
-
-    private static int swatchY(int i) {
-        return 94 + i / 3 * 11;
     }
 
     @Override
@@ -448,18 +519,33 @@ public final class CdWriterScreen extends AbstractContainerScreen<CdWriterMenu> 
         }
         g.text(font, title, 10, 8, Ui.text(), false);
         Component source = songFile != null ? Component.literal(songFile.getFileName().toString())
-                : ownSong != null ? Component.literal(ownSong.name()) : text("drop");
+                : ownSong != null ? Component.literal(ownSong.name()) : text(copying() ? "copy.hint" : "drop");
         Ui.label(g, font, source.getString(), 10, 60, 152, Ui.faint());
-        String line = status.getString();
-        Ui.label(g, font, line, Math.max(6, (WIDTH - font.width(line)) / 2), 148, WIDTH - 12, Ui.text());
+        String line = Uploads.busy() && Uploads.progress() < 0 && Uploads.convertLine() != null ? Uploads.convertLine().getString() : status.getString();
+        if (line.isEmpty() && !Uploads.busy() && filmFile != null && filmFile.equals(songFile) && filmLength > 0) {
+            double[] guess = Uploads.estimate(filmLength, ClientSettings.filmDimensions(largestSize), ClientSettings.filmFps(largestRate));
+            line = text("estimate", Uploads.left(guess[0]).getString(), Math.max(1, Math.round(guess[1] / 1048576.0)), Uploads.left(guess[2]).getString()).getString();
+        }
+        int cut = line.length() > 2 && font.width(line) > WIDTH - 12 ? line.lastIndexOf(", ", line.length() / 2 + 8) : -1;
+        if (cut < 0 && font.width(line) > WIDTH - 12) {
+            cut = line.indexOf(", ");
+        }
+        if (cut > 0) {
+            String one = line.substring(0, cut + 1);
+            String two = line.substring(cut + 2);
+            Ui.label(g, font, one, Math.max(6, (WIDTH - font.width(one)) / 2), 143, WIDTH - 12, Ui.text());
+            Ui.label(g, font, two, Math.max(6, (WIDTH - font.width(two)) / 2), 151, WIDTH - 12, Ui.text());
+        } else {
+            Ui.label(g, font, line, Math.max(6, (WIDTH - font.width(line)) / 2), 148, WIDTH - 12, Ui.text());
+        }
     }
 
     /** The drawing has no titles; only the chosen file and messages are written. */
     private void drawnLabels(GuiGraphicsExtractor g) {
         String source = songFile != null ? songFile.getFileName().toString()
-                : ownSong != null ? ownSong.name() : text("drop").getString();
+                : ownSong != null ? ownSong.name() : text(copying() ? "copy.hint_drawn" : "drop").getString();
         Ui.label(g, font, source, 16, 41, 158, songFile != null || ownSong != null ? 0xFF2A1A10 : 0xFF5E463B);
-        String line = status.getString();
+        String line = Uploads.busy() && Uploads.progress() < 0 && Uploads.convertLine() != null ? Uploads.convertLine().getString() : status.getString();
         if (!line.isEmpty()) {
             g.text(font, line, Math.max(4 - leftPos, (WIDTH - font.width(line)) / 2), DRAWN_HEIGHT + 4, 0xFFFFFFFF, true);
         }
@@ -469,25 +555,21 @@ public final class CdWriterScreen extends AbstractContainerScreen<CdWriterMenu> 
     protected void containerTick() {
         super.containerTick();
         writeButton.active = !Uploads.busy() && !menu.hasOutput() && !menu.inputStack().isEmpty();
+        if (!Ui.modern()) {
+            clearButton.visible = art != null;
+            writeButton.setTooltip(Tooltip.create(text(copying() ? "copy" : "write")));
+        }
         if (Ui.modern()) {
-            writeButton.setMessage(text(confirmReplace ? "replace" : "write"));
-        }
-    }
-
-    @Override
-    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        int[] colors = Ui.modern() ? COLORS : SWATCHES;
-        for (int i = 0; i < colors.length; i++) {
-            int x = leftPos + (Ui.modern() ? 10 + i % 5 * 15 : swatchX(i));
-            int y = topPos + (Ui.modern() ? 92 + i / 5 * 12 : swatchY(i));
-            if (event.x() >= x && event.x() < x + (Ui.modern() ? 13 : 7) && event.y() >= y
-                    && event.y() < y + (Ui.modern() ? 11 : 8)) {
-                color = colors[i];
-                colorBox.setValue(hex(color));
-                return true;
+            boolean film = filmFile != null && filmFile.equals(songFile);
+            filmSizeButton.visible = film;
+            filmRateButton.visible = film;
+            if (film && qualityChanged > 0 && Util.getMillis() - qualityChanged > 1200 && !Uploads.busy()) {
+                // a moment after the last click the film is converted again at the new quality
+                qualityChanged = 0;
+                Uploads.warm(songFile);
             }
+            writeButton.setMessage(text(confirmReplace ? "replace" : copying() ? "copy" : "write"));
         }
-        return super.mouseClicked(event, doubleClick);
     }
 
     @Override
@@ -510,7 +592,11 @@ public final class CdWriterScreen extends AbstractContainerScreen<CdWriterMenu> 
         return String.format(Locale.ROOT, "#%06X", rgb);
     }
 
-    private static Component text(String key) {
+    private static Component text(String key, Object... args) {
+        return Component.translatable("screen.musicxcst.writer." + key, args);
+    }
+
+    private static Component textOnly(String key) {
         return Component.translatable("screen.musicxcst.writer." + key);
     }
 }

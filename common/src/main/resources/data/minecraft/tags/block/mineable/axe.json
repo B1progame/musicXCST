@@ -2,6 +2,13 @@
   "replace": false,
   "values": [
     "musicxcst:cd_writer",
-    "musicxcst:speaker"
+    "musicxcst:speaker",
+    "musicxcst:soundbar",
+    "musicxcst:projector",
+    "musicxcst:cinema_projector",
+    "musicxcst:subwoofer",
+    "musicxcst:video",
+    "musicxcst:bigtv",
+    "musicxcst:dj_table"
   ]
 }

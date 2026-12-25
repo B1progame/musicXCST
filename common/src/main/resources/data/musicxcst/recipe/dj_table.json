@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RJR",
+    "ISI",
+    "III"
+  ],
+  "key": {
+    "R": "minecraft:redstone",
+    "J": "minecraft:jukebox",
+    "I": "minecraft:iron_ingot",
+    "S": "musicxcst:speaker"
+  },
+  "result": {
+    "id": "musicxcst:dj_table",
+    "count": 1
+  }
+}

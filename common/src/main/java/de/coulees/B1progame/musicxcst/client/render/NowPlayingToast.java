@@ -125,6 +125,13 @@ public final class NowPlayingToast implements Toast {
     public void extractRenderState(GuiGraphicsExtractor g, Font font, long fullyVisibleFor) {
         Minecraft minecraft = Minecraft.getInstance();
         float passed = player.frame();
+        // an open menu keeps its place: the card must not lie on top of its title and buttons
+        if (minecraft.gui.screen() instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>
+                || minecraft.gui.screen() instanceof de.coulees.B1progame.musicxcst.client.screen.SongPickerScreen
+                || minecraft.gui.screen() instanceof de.coulees.B1progame.musicxcst.client.screen.AlbumScreen
+                || minecraft.gui.screen() instanceof de.coulees.B1progame.musicxcst.client.screen.AlbumCustomiseScreen) {
+            return;
+        }
         // asked every frame, so that the time and the bar never lag behind a tick
         Playback.Now live = minecraft.player == null ? null : Playback.nearest(minecraft.player.position());
         Playback.Now now = live != null ? live : song;

@@ -1,0 +1,1132 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north",
+    "playing": "false",
+    "dark": "false",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "false",
+    "dark": "false",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "false",
+    "dark": "false",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "false",
+    "dark": "false",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "false",
+    "dark": "false",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "false",
+    "dark": "false",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "false",
+    "dark": "true",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "false",
+    "dark": "true",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "false",
+    "dark": "true",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "false",
+    "dark": "true",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "false",
+    "dark": "true",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "false",
+    "dark": "true",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "true",
+    "dark": "false",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "true",
+    "dark": "false",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "true",
+    "dark": "false",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "true",
+    "dark": "false",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "true",
+    "dark": "false",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "true",
+    "dark": "false",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "true",
+    "dark": "true",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "true",
+    "dark": "true",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "true",
+    "dark": "true",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "true",
+    "dark": "true",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "true",
+    "dark": "true",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "true",
+    "dark": "true",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t5"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "false",
+    "dark": "false",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "false",
+    "dark": "false",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "false",
+    "dark": "false",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "false",
+    "dark": "false",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "false",
+    "dark": "false",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "false",
+    "dark": "false",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "false",
+    "dark": "true",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "false",
+    "dark": "true",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "false",
+    "dark": "true",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "false",
+    "dark": "true",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "false",
+    "dark": "true",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "false",
+    "dark": "true",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "true",
+    "dark": "false",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "true",
+    "dark": "false",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "true",
+    "dark": "false",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "true",
+    "dark": "false",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "true",
+    "dark": "false",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "true",
+    "dark": "false",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "true",
+    "dark": "true",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "true",
+    "dark": "true",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "true",
+    "dark": "true",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "true",
+    "dark": "true",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "true",
+    "dark": "true",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "true",
+    "dark": "true",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "false",
+    "dark": "false",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "false",
+    "dark": "false",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "false",
+    "dark": "false",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "false",
+    "dark": "false",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "false",
+    "dark": "false",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "false",
+    "dark": "false",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "false",
+    "dark": "true",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "false",
+    "dark": "true",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "false",
+    "dark": "true",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "false",
+    "dark": "true",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "false",
+    "dark": "true",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "false",
+    "dark": "true",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "true",
+    "dark": "false",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "true",
+    "dark": "false",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "true",
+    "dark": "false",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "true",
+    "dark": "false",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "true",
+    "dark": "false",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "true",
+    "dark": "false",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "true",
+    "dark": "true",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "true",
+    "dark": "true",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "true",
+    "dark": "true",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "true",
+    "dark": "true",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "true",
+    "dark": "true",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "true",
+    "dark": "true",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "false",
+    "dark": "false",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "false",
+    "dark": "false",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "false",
+    "dark": "false",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "false",
+    "dark": "false",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "false",
+    "dark": "false",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "false",
+    "dark": "false",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "false",
+    "dark": "true",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "false",
+    "dark": "true",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "false",
+    "dark": "true",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "false",
+    "dark": "true",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "false",
+    "dark": "true",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "false",
+    "dark": "true",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "true",
+    "dark": "false",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "true",
+    "dark": "false",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "true",
+    "dark": "false",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "true",
+    "dark": "false",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "true",
+    "dark": "false",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "true",
+    "dark": "false",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "true",
+    "dark": "true",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "true",
+    "dark": "true",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "true",
+    "dark": "true",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "true",
+    "dark": "true",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "true",
+    "dark": "true",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "true",
+    "dark": "true",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/cinema_projector_t5",
+    "y": 270
+   }
+  }
+ ]
+}

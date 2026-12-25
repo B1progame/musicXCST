@@ -1,0 +1,28 @@
+{
+  "parent": "musicxcst:first_disc",
+  "display": {
+    "icon": {
+      "id": "musicxcst:bigtv"
+    },
+    "title": {
+      "translate": "advancements.musicxcst.home_cinema.title"
+    },
+    "description": {
+      "translate": "advancements.musicxcst.home_cinema.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

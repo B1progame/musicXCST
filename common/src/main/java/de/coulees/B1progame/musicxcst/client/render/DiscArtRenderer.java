@@ -21,22 +21,32 @@ import java.util.function.Consumer;
 
 /** Draws disc art on both faces of the item: on the label of a vinyl, or as the whole of a picture disc. */
 public final class DiscArtRenderer implements SpecialModelRenderer<Identifier> {
-    private static final DiscArtRenderer INSTANCE = new DiscArtRenderer();
+    /** For vinyls: the art sits just outside the vinyl's own sprite. */
+    private static final DiscArtRenderer INSTANCE = new DiscArtRenderer(8.52F / 16, 7.48F / 16, false);
+    /** For picture discs there is no vinyl between the faces, so the disc gets a rim of its own: a real, thick disc. */
+    private static final DiscArtRenderer FLAT = new DiscArtRenderer(8.5F / 16, 7.5F / 16, true);
+    private static final DiscArtRenderer COVER = new DiscArtRenderer(8.52F / 16, 7.48F / 16, false);
     private static final Identifier BLANK = Musicxcst.id("textures/item/blueprint_cd.png");
-    private static final float FRONT = 8.52F / 16;
-    private static final float BACK = 7.48F / 16;
-    private static final Vector3fc[] EXTENTS = {new Vector3f(0, 0, BACK), new Vector3f(1, 1, FRONT)};
+    private final float front;
+    private final float back;
+    private final boolean rim;
+    private final Vector3fc[] extents;
 
-    private DiscArtRenderer() {
+    private DiscArtRenderer(float front, float back, boolean rim) {
+        this.rim = rim;
+        this.front = front;
+        this.back = back;
+        this.extents = new Vector3fc[] {new Vector3f(0, 0, back), new Vector3f(1, 1, front)};
     }
 
     /** Called after Minecraft has built the item's own layers. */
     public static void append(ItemStackRenderState state, ItemStack stack) {
-        if (!stack.is(Content.BLUEPRINT_CD)) {
+        boolean album = de.coulees.B1progame.musicxcst.item.Albums.is(stack);
+        if (!album && !stack.is(Content.BLUEPRINT_CD)) {
             return;
         }
-        Identifier texture = DiscArt.texture(stack);
-        DiscData disc = DiscData.fromStack(stack);
+        Identifier texture = album ? DiscArt.square(de.coulees.B1progame.musicxcst.item.Albums.art(stack)) : DiscArt.texture(stack);
+        DiscData disc = album ? null : DiscData.fromStack(stack);
         if (texture == null && disc != null && disc.style() == DiscData.PICTURE && !disc.invalid()) {
             // A picture disc has no vinyl of its own: show one until its art has arrived.
             texture = BLANK;
@@ -50,24 +60,57 @@ public final class DiscArtRenderer implements SpecialModelRenderer<Identifier> {
         layer.setItemTransform(base.musicxcst$getItemTransform());
         layer.setLocalTransform(base.musicxcst$getLocalTransform());
         layer.setUsesBlockLight(base.musicxcst$getUsesBlockLight());
-        layer.setExtents(() -> EXTENTS);
-        layer.setupSpecialModel(INSTANCE, texture);
+        DiscArtRenderer renderer = album ? COVER : disc != null && disc.style() == DiscData.PICTURE ? FLAT : INSTANCE;
+        layer.setExtents(() -> renderer.extents);
+        layer.setupSpecialModel(renderer, texture);
         state.appendModelIdentityElement(texture);
     }
 
     @Override
     public void submit(Identifier texture, PoseStack pose, SubmitNodeCollector collector, int light, int overlay,
                        boolean foil, int outlineColor) {
+        pose.pushPose();
+        if (this == COVER) {
+            pose.translate(5F / 16, 5F / 16, 0.001F);
+            pose.scale(9F / 16, 9F / 16, 1F);
+        }
         collector.submitCustomGeometry(pose, RenderTypes.entityCutout(texture), (entry, buffer) -> {
-            vertex(buffer, entry, 0, 0, FRONT, 0, 1, light, overlay, 1);
-            vertex(buffer, entry, 1, 0, FRONT, 1, 1, light, overlay, 1);
-            vertex(buffer, entry, 1, 1, FRONT, 1, 0, light, overlay, 1);
-            vertex(buffer, entry, 0, 1, FRONT, 0, 0, light, overlay, 1);
-            vertex(buffer, entry, 1, 0, BACK, 1, 1, light, overlay, -1);
-            vertex(buffer, entry, 0, 0, BACK, 0, 1, light, overlay, -1);
-            vertex(buffer, entry, 0, 1, BACK, 0, 0, light, overlay, -1);
-            vertex(buffer, entry, 1, 1, BACK, 1, 0, light, overlay, -1);
+            vertex(buffer, entry, 0, 0, front, 0, 1, light, overlay, 1);
+            vertex(buffer, entry, 1, 0, front, 1, 1, light, overlay, 1);
+            vertex(buffer, entry, 1, 1, front, 1, 0, light, overlay, 1);
+            vertex(buffer, entry, 0, 1, front, 0, 0, light, overlay, 1);
+            vertex(buffer, entry, 1, 0, back, 1, 1, light, overlay, -1);
+            vertex(buffer, entry, 0, 0, back, 0, 1, light, overlay, -1);
+            vertex(buffer, entry, 0, 1, back, 0, 0, light, overlay, -1);
+            vertex(buffer, entry, 1, 1, back, 1, 0, light, overlay, -1);
+            if (rim) {
+                // the edge: a band of 64 steps in the colour of the picture's own edge
+                int steps = 64;
+                for (int i = 0; i < steps; i++) {
+                    double a = Math.PI * 2 * i / steps;
+                    double b = Math.PI * 2 * (i + 1) / steps;
+                    float ax = (float) Math.cos(a);
+                    float ay = (float) Math.sin(a);
+                    float bx = (float) Math.cos(b);
+                    float by = (float) Math.sin(b);
+                    float u = 0.5F + 0.46F * (float) Math.cos((a + b) / 2);
+                    float v = 0.5F - 0.46F * (float) Math.sin((a + b) / 2);
+                    float nx = (float) Math.cos((a + b) / 2);
+                    float ny = (float) Math.sin((a + b) / 2);
+                    side(buffer, entry, 0.5F + 0.5F * ax, 0.5F + 0.5F * ay, back, u, v, light, overlay, nx, ny);
+                    side(buffer, entry, 0.5F + 0.5F * bx, 0.5F + 0.5F * by, back, u, v, light, overlay, nx, ny);
+                    side(buffer, entry, 0.5F + 0.5F * bx, 0.5F + 0.5F * by, front, u, v, light, overlay, nx, ny);
+                    side(buffer, entry, 0.5F + 0.5F * ax, 0.5F + 0.5F * ay, front, u, v, light, overlay, nx, ny);
+                }
+            }
         });
+        pose.popPose();
+    }
+
+    private static void side(VertexConsumer buffer, PoseStack.Pose pose, float x, float y, float z, float u, float v,
+                             int light, int overlay, float nx, float ny) {
+        buffer.addVertex(pose, x, y, z).setColor(-1).setUv(u, v).setOverlay(overlay).setLight(light)
+                .setNormal(pose, nx, ny, 0);
     }
 
     private static void vertex(VertexConsumer buffer, PoseStack.Pose pose, float x, float y, float z, float u, float v,
@@ -78,7 +121,7 @@ public final class DiscArtRenderer implements SpecialModelRenderer<Identifier> {
 
     @Override
     public void getExtents(Consumer<Vector3fc> output) {
-        for (Vector3fc corner : EXTENTS) {
+        for (Vector3fc corner : extents) {
             output.accept(corner);
         }
     }

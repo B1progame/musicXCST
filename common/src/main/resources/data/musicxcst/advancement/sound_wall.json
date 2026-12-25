@@ -1,0 +1,28 @@
+{
+  "parent": "musicxcst:home_cinema",
+  "display": {
+    "icon": {
+      "id": "musicxcst:soundbar"
+    },
+    "title": {
+      "translate": "advancements.musicxcst.sound_wall.title"
+    },
+    "description": {
+      "translate": "advancements.musicxcst.sound_wall.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

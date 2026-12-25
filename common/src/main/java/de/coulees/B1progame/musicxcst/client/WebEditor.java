@@ -39,7 +39,12 @@ public final class WebEditor {
         start.addProperty("style", style);
         start.addProperty("modern", ClientSettings.modern());
 
-        server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
+        // the same address every time, so that the browser still has the unfinished drawing
+        try {
+            server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 47615), 0);
+        } catch (IOException taken) {
+            server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
+        }
         server.createContext("/", exchange -> {
             try (exchange) {
                 String query = String.valueOf(exchange.getRequestURI().getQuery());

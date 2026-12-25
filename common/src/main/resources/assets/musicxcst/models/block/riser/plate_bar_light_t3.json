@@ -1,0 +1,85 @@
+{
+ "textures": {
+  "r": "musicxcst:block/subwoofer",
+  "particle": "musicxcst:block/subwoofer"
+ },
+ "elements": [
+  {
+   "from": [
+    0.5,
+    15,
+    5.5
+   ],
+   "to": [
+    15.5,
+    16,
+    10.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      7.5,
+      0.5
+     ],
+     "texture": "#r"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      7.5,
+      0.5
+     ],
+     "texture": "#r"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      2.5,
+      0.5
+     ],
+     "texture": "#r"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      2.5,
+      0.5
+     ],
+     "texture": "#r"
+    },
+    "up": {
+     "uv": [
+      0,
+      8,
+      7.5,
+      10.5
+     ],
+     "texture": "#r"
+    },
+    "down": {
+     "uv": [
+      0,
+      8,
+      7.5,
+      10.5
+     ],
+     "texture": "#r"
+    }
+   },
+   "rotation": {
+    "angle": -15,
+    "axis": "y",
+    "origin": [
+     8,
+     8,
+     8
+    ]
+   }
+  }
+ ]
+}

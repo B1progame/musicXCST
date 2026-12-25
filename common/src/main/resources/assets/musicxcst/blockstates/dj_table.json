@@ -1,0 +1,3952 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north",
+    "playing": "false",
+    "dark": "false",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "false",
+    "dark": "false",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "false",
+    "dark": "false",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "false",
+    "dark": "false",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "false",
+    "dark": "false",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "false",
+    "dark": "false",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "false",
+    "dark": "true",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "false",
+    "dark": "true",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "false",
+    "dark": "true",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "false",
+    "dark": "true",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "false",
+    "dark": "true",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "false",
+    "dark": "true",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "true",
+    "dark": "false",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "true",
+    "dark": "false",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "true",
+    "dark": "false",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "true",
+    "dark": "false",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "true",
+    "dark": "false",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "true",
+    "dark": "false",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "true",
+    "dark": "true",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "true",
+    "dark": "true",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "true",
+    "dark": "true",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "true",
+    "dark": "true",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "true",
+    "dark": "true",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "playing": "true",
+    "dark": "true",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t5"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "false",
+    "dark": "false",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "false",
+    "dark": "false",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "false",
+    "dark": "false",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "false",
+    "dark": "false",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "false",
+    "dark": "false",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "false",
+    "dark": "false",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "false",
+    "dark": "true",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "false",
+    "dark": "true",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "false",
+    "dark": "true",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "false",
+    "dark": "true",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "false",
+    "dark": "true",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "false",
+    "dark": "true",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "true",
+    "dark": "false",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "true",
+    "dark": "false",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "true",
+    "dark": "false",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "true",
+    "dark": "false",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "true",
+    "dark": "false",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "true",
+    "dark": "false",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "true",
+    "dark": "true",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "true",
+    "dark": "true",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "true",
+    "dark": "true",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "true",
+    "dark": "true",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "true",
+    "dark": "true",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "playing": "true",
+    "dark": "true",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "false",
+    "dark": "false",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "false",
+    "dark": "false",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "false",
+    "dark": "false",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "false",
+    "dark": "false",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "false",
+    "dark": "false",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "false",
+    "dark": "false",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "false",
+    "dark": "true",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "false",
+    "dark": "true",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "false",
+    "dark": "true",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "false",
+    "dark": "true",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "false",
+    "dark": "true",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "false",
+    "dark": "true",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "true",
+    "dark": "false",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "true",
+    "dark": "false",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "true",
+    "dark": "false",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "true",
+    "dark": "false",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "true",
+    "dark": "false",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "true",
+    "dark": "false",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "true",
+    "dark": "true",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "true",
+    "dark": "true",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "true",
+    "dark": "true",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "true",
+    "dark": "true",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "true",
+    "dark": "true",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "playing": "true",
+    "dark": "true",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "false",
+    "dark": "false",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "false",
+    "dark": "false",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "false",
+    "dark": "false",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "false",
+    "dark": "false",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "false",
+    "dark": "false",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "false",
+    "dark": "false",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "false",
+    "dark": "true",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "false",
+    "dark": "true",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "false",
+    "dark": "true",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "false",
+    "dark": "true",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "false",
+    "dark": "true",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "false",
+    "dark": "true",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "true",
+    "dark": "false",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "true",
+    "dark": "false",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "true",
+    "dark": "false",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "true",
+    "dark": "false",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "true",
+    "dark": "false",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "true",
+    "dark": "false",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "true",
+    "dark": "true",
+    "turn": "0"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "true",
+    "dark": "true",
+    "turn": "1"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "true",
+    "dark": "true",
+    "turn": "2"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "true",
+    "dark": "true",
+    "turn": "3"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "true",
+    "dark": "true",
+    "turn": "4"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "playing": "true",
+    "dark": "true",
+    "turn": "5"
+   },
+   "apply": {
+    "model": "musicxcst:block/dj_table_t5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "0",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_light_t0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "0",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_light_t0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "0",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_light_t0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "0",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_light_t0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "0",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_light_t0"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "0",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_light_t0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "0",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_light_t0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "0",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_light_t0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "0",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_light_t0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "0",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_light_t0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "0",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_light_t0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "0",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_light_t0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "0",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_light_t0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "0",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_light_t0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "0",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_light_t0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "0",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_light_t0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "0",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_light_t0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "0",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_light_t0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "0",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_light_t0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "0",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_light_t0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "1",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_light_t1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "1",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_light_t1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "1",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_light_t1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "1",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_light_t1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "1",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_light_t1"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "1",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_light_t1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "1",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_light_t1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "1",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_light_t1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "1",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_light_t1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "1",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_light_t1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "1",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_light_t1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "1",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_light_t1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "1",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_light_t1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "1",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_light_t1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "1",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_light_t1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "1",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_light_t1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "1",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_light_t1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "1",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_light_t1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "1",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_light_t1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "1",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_light_t1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "2",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_light_t2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "2",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_light_t2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "2",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_light_t2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "2",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_light_t2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "2",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_light_t2"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "2",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_light_t2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "2",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_light_t2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "2",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_light_t2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "2",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_light_t2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "2",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_light_t2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "2",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_light_t2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "2",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_light_t2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "2",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_light_t2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "2",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_light_t2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "2",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_light_t2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "2",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_light_t2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "2",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_light_t2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "2",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_light_t2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "2",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_light_t2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "2",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_light_t2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "3",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_light_t3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "3",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_light_t3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "3",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_light_t3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "3",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_light_t3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "3",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_light_t3"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "3",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_light_t3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "3",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_light_t3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "3",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_light_t3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "3",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_light_t3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "3",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_light_t3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "3",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_light_t3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "3",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_light_t3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "3",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_light_t3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "3",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_light_t3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "3",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_light_t3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "3",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_light_t3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "3",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_light_t3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "3",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_light_t3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "3",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_light_t3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "3",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_light_t3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "4",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_light_t4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "4",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_light_t4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "4",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_light_t4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "4",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_light_t4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "4",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_light_t4"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "4",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_light_t4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "4",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_light_t4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "4",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_light_t4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "4",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_light_t4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "4",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_light_t4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "4",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_light_t4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "4",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_light_t4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "4",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_light_t4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "4",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_light_t4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "4",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_light_t4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "4",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_light_t4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "4",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_light_t4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "4",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_light_t4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "4",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_light_t4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "4",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_light_t4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "5",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_light_t5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "5",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_light_t5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "5",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_light_t5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "5",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_light_t5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "false",
+    "turn": "5",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_light_t5"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "5",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_light_t5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "5",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_light_t5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "5",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_light_t5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "5",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_light_t5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "false",
+    "turn": "5",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_light_t5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "5",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_light_t5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "5",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_light_t5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "5",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_light_t5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "5",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_light_t5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "false",
+    "turn": "5",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_light_t5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "5",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_light_t5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "5",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_light_t5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "5",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_light_t5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "5",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_light_t5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "false",
+    "turn": "5",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_light_t5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "0",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_dark_t0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "0",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_dark_t0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "0",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_dark_t0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "0",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_dark_t0"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "0",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_dark_t0"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "0",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_dark_t0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "0",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_dark_t0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "0",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_dark_t0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "0",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_dark_t0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "0",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_dark_t0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "0",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_dark_t0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "0",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_dark_t0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "0",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_dark_t0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "0",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_dark_t0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "0",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_dark_t0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "0",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_dark_t0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "0",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_dark_t0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "0",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_dark_t0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "0",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_dark_t0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "0",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_dark_t0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "1",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_dark_t1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "1",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_dark_t1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "1",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_dark_t1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "1",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_dark_t1"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "1",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_dark_t1"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "1",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_dark_t1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "1",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_dark_t1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "1",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_dark_t1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "1",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_dark_t1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "1",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_dark_t1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "1",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_dark_t1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "1",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_dark_t1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "1",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_dark_t1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "1",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_dark_t1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "1",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_dark_t1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "1",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_dark_t1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "1",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_dark_t1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "1",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_dark_t1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "1",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_dark_t1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "1",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_dark_t1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "2",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_dark_t2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "2",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_dark_t2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "2",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_dark_t2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "2",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_dark_t2"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "2",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_dark_t2"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "2",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_dark_t2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "2",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_dark_t2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "2",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_dark_t2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "2",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_dark_t2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "2",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_dark_t2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "2",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_dark_t2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "2",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_dark_t2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "2",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_dark_t2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "2",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_dark_t2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "2",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_dark_t2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "2",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_dark_t2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "2",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_dark_t2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "2",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_dark_t2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "2",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_dark_t2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "2",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_dark_t2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "3",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_dark_t3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "3",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_dark_t3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "3",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_dark_t3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "3",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_dark_t3"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "3",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_dark_t3"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "3",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_dark_t3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "3",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_dark_t3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "3",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_dark_t3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "3",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_dark_t3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "3",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_dark_t3",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "3",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_dark_t3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "3",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_dark_t3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "3",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_dark_t3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "3",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_dark_t3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "3",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_dark_t3",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "3",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_dark_t3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "3",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_dark_t3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "3",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_dark_t3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "3",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_dark_t3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "3",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_dark_t3",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "4",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_dark_t4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "4",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_dark_t4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "4",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_dark_t4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "4",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_dark_t4"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "4",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_dark_t4"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "4",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_dark_t4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "4",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_dark_t4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "4",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_dark_t4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "4",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_dark_t4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "4",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_dark_t4",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "4",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_dark_t4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "4",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_dark_t4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "4",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_dark_t4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "4",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_dark_t4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "4",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_dark_t4",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "4",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_dark_t4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "4",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_dark_t4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "4",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_dark_t4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "4",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_dark_t4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "4",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_dark_t4",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "5",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_dark_t5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "5",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_dark_t5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "5",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_dark_t5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "5",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_dark_t5"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dark": "true",
+    "turn": "5",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_dark_t5"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "5",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_dark_t5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "5",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_dark_t5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "5",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_dark_t5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "5",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_dark_t5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dark": "true",
+    "turn": "5",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_dark_t5",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "5",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_dark_t5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "5",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_dark_t5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "5",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_dark_t5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "5",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_dark_t5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dark": "true",
+    "turn": "5",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_dark_t5",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "5",
+    "on_top": "small|bar|pillar|wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/dj_table_dark_t5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "5",
+    "on_top": "small"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_small_dark_t5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "5",
+    "on_top": "bar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_bar_dark_t5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "5",
+    "on_top": "pillar"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_pillar_dark_t5",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dark": "true",
+    "turn": "5",
+    "on_top": "wide"
+   },
+   "apply": {
+    "model": "musicxcst:block/riser/plate_wide_dark_t5",
+    "y": 270
+   }
+  }
+ ]
+}

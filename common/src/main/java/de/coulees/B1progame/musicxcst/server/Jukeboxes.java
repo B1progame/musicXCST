@@ -48,7 +48,7 @@ public final class Jukeboxes {
 
     private static final class Session {
         private final String musicId;
-        private final long startedAt = System.currentTimeMillis();
+        private long startedAt = System.currentTimeMillis();
         private final Listeners listeners = new Listeners();
 
         private Session(String musicId) {
@@ -68,7 +68,7 @@ public final class Jukeboxes {
     public void holds(ServerLevel level, BlockPos pos, ItemStack stack) {
         Where where = new Where(level.dimension(), pos.immutable());
         Session session = sessions.get(where);
-        DiscData disc = stack.is(Content.BLUEPRINT_CD) ? DiscData.fromStack(stack) : null;
+        DiscData disc = stack.is(Content.BLUEPRINT_CD) || de.coulees.B1progame.musicxcst.item.Albums.is(stack) ? DiscData.fromStack(stack) : null;
         if (disc == null) {
             if (session != null) {
                 stop(level, pos);
@@ -93,6 +93,13 @@ public final class Jukeboxes {
         }
         sessions.put(where, new Session(entry.musicId));
         update(level.getServer(), where, sessions.get(where));
+    }
+
+    /** Everybody who hears a jukebox right now. */
+    public Set<UUID> listeners() {
+        Set<UUID> out = new java.util.HashSet<>();
+        sessions.values().forEach(session -> out.addAll(session.listeners.all()));
+        return out;
     }
 
     public void stop(ServerLevel level, BlockPos pos) {
@@ -122,8 +129,8 @@ public final class Jukeboxes {
                 continue;
             }
             if (level == null || !level.isLoaded(where.pos)) {
-                sessions.remove(where);
-                session.listeners.all().forEach(id -> send(server, id, new Packets.Stop(where.pos)));
+                // nobody is near: the song runs on in time, so coming back finds it further along
+                session.listeners.update(Set.of(), id -> { }, id -> send(server, id, new Packets.Stop(where.pos)));
                 continue;
             }
             MusicEntry entry = music.index().get(session.musicId);
@@ -131,8 +138,16 @@ public final class Jukeboxes {
                 stop(level, where.pos);
                 continue;
             }
-            boolean ended = !settings(where).looping && entry.durationMillis > 0
+            boolean album = de.coulees.B1progame.musicxcst.item.Albums.is(jukebox.getTheItem());
+            boolean ended = (album || !settings(where).looping) && entry.durationMillis > 0
                     && System.currentTimeMillis() - session.startedAt >= entry.durationMillis;
+            if (ended && album) {
+                // an album never runs out: on to another of its discs
+                de.coulees.B1progame.musicxcst.item.Albums.shuffle(jukebox.getTheItem());
+                jukebox.setChanged();
+                stop(level, where.pos);
+                continue;
+            }
             if (ended) {
                 jukebox.popOutTheItem();
                 stop(level, where.pos);
@@ -150,9 +165,10 @@ public final class Jukeboxes {
         }
         int radius = music.config().playbackRadiusBlocks;
         Vec3 center = Vec3.atCenterOf(where.pos);
+        double reach = radius + Listeners.AHEAD_BLOCKS;
         Set<UUID> inRange = new HashSet<>();
         for (ServerPlayer player : level.players()) {
-            if (player.position().distanceToSqr(center) <= (double) radius * radius) {
+            if (player.position().distanceToSqr(center) <= reach * reach) {
                 inRange.add(player.getUUID());
             }
         }
@@ -192,11 +208,37 @@ public final class Jukeboxes {
         }
     }
 
+    /** Jumps to a second of the song; everybody who hears it gets the song again from there. */
+    void seek(ServerPlayer player, Packets.JukeboxSeek seek) {
+        if (!canUse(player, seek.pos())) {
+            return;
+        }
+        Where where = new Where(player.level().dimension(), seek.pos().immutable());
+        Session session = sessions.get(where);
+        MusicEntry entry = session == null ? null : music.index().get(session.musicId);
+        if (entry == null || entry.durationMillis <= 0) {
+            return;
+        }
+        long target = Math.max(0, Math.min(entry.durationMillis - 1500, seek.seconds() * 1000L));
+        session.startedAt = System.currentTimeMillis() - target;
+        MinecraftServer server = player.level().getServer();
+        for (UUID id : session.listeners.all()) {
+            send(server, id, new Packets.Stop(where.pos));
+            session.listeners.forget(id);
+        }
+        update(server, where, session);
+    }
+
     private static boolean canUse(ServerPlayer player, BlockPos pos) {
         return player.blockPosition().distSqr(pos) <= 64.0 && player.level().getBlockState(pos).is(Blocks.JUKEBOX);
     }
 
     private void invalidate(ServerLevel level, BlockPos pos, ItemStack stack, DiscData disc, String status) {
+        if (de.coulees.B1progame.musicxcst.item.Albums.is(stack)) {
+            // one song of the album is gone: try another one
+            de.coulees.B1progame.musicxcst.item.Albums.shuffle(stack);
+            return;
+        }
         disc.withStatus(MusicStatus.ACTIVE.equals(status) ? MusicStatus.INVALID : status).writeTo(stack);
         if (level.getBlockEntity(pos) instanceof JukeboxBlockEntity jukebox) {
             jukebox.setSongItemWithoutPlaying(stack);

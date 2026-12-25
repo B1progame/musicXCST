@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "musicxcst:subwoofer",
+    "minecraft:black_dye"
+  ],
+  "result": {
+    "id": "musicxcst:subwoofer_dark",
+    "count": 1
+  }
+}

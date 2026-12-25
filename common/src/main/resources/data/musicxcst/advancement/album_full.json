@@ -1,0 +1,28 @@
+{
+  "parent": "musicxcst:album_first",
+  "display": {
+    "icon": {
+      "id": "musicxcst:album_iron"
+    },
+    "title": {
+      "translate": "advancements.musicxcst.album_full.title"
+    },
+    "description": {
+      "translate": "advancements.musicxcst.album_full.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

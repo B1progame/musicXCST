@@ -77,6 +77,10 @@ public final class JukeboxScreen extends Screen {
         Ui.Button done = new Ui.Button(left + (modern ? 134 : 161), top + (modern ? 134 : 84), modern ? 122 : 50,
                 modern ? 16 : 15, CommonComponents.GUI_DONE, button -> onClose()).primary();
         // the drawing already shows these two as green buttons
+        if (modern) {
+            addRenderableWidget(new Ui.Button(left + 108 + 54, top + 38, 20, 12, Component.literal("-10"), button -> skip(-10)));
+            addRenderableWidget(new Ui.Button(left + 108 + 74, top + 38, 20, 12, Component.literal("+10"), button -> skip(10)));
+        }
         addRenderableWidget(modern ? loop : loop.bare());
         addRenderableWidget(modern ? done : done.bare());
     }
@@ -97,6 +101,65 @@ public final class JukeboxScreen extends Screen {
         }
         return Component.translatable("screen.musicxcst.jukebox.loop",
                 looping ? CommonComponents.OPTION_ON : CommonComponents.OPTION_OFF);
+    }
+
+    /** Where the progress bar is on screen: x, y, width. */
+    private int[] barSpot() {
+        return Ui.modern() ? new int[] {left() + 108, top() + 53, 148} : new int[] {left() + 64, top() + 84, 92};
+    }
+
+    private void skip(int seconds) {
+        Playback.Now now = Playback.now(pos);
+        if (now != null) {
+            seekTo(now.elapsedMillis() / 1000 + seconds);
+        }
+    }
+
+    private void seekTo(long seconds) {
+        Playback.Now now = Playback.now(pos);
+        if (now != null && now.durationMillis() > 0) {
+            ClientMusic.send(new Packets.JukeboxSeek(pos, (int) Math.max(0, seconds)));
+        }
+    }
+
+    @Override
+    public boolean mouseClicked(net.minecraft.client.input.MouseButtonEvent event, boolean doubleClick) {
+        Playback.Now now = Playback.now(pos);
+        int[] bar = barSpot();
+        if (now != null && now.durationMillis() > 0 && event.x() >= bar[0] && event.x() < bar[0] + bar[2]
+                && event.y() >= bar[1] - 3 && event.y() < bar[1] + 8) {
+            aim = barTime(now, event.x());
+            return true;
+        }
+        return super.mouseClicked(event, doubleClick);
+    }
+
+    /** Where the mouse holds the progress bar, in milliseconds; -1 while it does not. */
+    private long aim = -1;
+
+    private long barTime(Playback.Now now, double x) {
+        int[] bar = barSpot();
+        return (long) (Math.max(0, Math.min(1, (x - bar[0]) / bar[2])) * now.durationMillis());
+    }
+
+    @Override
+    public boolean mouseDragged(net.minecraft.client.input.MouseButtonEvent event, double dragX, double dragY) {
+        Playback.Now now = Playback.now(pos);
+        if (aim >= 0 && now != null) {
+            aim = barTime(now, event.x());
+            return true;
+        }
+        return super.mouseDragged(event, dragX, dragY);
+    }
+
+    @Override
+    public boolean mouseReleased(net.minecraft.client.input.MouseButtonEvent event) {
+        if (aim >= 0) {
+            seekTo(aim / 1000);
+            aim = -1;
+            return true;
+        }
+        return super.mouseReleased(event);
     }
 
     /** Heard at once here; the server is told at most ten times a second. */
@@ -167,7 +230,11 @@ public final class JukeboxScreen extends Screen {
         String length = now.durationMillis() > 0 ? Player.time(now.durationMillis()) : "-:--";
         g.text(font, Player.time(now.elapsedMillis()), x, top + 42, Ui.faint(), false);
         g.text(font, length, x + 148 - font.width(length), top + 42, Ui.faint(), false);
-        Ui.bar(g, x, top + 53, 148, 5, now.durationMillis() > 0 ? now.elapsedMillis() / (double) now.durationMillis() : 0);
+        double done = now.durationMillis() > 0 ? Math.min(1, (aim >= 0 ? aim : now.elapsedMillis()) / (double) now.durationMillis()) : 0;
+        Ui.bar(g, x, top + 53, 148, 5, done);
+        if (now.durationMillis() > 0) {
+            Ui.round(g, x + (int) Math.round(done * 144), top + 50, 4, 11, 2, aim >= 0 ? 0xFFFFFFFF : Ui.ACCENT);
+        }
         player.equalizer(g, x, top + 64, 148, 42, now.bands(), passed);
     }
 

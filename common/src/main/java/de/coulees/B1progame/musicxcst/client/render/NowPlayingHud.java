@@ -18,6 +18,7 @@ public final class NowPlayingHud {
 
     public static void extract(GuiGraphicsExtractor g) {
         Minecraft minecraft = Minecraft.getInstance();
+        SoundFinderHud.extract(g);
         ClientSettings.NowPlaying mode = ClientSettings.nowPlaying();
         float passed = PLAYER.frame();
         if (ClientSettings.popupStyle() != ClientSettings.PopupStyle.CARD || mode == ClientSettings.NowPlaying.OFF

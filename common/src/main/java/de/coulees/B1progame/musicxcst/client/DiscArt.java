@@ -48,7 +48,8 @@ public final class DiscArt {
         if (!disc.artHash().isEmpty()) {
             return fromFile(disc.artHash(), disc.style());
         }
-        return fromOldPixels(DiscData.tag(stack), disc.style());
+        var own = DiscData.tag(stack);
+        return own == null ? null : fromOldPixels(own, disc.style());
     }
 
     /** The full circle of art, for the players on screen. Null while loading. */
@@ -60,6 +61,19 @@ public final class DiscArt {
         Identifier known = TEXTURES.get(key);
         if (known == null) {
             load(key, hash, image -> round(decode(image, 256)));
+        }
+        return known;
+    }
+
+    /** The art as a square picture (a preview of the film on a screen). Null while loading. */
+    public static Identifier square(String hash) {
+        if (hash.isEmpty()) {
+            return null;
+        }
+        String key = hash + "_square";
+        Identifier known = TEXTURES.get(key);
+        if (known == null) {
+            load(key, hash, image -> decode(image, 256));
         }
         return known;
     }

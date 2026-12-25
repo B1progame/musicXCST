@@ -7,6 +7,7 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import de.coulees.B1progame.musicxcst.client.render.CdWriterBlockRenderer;
 import de.coulees.B1progame.musicxcst.client.render.NowPlayingRenderer;
 import de.coulees.B1progame.musicxcst.client.screen.CdWriterScreen;
+import de.coulees.B1progame.musicxcst.client.screen.SpeakerScreen;
 import de.coulees.B1progame.musicxcst.init.Content;
 import de.coulees.B1progame.musicxcst.net.Packets;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -29,9 +30,20 @@ public final class MusicxcstNeoForgeClient {
     public MusicxcstNeoForgeClient(IEventBus bus, ModContainer container) {
         container.registerExtensionPoint(IConfigScreenFactory.class, (mod, parent) -> new SettingsScreen(parent));
         bus.addListener(RegisterClientPayloadHandlersEvent.class, event -> Packets.TO_CLIENT.forEach(entry -> receive(event, entry)));
-        bus.addListener(RegisterMenuScreensEvent.class, event -> event.register(Content.CD_WRITER_MENU, CdWriterScreen::new));
+        bus.addListener(RegisterMenuScreensEvent.class, event -> {
+            event.register(Content.CD_WRITER_MENU, CdWriterScreen::new);
+            event.register(Content.SPEAKER_MENU, de.coulees.B1progame.musicxcst.client.screen.Screens::create);
+        });
         bus.addListener(EntityRenderersEvent.RegisterRenderers.class, event -> {
             event.registerBlockEntityRenderer(Content.CD_WRITER_ENTITY, CdWriterBlockRenderer::new);
+            for (var type : java.util.List.of(Content.SPEAKER_ENTITY, Content.SOUNDBAR_ENTITY, Content.SUBWOOFER_ENTITY, Content.TOWER_ENTITY)) {
+                event.registerBlockEntityRenderer(type, context -> new de.coulees.B1progame.musicxcst.client.render.WrenchOverlayRenderer());
+            }
+            event.registerBlockEntityRenderer(Content.DJ_ENTITY, context -> new de.coulees.B1progame.musicxcst.client.render.DjLightsRenderer());
+            de.coulees.B1progame.musicxcst.client.screen.Screens.register("dj", de.coulees.B1progame.musicxcst.client.screen.DjScreen::new);
+            event.registerBlockEntityRenderer(Content.VIDEO_ENTITY, context -> new de.coulees.B1progame.musicxcst.client.render.TvRenderer());
+            event.registerBlockEntityRenderer(Content.BIGTV_ENTITY, context -> new de.coulees.B1progame.musicxcst.client.render.TvRenderer());
+            event.registerBlockEntityRenderer(Content.PROJECTOR_ENTITY, context -> new de.coulees.B1progame.musicxcst.client.render.TvRenderer());
             event.registerBlockEntityRenderer(BlockEntityTypes.JUKEBOX, context -> new NowPlayingRenderer());
         });
         bus.addListener(RegisterGuiLayersEvent.class, event -> event.registerAboveAll(Musicxcst.id("now_playing"),

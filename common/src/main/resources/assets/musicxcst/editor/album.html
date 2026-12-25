@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Album editor</title>
+<style>
+  :root {
+    --night:#110e16; --desk:#1a1621; --raise:#241f2d; --line:#383144; --text:#f3ede2; --soft:#aaa1b8;
+    --metal:#d4a53a; --metal-hi:#f4d588; --metal-lo:#8a6615;
+    --paper:#efe3c6; --edge:#d9c89f; --ink:#3b2a1c; --faint:#8c765a; --accent:#a82a35;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --spring:cubic-bezier(.22,1.2,.36,1); --glide:cubic-bezier(.6,.02,.2,1);
+  }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  html { background:var(--night); }
+  body { margin:0; height:100vh; min-height:640px; color:var(--text); font:14px/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;
+         display:grid; grid-template-rows:auto minmax(0,1fr) auto; grid-template-columns:minmax(0,1fr) 292px; overflow-x:hidden;
+         background:radial-gradient(900px 560px at 38% 38%, color-mix(in srgb,var(--metal) 14%,transparent), transparent 70%),
+                    radial-gradient(1200px 800px at 50% 40%, #241d30, var(--night) 75%) fixed; }
+  #dust { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+  header, main, .shelf, aside { position:relative; z-index:1; }
+  input, textarea, button { font:inherit; color:inherit; }
+  input, textarea { background:#0d0b11; border:1px solid var(--line); border-radius:10px; padding:9px 12px; width:100%; }
+  button { display:inline-flex; align-items:center; justify-content:center; gap:8px; background:var(--raise); border:1px solid var(--line);
+           border-radius:10px; padding:9px 15px; cursor:pointer; transition:transform .18s var(--spring), border-color .15s, background .15s, box-shadow .2s; }
+  button:hover:not(:disabled) { transform:translateY(-2px); border-color:color-mix(in srgb,var(--metal) 60%,var(--line)); box-shadow:0 8px 18px #0006; }
+  button:active:not(:disabled) { transform:translateY(0) scale(.97); }
+  button:disabled { opacity:.4; cursor:default; }
+  button.main { background:linear-gradient(180deg,var(--metal-hi),var(--metal)); border-color:var(--metal-lo); color:#17130a; font-weight:600; position:relative; overflow:hidden; }
+  button.main::after { content:""; position:absolute; top:0; bottom:0; width:40px; left:-60px; transform:skewX(-20deg); background:#fff8; }
+  button.main:hover:not(:disabled)::after { left:calc(100% + 30px); transition:left .55s ease; }
+  :focus-visible { outline:2px solid var(--metal-hi); outline-offset:2px; }
+  svg.i { width:17px; height:17px; flex:none; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  h2 { font-family:var(--serif); font-weight:500; font-size:17px; margin:0; }
+  p { margin:0; }
+  .note { color:var(--soft); font-size:13px; }
+
+  header { grid-column:1/-1; display:flex; align-items:center; gap:14px; padding:14px 22px; }
+  .badge { display:flex; align-items:center; gap:11px; font-family:var(--serif); font-size:17px; }
+  .coin { width:30px; height:30px; border-radius:50%; background:conic-gradient(from 210deg,var(--metal-lo),var(--metal-hi),var(--metal),var(--metal-lo),var(--metal-hi),var(--metal-lo)); box-shadow:inset 0 0 0 6px #0003; animation:spin 9s linear infinite; }
+  #title { width:300px; font-family:var(--serif); font-size:17px; background:transparent; }
+  #state { flex:1; min-width:0; text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--soft); }
+  #state.pop { animation:pop .45s var(--spring); }
+  #openStudio { border-color:color-mix(in srgb,var(--metal) 55%,var(--line)); }
+
+  main { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:6px 24px; min-width:0; }
+  .tilt { width:min(900px,100%); perspective:2400px; }
+  .cover { padding:14px; border-radius:16px; transition:transform .5s ease-out; transform-style:preserve-3d;
+           background:linear-gradient(135deg,var(--metal-hi),var(--metal) 22%,var(--metal-lo) 48%,var(--metal) 72%,var(--metal-hi));
+           box-shadow:0 40px 80px #000c, inset 0 0 0 1px #fff4, inset 0 0 0 7px #0003; }
+  .book { position:relative; display:grid; grid-template-columns:1fr 1fr; height:min(540px,calc(100vh - 270px)); min-height:370px; perspective:2200px; }
+  .page { position:relative; display:flex; flex-direction:column; gap:12px; padding:28px 30px; min-width:0; min-height:0; background-color:var(--paper); color:var(--ink); }
+  .page.left { --veil:19%; align-items:center; justify-content:center; text-align:center; border-radius:7px 0 0 7px; box-shadow:inset -30px 0 34px -28px #000b; }
+  .page.right { --veil:55%; border-radius:0 7px 7px 0; box-shadow:inset 30px 0 34px -28px #0009; }
+  .page[data-print="lines"] { background-image:repeating-linear-gradient(transparent 0 29px, color-mix(in srgb,var(--ink) 16%,transparent) 29px 30px); }
+  .page[data-print="dots"] { background-image:radial-gradient(color-mix(in srgb,var(--ink) 30%,transparent) 1.2px,transparent 1.8px); background-size:18px 18px; }
+  .page[data-print="stars"] { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpath d='M20 14v12M14 20h12M66 58v10M61 63h10M70 16v6M67 19h6M24 68v6M21 71h6' stroke='%23999' stroke-width='1.4' opacity='.55'/%3E%3C/svg%3E"); }
+  .page[data-print="waves"] { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='34'%3E%3Cpath d='M0 17q15-10 30 0t30 0' fill='none' stroke='%23999' stroke-width='1.3' opacity='.45'/%3E%3C/svg%3E"); }
+  .page[data-picture] { background-image:linear-gradient(color-mix(in srgb,var(--paper) var(--veil),transparent),color-mix(in srgb,var(--paper) var(--veil),transparent)),var(--picture); background-size:100% 100%; }
+  .page textarea { background:transparent; border-color:transparent; color:var(--ink); }
+  .page textarea:hover:not(:disabled), .page textarea:focus { border-color:var(--edge); background:color-mix(in srgb,var(--paper) 45%,transparent); }
+  .page ::placeholder { color:var(--faint); }
+  .heading { font-family:var(--serif); font-size:23px; line-height:29px; text-align:center; color:var(--accent) !important; resize:none; overflow:hidden; flex:none; }
+  .body { flex:1; min-height:0; resize:none; scrollbar-width:thin; scrollbar-color:color-mix(in srgb,var(--faint) 55%,transparent) transparent; font-family:var(--serif); padding-top:0; padding-bottom:0; }
+  .ribbon { position:absolute; top:-15px; left:calc(50% - 10px); width:20px; height:74px; background:linear-gradient(90deg,#8e1f2b,#c22f3e 50%,#8e1f2b); clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%); box-shadow:0 4px 8px #0006; z-index:3; transform-origin:top; animation:sway 6s ease-in-out infinite; }
+  .count { color:var(--faint); font-size:12px; text-align:right; }
+  .faint { color:var(--faint); font-size:13px; }
+  .name { font-family:var(--serif); font-size:25px; line-height:1.25; overflow-wrap:anywhere; }
+
+  .sleeve { position:relative; width:230px; height:190px; flex:none; }
+  .sleeve .disc { position:absolute; left:66px; top:10px; width:170px; aspect-ratio:1; border-radius:50%; display:grid; place-items:center; box-shadow:0 14px 26px #0007;
+    background:conic-gradient(from 20deg,transparent 0 8%,#fff3 13%,transparent 19% 55%,#fff2 62%,transparent 70%),repeating-radial-gradient(circle,#141318 0 3px,#232029 3px 4px);
+    animation:slideOut .7s var(--spring) both, spin 4s linear .7s infinite; }
+  .disc::after { content:""; width:64px; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,var(--paper) 0 5px,var(--label,var(--accent)) 6px 20px,#0003 21px,var(--label,var(--accent)) 22px); }
+  .sleeve .jacket { position:absolute; left:0; top:0; width:190px; height:190px; border-radius:5px; overflow:hidden;
+    background:linear-gradient(150deg,color-mix(in srgb,var(--label,var(--metal)) 88%,#fff),color-mix(in srgb,var(--label,var(--metal)) 55%,#000)); box-shadow:6px 8px 22px #0007; }
+  .jacket::after { content:""; position:absolute; inset:14px; border:1px solid #fff7; }
+  .jacket span { position:absolute; left:26px; right:26px; bottom:24px; font:600 15px/1.25 var(--serif); color:#fff; text-shadow:0 1px 4px #000a; overflow:hidden; max-height:60px; }
+
+  .lid { position:absolute; top:0; bottom:0; left:50%; width:50%; transform-origin:left; z-index:6; border-radius:0 7px 7px 0; backface-visibility:hidden;
+         background:linear-gradient(135deg,var(--metal-hi),var(--metal) 30%,var(--metal-lo) 62%,var(--metal)); box-shadow:inset 0 0 0 12px #0002, inset 0 0 0 14px #fff4;
+         animation:openLid 1.1s var(--glide) .15s forwards; }
+  .leaf { position:absolute; top:0; bottom:0; width:50%; transform-style:preserve-3d; z-index:4; }
+  .leaf > .page { position:absolute; inset:0; backface-visibility:hidden; }
+  .leaf > .page.back { transform:rotateY(180deg); }
+  .leaf > .page::before { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg,#0004,transparent 40%,#fff2 70%,#0002); opacity:0; animation:shadeTurn .7s ease-in-out; }
+  .held { position:absolute; top:0; bottom:0; width:50%; z-index:3; pointer-events:none; }
+  .held > .page { position:absolute; inset:0; }
+
+  .turn { display:flex; gap:14px; align-items:center; color:var(--soft); }
+  .turn button { width:42px; height:36px; padding:0; border-radius:50%; }
+
+  .shelf { grid-column:1; display:flex; gap:12px; overflow-x:auto; padding:14px 24px 16px; scrollbar-width:thin; scrollbar-color:var(--line) transparent; }
+  .shelf button { flex:none; width:104px; flex-direction:column; gap:6px; padding:9px 7px 7px; background:#ffffff08; }
+  .shelf button[aria-current="true"] { background:var(--raise); border-color:var(--metal); transform:translateY(-6px); }
+  .shelf .dot { width:54px; height:54px; border-radius:50%; background:radial-gradient(circle,var(--paper) 0 2px,var(--label,#666) 3px 11px,#17151c 12px 18px,#26222d 19px,#17151c 21px); box-shadow:0 4px 10px #0008; position:relative; }
+  .shelf button[aria-current="true"] .dot { animation:spin 3s linear infinite; background-image:conic-gradient(transparent 0 10%,#fff3 14%,transparent 20%),radial-gradient(circle,var(--paper) 0 2px,var(--label,#666) 3px 11px,#17151c 12px 18px,#26222d 19px,#17151c 21px); }
+  .shelf .label { width:100%; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .shelf .bars { display:flex; align-items:flex-end; gap:3px; height:9px; }
+  .shelf .bars i { width:3px; height:3px; background:var(--line); border-radius:1px; }
+  .shelf .yes .bars i { background:var(--metal-hi); height:7px; }
+  .shelf button[aria-current="true"] .bars i { animation:eq .8s ease-in-out infinite alternate; }
+  .bars i:nth-child(2) { animation-delay:.2s !important; } .bars i:nth-child(3) { animation-delay:.45s !important; } .bars i:nth-child(4) { animation-delay:.1s !important; }
+
+  aside { grid-column:2; grid-row:2/4; margin:6px 18px 18px 0; padding:18px; border-radius:18px; background:#1a1621e6; border:1px solid var(--line); overflow:auto; display:flex; flex-direction:column; gap:14px; }
+  .swatches { display:flex; flex-wrap:wrap; gap:9px; }
+  .swatches button, .swatches input { width:36px; height:36px; padding:0; border-radius:50%; flex:none; }
+  .swatches button[aria-pressed="true"] { outline:2px solid var(--metal-hi); outline-offset:3px; }
+  .swatches input[type=color] { border:1px dashed var(--soft); padding:3px; }
+  .prints { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; }
+  .prints button { height:44px; padding:0; font-size:12px; }
+  .prints button[aria-pressed="true"] { border-color:var(--metal); background:color-mix(in srgb,var(--metal) 22%,var(--raise)); }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  details { border-top:1px solid var(--line); padding-top:12px; }
+  summary { cursor:pointer; color:var(--soft); }
+  .steps { padding-left:20px; margin:10px 0 0; display:flex; flex-direction:column; gap:8px; }
+  kbd { font:12px ui-monospace,Consolas,monospace; border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:1px 6px; }
+
+  /* ---- AI studio ---- */
+  .studio { position:fixed; inset:0; z-index:20; display:grid; grid-template-rows:auto minmax(0,1fr) auto; background:radial-gradient(900px 500px at 15% 0,color-mix(in srgb,var(--metal) 16%,transparent),transparent 70%),#130f19; animation:rise .45s var(--spring); }
+  .studio.closing { animation:sink .25s ease-in forwards; }
+  .studio > header { padding:16px 28px; }
+  .studio h1 { margin:0; font:500 24px var(--serif); }
+  .rail { display:flex; gap:6px; margin-left:auto; margin-right:18px; }
+  .rail button { border-radius:99px; background:none; padding:6px 16px; color:var(--soft); }
+  .rail button[aria-current="step"] { color:#17130a; background:var(--metal-hi); border-color:var(--metal-lo); }
+  .stage { overflow:auto; padding:6px 28px 24px; }
+  .step { max-width:920px; margin:0 auto; display:flex; flex-direction:column; gap:18px; animation:stepIn .4s var(--spring); }
+  .choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+  .choices button { flex-direction:column; align-items:flex-start; gap:6px; padding:12px; text-align:left; }
+  .choices button small { color:var(--soft); line-height:1.35; }
+  .choices button[aria-pressed="true"] { border-color:var(--metal); background:color-mix(in srgb,var(--metal) 18%,var(--raise)); box-shadow:inset 0 0 0 1px var(--metal); }
+  .chip-art { width:100%; height:44px; border-radius:6px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chips button { border-radius:99px; padding:6px 14px; }
+  .chips button[aria-pressed="true"] { background:color-mix(in srgb,var(--metal) 26%,var(--raise)); border-color:var(--metal); }
+  .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
+  .field { display:flex; flex-direction:column; gap:8px; }
+  .picks { max-height:170px; overflow:auto; display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:7px; border:1px solid var(--line); border-radius:10px; padding:11px 13px; }
+  .picks label, .switch { display:flex; gap:9px; align-items:center; cursor:pointer; }
+  .picks input, .switch input { width:auto; accent-color:var(--metal); }
+  .big { padding:14px 22px; font-size:16px; align-self:flex-start; }
+  .buttons { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; }
+  .card { position:relative; border-radius:10px; overflow:hidden; min-height:270px; background:var(--paper); color:var(--ink); border:2px solid transparent; cursor:pointer; animation:deal .5s var(--spring) both; transition:transform .2s var(--spring), opacity .2s; text-align:left; }
+  .card:hover { transform:translateY(-4px) rotate(-.4deg); }
+  .card img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .card .words { position:relative; margin:10px; padding:10px; border-radius:8px; background:color-mix(in srgb,var(--paper) 86%,transparent); font:13px/1.45 var(--serif); }
+  .card .words b { display:block; color:var(--accent); font-size:15px; margin-bottom:4px; }
+  .card input { position:absolute; right:10px; bottom:10px; width:20px; height:20px; accent-color:var(--metal); }
+  .card.off { opacity:.4; }
+  .wait { display:flex; flex-direction:column; align-items:center; gap:12px; padding:20px; }
+  .wait .platter { width:92px; height:92px; border-radius:50%; background:radial-gradient(circle,var(--metal) 0 18px,#17151c 19px); animation:spin 1.4s linear infinite; box-shadow:0 0 40px color-mix(in srgb,var(--metal) 45%,transparent); background-image:conic-gradient(transparent 0 12%,#fff4 18%,transparent 26%),radial-gradient(circle,var(--metal) 0 18px,#17151c 19px); }
+  .missing { position:absolute; left:14px; bottom:14px; font-size:12px; opacity:.7; color:#4a2a20; }
+  .studio > footer { display:flex; gap:12px; justify-content:space-between; padding:14px 28px; border-top:1px solid var(--line); }
+  .progress { height:5px; border-radius:9px; background:var(--line); overflow:hidden; }
+  .progress i { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--metal),var(--metal-hi)); transition:width .35s ease; }
+
+  .spark { position:fixed; z-index:30; pointer-events:none; font-size:18px; color:var(--metal-hi); }
+
+  @keyframes spin { to { transform:rotate(360deg); } }
+  @keyframes pop { 40% { transform:scale(1.12); color:var(--metal-hi); } }
+  @keyframes sway { 50% { transform:rotate(2.5deg); } }
+  @keyframes slideOut { from { transform:translateX(-46px) rotate(-90deg); opacity:.4; } }
+  @keyframes openLid { to { transform:rotateY(-178deg); visibility:hidden; } }
+  @keyframes shadeTurn { 50% { opacity:1; } }
+  @keyframes eq { to { height:9px; } }
+  @keyframes rise { from { opacity:0; transform:translateY(40px) scale(.98); } }
+  @keyframes sink { to { opacity:0; transform:translateY(30px); } }
+  @keyframes stepIn { from { opacity:0; transform:translateX(30px); } }
+  @keyframes deal { from { opacity:0; transform:translateY(30px) rotate(3deg); } }
+
+  @media (max-width:1000px) { body { height:auto; grid-template-columns:minmax(0,1fr); } aside { grid-column:1; grid-row:auto; margin:0 14px 18px; } .book { height:520px; } }
+  @media (max-width:720px) { header { flex-wrap:wrap; } .book { grid-template-columns:1fr; height:auto; } .page.left { border-radius:7px 7px 0 0; } .page.right { border-radius:0 0 7px 7px; height:440px; } .lid, .ribbon { display:none; } #title { width:100%; } .rail { margin-left:0; } }
+  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<canvas id="dust" aria-hidden="true"></canvas>
+<header>
+  <div class="badge"><span class="coin" aria-hidden="true"></span><span id="albumName">Album</span></div>
+  <input id="title" maxlength="32" placeholder="Give the album a title" aria-label="Album title">
+  <span id="state" role="status"></span>
+  <button id="openStudio"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4zM19 16l.8 2.2 2.2.8-2.2.8L19 22l-.8-2.2-2.2-.8 2.2-.8z"/></svg>AI studio</button>
+  <button id="save" class="main"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/></svg>Save to the game</button>
+</header>
+
+<main>
+  <div class="tilt">
+    <div class="cover" id="cover">
+      <div class="book" id="book">
+        <span class="ribbon" aria-hidden="true"></span>
+        <section class="page left" id="left"></section>
+        <section class="page right" id="right">
+          <textarea id="heading" class="heading" maxlength="48" rows="1" aria-label="Page heading"></textarea>
+          <textarea id="text" class="body" maxlength="400" aria-label="Page text"></textarea>
+          <div class="count" id="count"></div>
+        </section>
+        <div class="lid" id="lid" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+  <div class="turn">
+    <button id="prev" aria-label="Previous page"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span id="where"></span>
+    <button id="next" aria-label="Next page"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</main>
+
+<nav id="list" class="shelf" aria-label="Pages"></nav>
+
+<aside>
+  <h2>This page</h2>
+  <div class="swatches" id="colours" role="group" aria-label="Page colour"></div>
+  <div class="prints" id="prints" role="group" aria-label="Page print"></div>
+  <div class="pair"><button id="choose">Add picture</button><button id="unpicture">Remove picture</button></div>
+  <input type="file" id="file" accept="image/*" hidden>
+  <button id="everywhere">Use colour and print on every page</button>
+  <h2>The whole book</h2>
+  <p class="note">The paper of all pages without a colour of their own.</p>
+  <div class="swatches" id="themes" role="group" aria-label="Book paper"></div>
+  <details>
+    <summary>How it works</summary>
+    <ol class="steps">
+      <li>Every disc in the album gets a double page. Pick it on the shelf below.</li>
+      <li>Write straight onto the paper.</li>
+      <li>Or open the <b>AI studio</b> and let an AI write and paint the book.</li>
+      <li>Save with <kbd>Ctrl</kbd> <kbd>S</kbd>. The album in your hand changes at once.</li>
+      <li>Turn pages with the arrows or <kbd>Page Up</kbd> <kbd>Page Down</kbd>.</li>
+    </ol>
+  </details>
+  <p class="note">Keep the game open while you write.</p>
+</aside>
+
+<div class="studio" id="studio" role="dialog" aria-modal="true" aria-label="AI studio" hidden>
+  <header>
+    <h1>AI studio</h1>
+    <div class="rail" id="rail"><button data-step="0">1 · Design it</button><button data-step="1">2 · Ask the AI</button><button data-step="2">3 · Review</button></div>
+    <button id="closeStudio" aria-label="Close the AI studio"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Close</button>
+  </header>
+  <div class="stage">
+    <section class="step" data-page="0">
+      <div class="field"><h2>What should it make?</h2><div class="choices" id="scopes"></div><div class="picks" id="picks" hidden></div></div>
+      <div class="field"><h2>Picture style</h2><p class="note">Every page gets a background in this style: a photo from the web, or a drawing by the AI.</p><div class="choices" id="styles"></div></div>
+      <div class="row">
+        <div class="field"><h2>Voice</h2><div class="chips" id="voices"></div></div>
+        <div class="field"><h2>Language</h2><div class="chips" id="languages"></div></div>
+        <div class="field"><h2>Length</h2><div class="chips" id="lengths"></div></div>
+      </div>
+      <div class="field"><h2>Anything else?</h2><textarea id="wishes" rows="3" aria-label="Your wishes" placeholder="We built our base to these songs. Mention the lighthouse on page 2."></textarea></div>
+    </section>
+
+    <section class="step" data-page="1" hidden>
+      <div class="field">
+        <h2>Use any AI chat</h2>
+        <p class="note">Copy the prompt into ChatGPT, Claude, Gemini or another AI that can search the web. Then paste its whole answer here.</p>
+        <div class="buttons"><button id="copy" class="main big">Copy the prompt</button></div>
+        <textarea id="prompt" rows="6" hidden readonly aria-label="The prompt"></textarea>
+        <textarea id="answer" rows="7" aria-label="The answer of the AI" placeholder="Paste the answer here. It is checked at once."></textarea>
+      </div>
+      <details>
+        <summary>Or let your own AI server do everything with one click</summary>
+        <div class="field" style="margin-top:12px">
+          <div class="row">
+            <input id="base" placeholder="http://localhost:11434/v1" aria-label="Server address">
+            <input id="model" placeholder="Model, for example llama3.2" list="models" aria-label="Model"><datalist id="models"></datalist>
+            <input id="key" type="password" autocomplete="off" placeholder="Key, only if the server asks" aria-label="Key">
+          </div>
+          <div class="buttons"><button id="find">Find models</button><button id="generate" class="main">Do it all for me</button></div>
+          <p class="note">Works with Ollama, LM Studio and others that speak the OpenAI format. The album title, song names, your texts and wishes are sent to that address. The key stays in this browser.</p>
+        </div>
+      </details>
+      <div class="wait" id="wait" hidden><div class="platter"></div><p id="waiting">Writing your book...</p><button id="stop">Stop</button></div>
+      <p class="note" id="problem" role="alert"></p>
+    </section>
+
+    <section class="step" data-page="2" hidden>
+      <div class="field">
+        <h2 id="found">Nothing to review yet</h2>
+        <p class="note">Click a page to leave it out.</p>
+        <div class="cards" id="cards"></div>
+      </div>
+      <div class="progress" id="progress" hidden><i></i></div>
+    </section>
+  </div>
+  <footer><button id="back">Back</button><span class="note" id="studioState"></span><button id="forward" class="main">Next</button></footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const query = location.search;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TIERS = { copper:['#b86b3f','#f0b08a','#6e3a1f','Copper'], iron:['#b9c0cc','#eef2f8','#6f7785','Iron'], gold:['#d4a53a','#f4d588','#8a6615','Gold'],
+                diamond:['#46bcbc','#a9f0ee','#1f6b6e','Diamond'], netherite:['#8a7280','#c3adba','#3d2f39','Netherite'] };
+const THEMES = [['#efe3c6','#d9c89f','#3b2a1c','#8c765a','#a82a35','Parchment'], ['#f7f6f2','#dedcd4','#1f2430','#767b8a','#2c6dcc','White'],
+                ['#1e1f2b','#12131c','#e8e6f5','#8e8baa','#5fe3ff','Night'], ['#f6dfe1','#e5bcc2','#4a2030','#9a6676','#b3285c','Rose']];
+const COLOURS = ['#f2e8cf','#dbe9d2','#cfe3ee','#e5d7f0','#f6d3c4','#f3c6cf','#27313f','#2a1f33','#14231d','#3a1a1a'];
+const PRINTS = [['','None'], ['lines','Lines'], ['dots','Dots'], ['stars','Stars'], ['waves','Waves']];
+let book = { album:'Album', tier:'gold', title:'', intro:'', theme:0, introColor:'', introPattern:'', introPicture:'', notes:{}, songs:[] };
+let current = -1; // -1 is the foreword
+let dirty = false;
+
+const note = id => (book.notes[id] ||= { heading:'', text:'', color:'', pattern:'', picture:'' });
+const song = () => book.songs[current];
+const pictureOf = () => (song() ? note(song().id).picture : book.introPicture) || '';
+function setPicture(index, hash) {
+  if (index < 0) book.introPicture = hash; else note(book.songs[index].id).picture = hash;
+}
+function say(message) {
+  const state = $('state');
+  state.textContent = $('studioState').textContent = message;
+  state.classList.remove('pop'); void state.offsetWidth; state.classList.add('pop');
+}
+function changed() { dirty = true; if ($('state').textContent !== 'Not saved yet') say('Not saved yet'); }
+const paintOf = () => song() ? { color: note(song().id).color || '', pattern: note(song().id).pattern || '' } : { color: book.introColor, pattern: book.introPattern };
+function setPaint(part, value) {
+  if (song()) note(song().id)[part] = value;
+  else book[part === 'color' ? 'introColor' : 'introPattern'] = value;
+  changed(); show();
+}
+const isColour = v => /^#[0-9a-f]{6}$/i.test(v || '');
+function colours(colour) {
+  let [paper, edge, ink, faint, accent] = THEMES[book.theme] || THEMES[0];
+  if (isColour(colour)) {
+    const n = parseInt(colour.slice(1), 16);
+    const dark = (n >> 16) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11 < 128;
+    paper = colour;
+    edge = 'color-mix(in srgb,' + colour + ' ' + (dark ? 65 : 86) + '%,#000)';
+    ink = dark ? '#f0edf7' : '#241b14';
+    faint = dark ? '#b9b5c8' : '#6b5b4c';
+    accent = dark ? '#ffe3a3' : '#7a1f2b';
+  }
+  return { paper, edge, ink, faint, accent };
+}
+function dress(element, colour, print) {
+  for (const [k, v] of Object.entries(colours(colour))) element.style.setProperty('--' + k, v);
+  element.dataset.print = print || '';
+}
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+// ---- the book
+function list() {
+  $('list').replaceChildren(...[null, ...book.songs].map((entry, i) => {
+    const written = entry ? (book.notes[entry.id]?.text || book.notes[entry.id]?.heading) : book.intro;
+    const button = el('button', written ? 'yes' : '');
+    const dot = el('span', 'dot');
+    dot.style.setProperty('--label', entry ? (isColour(entry.color) ? entry.color : '#888') : 'var(--metal)');
+    const bars = el('span', 'bars');
+    for (let b = 0; b < 4; b++) bars.append(el('i'));
+    button.append(dot, el('span', 'label', entry ? entry.name : 'Foreword'), bars);
+    button.title = (entry ? entry.name : 'Foreword') + (written ? ' (written)' : ' (empty)');
+    button.setAttribute('aria-current', String(i - 1 === current));
+    button.onclick = () => go(i - 1);
+    return button;
+  }));
+}
+function marks() {
+  [...$('list').children].forEach((button, i) => {
+    const entry = book.songs[i - 1];
+    button.classList.toggle('yes', !!(entry ? book.notes[entry.id]?.text || book.notes[entry.id]?.heading : book.intro));
+  });
+}
+let shownLeft = null;
+function show() {
+  const s = song();
+  const paint = paintOf();
+  list();
+  const left = $('left');
+  if (shownLeft !== current) { // only rebuilt for another page, so that the record does not start over
+    shownLeft = current;
+    const sleeve = el('div', 'sleeve');
+    const jacket = el('div', 'jacket');
+    jacket.append(el('span', '', s ? s.name : book.title || book.album));
+    sleeve.append(el('div', 'disc'), jacket);
+    left.replaceChildren(sleeve, el('div', 'name'), el('div', 'faint'));
+  }
+  const [sleeve, name, sub] = left.children;
+  if (s && isColour(s.color)) sleeve.style.setProperty('--label', s.color); else sleeve.style.removeProperty('--label');
+  name.textContent = s ? s.name : book.title || book.album;
+  sleeve.querySelector('span').textContent = name.textContent;
+  sub.textContent = s ? 'by ' + s.owner : book.songs.length + (book.songs.length === 1 ? ' song' : ' songs');
+  dress(left, s ? paint.color : '', s ? paint.pattern : '');
+  dress($('right'), paint.color, paint.pattern);
+  const hash = pictureOf();
+  for (const page of [left, $('right')]) {
+    page.toggleAttribute('data-picture', !!hash);
+    page.style.setProperty('--picture', hash ? 'url("/picture' + query + '&p=' + hash + '")' : 'none');
+  }
+  $('unpicture').disabled = !hash;
+  $('heading').disabled = !s;
+  $('heading').value = s ? note(s.id).heading : 'Foreword';
+  $('heading').placeholder = s ? s.name : '';
+  $('text').value = s ? note(s.id).text : book.intro;
+  $('text').placeholder = s ? 'What does this song mean to you?' : 'A few words about this album';
+  count();
+  $('where').textContent = current < 0 ? 'Foreword' : 'Song ' + (current + 1) + ' of ' + book.songs.length;
+  $('prev').disabled = current < 0;
+  $('next').disabled = current >= book.songs.length - 1;
+  for (const b of $('colours').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.colour === paint.color));
+  if (isColour(paint.color)) $('custom').value = paint.color;
+  for (const b of $('prints').children) b.setAttribute('aria-pressed', String(b.dataset.print === paint.pattern));
+  for (const b of $('themes').children) b.setAttribute('aria-pressed', String(+b.dataset.theme === book.theme));
+}
+// a copy of a page as it looks now, to be carried by the turning leaf
+function face(page, back) {
+  const copy = page.cloneNode(true);
+  copy.removeAttribute('id');
+  copy.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+  const from = page.querySelectorAll('textarea');
+  copy.querySelectorAll('textarea').forEach((area, i) => { area.value = from[i].value; area.tabIndex = -1; });
+  if (back) copy.classList.add('back');
+  return copy;
+}
+let turning = [];
+function go(index) {
+  index = Math.max(-1, Math.min(book.songs.length - 1, index));
+  if (index === current) return;
+  turning.forEach(e => e.remove());
+  turning = [];
+  const forward = index > current;
+  const flip = !still && innerWidth > 720;
+  const oldLeft = flip && face($('left')), oldRight = flip && face($('right'));
+  current = index;
+  show();
+  $('list').children[current + 1]?.scrollIntoView({ block:'nearest', inline:'nearest' });
+  if (!flip) return;
+  const leaf = el('div', 'leaf'), held = el('div', 'held');
+  leaf.style.left = forward ? '50%' : '0';
+  leaf.style.transformOrigin = forward ? 'left' : 'right';
+  held.style.left = forward ? '0' : '50%';
+  held.append(forward ? oldLeft : oldRight);
+  leaf.append(forward ? oldRight : oldLeft, face(forward ? $('left') : $('right'), true));
+  $('book').append(held, leaf);
+  turning = [leaf, held];
+  leaf.animate([{ transform:'rotateY(0deg)' }, { transform:'rotateY(' + (forward ? -180 : 180) + 'deg)' }], { duration:700, easing:'cubic-bezier(.6,.02,.2,1)', fill:'forwards' })
+      .onfinish = () => { leaf.remove(); held.remove(); };
+}
+function fit() {
+  const head = $('heading'), body = $('text');
+  head.style.height = 'auto';
+  head.style.height = head.scrollHeight + 2 + 'px';
+  for (let size = 17; size >= 12; size--) {
+    body.style.fontSize = size + 'px';
+    body.style.lineHeight = Math.round(size * 1.75) + 'px';
+    if (body.scrollHeight <= body.clientHeight + 1) break;
+  }
+}
+addEventListener('resize', fit);
+function count() { $('count').textContent = $('text').value.length + ' / 400'; fit(); }
+
+$('prev').onclick = () => go(current - 1);
+$('next').onclick = () => go(current + 1);
+$('heading').oninput = () => {
+  $('heading').value = $('heading').value.replace(/\n/g, '');
+  note(song().id).heading = $('heading').value; changed(); marks(); fit();
+};
+$('heading').onkeydown = e => { if (e.key === 'Enter') e.preventDefault(); };
+$('text').oninput = () => {
+  const value = $('text').value.slice(0, 400);
+  if (song()) note(song().id).text = value; else book.intro = value;
+  count(); changed(); marks();
+};
+$('title').oninput = () => { book.title = $('title').value; changed(); if (!song()) show(); };
+
+// the book leans a little towards the mouse
+if (!still) {
+  document.querySelector('main').addEventListener('pointermove', e => {
+    if (document.activeElement?.tagName === 'TEXTAREA') return;
+    const x = e.clientX / innerWidth - .4, y = e.clientY / innerHeight - .5;
+    $('cover').style.transform = 'rotateY(' + (x * 5).toFixed(2) + 'deg) rotateX(' + (-y * 4).toFixed(2) + 'deg)';
+  });
+  document.querySelector('main').addEventListener('pointerleave', () => $('cover').style.transform = '');
+}
+setTimeout(() => $('lid').remove(), still ? 0 : 1500);
+
+// gold dust in the lamp light
+(() => {
+  const canvas = $('dust'), g = canvas.getContext('2d');
+  const specks = Array.from({ length:70 }, () => ({ x:Math.random(), y:Math.random(), r:Math.random() * 1.8 + .4, s:Math.random() * .014 + .004, p:Math.random() * 6 }));
+  function draw(time) {
+    canvas.width = innerWidth; canvas.height = innerHeight;
+    g.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--metal-hi');
+    for (const d of specks) {
+      const y = 1 - (1 - d.y + time / 1000 * d.s) % 1;
+      g.globalAlpha = .12 + .22 * (1 + Math.sin(time / 900 + d.p)) / 2;
+      g.beginPath();
+      g.arc(d.x * canvas.width + Math.sin(time / 2600 + d.p) * 18, y * canvas.height, d.r, 0, 7);
+      g.fill();
+    }
+    if (!still && !document.hidden) requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) requestAnimationFrame(draw); });
+})();
+
+// a burst of notes from a button
+function sparks(from) {
+  if (still) return;
+  const box = from.getBoundingClientRect();
+  for (let i = 0; i < 14; i++) {
+    const spark = el('span', 'spark', i % 2 ? '♪' : '✦');
+    spark.style.left = box.left + box.width / 2 + 'px';
+    spark.style.top = box.top + box.height / 2 + 'px';
+    document.body.append(spark);
+    const angle = Math.PI * 2 * i / 14, far = 50 + Math.random() * 70;
+    spark.animate([{ transform:'translate(0,0) scale(.4)', opacity:1 },
+      { transform:'translate(' + Math.cos(angle) * far + 'px,' + (Math.sin(angle) * far + 30) + 'px) rotate(' + (Math.random() * 200 - 100) + 'deg)', opacity:0 }],
+      { duration:900, easing:'cubic-bezier(.2,.7,.3,1)' }).onfinish = () => spark.remove();
+  }
+}
+
+// ---- design
+for (const colour of ['', ...COLOURS]) {
+  const b = el('button');
+  b.dataset.colour = colour;
+  b.style.background = colour || 'linear-gradient(135deg,#777 45%,#222 46% 54%,#777 55%)';
+  b.title = colour || 'Like the book';
+  b.setAttribute('aria-label', b.title);
+  b.onclick = () => setPaint('color', colour);
+  $('colours').append(b);
+}
+const custom = Object.assign(document.createElement('input'), { type:'color', id:'custom', title:'Your own colour' });
+custom.setAttribute('aria-label', 'Your own colour');
+custom.oninput = () => setPaint('color', custom.value);
+$('colours').append(custom);
+for (const [value, name] of PRINTS) {
+  const b = el('button', '', name);
+  b.dataset.print = value;
+  b.onclick = () => setPaint('pattern', value);
+  $('prints').append(b);
+}
+THEMES.forEach((theme, i) => {
+  const b = el('button');
+  b.dataset.theme = i;
+  b.style.background = theme[0];
+  b.title = theme[5];
+  b.setAttribute('aria-label', theme[5]);
+  b.onclick = () => { book.theme = i; changed(); show(); };
+  $('themes').append(b);
+});
+$('everywhere').onclick = () => {
+  const paint = paintOf();
+  book.introColor = paint.color; book.introPattern = paint.pattern;
+  for (const s of book.songs) Object.assign(note(s.id), paint);
+  changed(); show(); say('Every page has this design now. Save to keep it.');
+};
+
+// ---- page pictures
+// A page is 132 by 172 in the game; the file is square (like disc art) and stretched back when shown.
+function square(source) {
+  return new Promise((done, failed) => {
+    const image = new Image();
+    image.onload = () => {
+      const canvas = Object.assign(document.createElement('canvas'), { width:256, height:256 });
+      const wide = image.width || 528, high = image.height || 688, ratio = 132 / 172;
+      const w = Math.min(wide, high * ratio), h = w / ratio;
+      canvas.getContext('2d').drawImage(image, (wide - w) / 2, (high - h) / 2, w, h, 0, 0, 256, 256);
+      canvas.toBlob(blob => blob ? done(blob) : failed(new Error('empty')), 'image/png');
+    };
+    image.onerror = () => failed(new Error('not a picture'));
+    image.src = source;
+  });
+}
+async function send(source) {
+  const answer = await fetch('/picture' + query, { method:'POST', body:await square(source) });
+  if (!answer.ok) throw new Error(await answer.text());
+  return answer.text();
+}
+// a real photo from the web: the game's own editor fetches it, because a page cannot read other sites' pictures
+async function download(link) {
+  const answer = await fetch('/fetch' + query + '&u=' + encodeURIComponent(link));
+  if (!answer.ok) throw new Error('photo not loaded');
+  return URL.createObjectURL(await answer.blob());
+}
+// a drawing from the AI: shown only as a picture, so nothing in it can run or load anything
+function drawing(svg) {
+  const parsed = new DOMParser().parseFromString(svg.includes('xmlns=') ? svg : svg.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"'), 'image/svg+xml');
+  const root = parsed.documentElement;
+  if (root.nodeName !== 'svg' || parsed.querySelector('parsererror')) throw new Error('not a drawing');
+  root.setAttribute('width', '528');
+  root.setAttribute('height', '688');
+  root.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(root));
+}
+$('choose').onclick = () => $('file').click();
+$('file').onchange = async () => {
+  const file = $('file').files[0];
+  $('file').value = '';
+  if (!file) return;
+  const index = current, url = URL.createObjectURL(file);
+  say('Sending the picture...');
+  try { setPicture(index, await send(url)); changed(); show(); say('Picture added. Save to keep it.'); }
+  catch (error) { say('That picture could not be used. Is the game still running?'); }
+  URL.revokeObjectURL(url);
+};
+$('unpicture').onclick = () => { setPicture(current, ''); changed(); show(); };
+
+// ---- saving
+async function save() {
+  const body = JSON.stringify({ title:book.title, intro:book.intro, theme:book.theme, introColor:book.introColor, introPattern:book.introPattern, introPicture:book.introPicture, notes:book.notes });
+  try {
+    const answer = await fetch('/save' + query, { method:'POST', body });
+    if (!answer.ok) throw new Error(await answer.text());
+    dirty = false;
+    say('Saved into the album');
+    sparks($('save'));
+  } catch (error) { say('Not saved. Is the game still running? Keep this tab open and try again.'); }
+}
+$('save').onclick = save;
+addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); save(); }
+  else if (e.key === 'Escape' && !$('studio').hidden) closeStudio();
+  else if ($('studio').hidden && (e.key === 'PageDown' || e.key === 'PageUp')) { e.preventDefault(); go(current + (e.key === 'PageDown' ? 1 : -1)); }
+});
+addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
+
+// ---- AI studio
+const art = (stops, shapes) => 'url("data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 44' preserveAspectRatio='xMidYMid slice'><rect width='100' height='44' fill='" + stops + "'/>" + shapes + '</svg>') + '")';
+const SCOPES = [['all', 'The whole book', 'Texts, colours and pictures'], ['pick', 'Some pages', 'Only the ones you tick'], ['design', 'Only the look', 'Keeps your words']];
+const STYLES = [
+  ['photo', 'Real photos', 'Pictures found on the web', 'real photographs', art('#2c3a2b', "<path d='M0 30L22 16L40 28L62 10L100 34V44H0z' fill='#6b8f5a'/><path d='M0 36L30 26L55 38L100 24V44H0z' fill='#1d2a1e'/><circle cx='78' cy='10' r='5' fill='#f2e3a0'/>")],
+  ['auto', 'Surprise me', 'The AI picks what fits', 'a style of your choice that fits the music', art('#3b2d55', "<circle cx='50' cy='22' r='13' fill='#f4d588'/><circle cx='28' cy='30' r='6' fill='#e0607e'/><circle cx='74' cy='14' r='8' fill='#46bcbc'/>")],
+  ['poster', 'Flat poster', 'Bold shapes, few colours', 'a bold mid-century flat poster: few strong colours, big simple shapes, crisp edges', art('#f0d9a8', "<circle cx='66' cy='18' r='12' fill='#d9532f'/><path d='M0 44L30 18L52 44z' fill='#1f4e5a'/><path d='M34 44L62 24L90 44z' fill='#2f7a78'/>")],
+  ['paper', 'Paper cut-out', 'Soft layers and depth', 'layered paper cut-out: stacked wavy layers from light to dark, each with a soft shadow shape behind it', art('#f6c7a6', "<path d='M0 24Q25 12 50 24T100 22V44H0z' fill='#e08d79'/><path d='M0 32Q30 22 60 34T100 30V44H0z' fill='#a9566b'/><path d='M0 39Q30 32 60 41T100 38V44H0z' fill='#5b3a63'/>")],
+  ['water', 'Watercolour', 'Gentle, washed colours', 'watercolour: many overlapping translucent blobs (opacity 0.15 to 0.45), soft radial gradients, no hard outlines', art('#f4efe4', "<circle cx='30' cy='20' r='19' fill='#6fa8c7' opacity='.45'/><circle cx='52' cy='26' r='17' fill='#c77f9b' opacity='.45'/><circle cx='70' cy='16' r='15' fill='#d9b35f' opacity='.45'/>")],
+  ['night', 'Night city', 'Neon and windows', 'a night city: deep blue sky gradient, building silhouettes with small lit windows, neon glows made of soft circles', art('#111a38', "<path d='M6 44V20h14v24zM26 44V10h16v34zM48 44V26h12v18zM66 44V16h18v28z' fill='#05070f'/><path d='M30 16h3v3h-3zM36 24h3v3h-3zM70 22h3v3h-3zM76 32h3v3h-3zM10 28h3v3h-3z' fill='#ffd66b'/><circle cx='90' cy='9' r='5' fill='#ff5fd0'/>")],
+  ['sunset', 'Retro sunset', 'Striped sun, long horizon', 'eighties retro sunset: warm sky gradient, a sun cut by horizontal stripes, a perspective grid or calm sea at the bottom', art('#3a1c58', "<circle cx='50' cy='28' r='18' fill='#ff8a5c'/><path d='M30 24h40v2H30zM30 29h40v3H30z' fill='#3a1c58'/><rect y='32' width='100' height='12' fill='#14102b'/><path d='M0 36h100M0 41h100M50 32L20 44M50 32L80 44' stroke='#ff5fd0' stroke-width='.7'/>")],
+  ['ink', 'Ink drawing', 'Fine lines on cream', 'an ink drawing on cream paper: dark fine strokes and hatching, one single accent colour', art('#efe6d2', "<path d='M4 38Q24 6 46 34T96 16' fill='none' stroke='#2a2230' stroke-width='1.6'/><path d='M8 40Q28 14 48 38T98 22' fill='none' stroke='#2a2230' stroke-width='.7'/><circle cx='74' cy='12' r='6' fill='#b5332f'/>")],
+  ['pixel', 'Pixel art', 'Blocky, like the game', 'pixel art made only of small rect squares on an 8 unit grid, like a cosy block game landscape', art('#6fb7e8', "<path d='M0 32h16v-8h16v8h16v-16h16v8h16v8h16v-8h4v28H0z' fill='#4f9b44'/><path d='M0 38h100v6H0z' fill='#7a5533'/><path d='M76 6h12v12H76z' fill='#ffe36b'/>")],
+  ['none', 'No pictures', 'Words and colours only', '', art('#efe3c6', "<path d='M20 14h60M20 22h60M20 30h40' stroke='#8c765a' stroke-width='2'/>")]];
+const VOICES = [['warm', 'Warm', 'warm and personal'], ['poetic', 'Poetic', 'poetic, with one strong image per page'], ['facts', 'Facts', 'clear and factual, like good liner notes'], ['funny', 'Funny', 'light and funny, never mean'], ['story', 'One story', 'one continuous story that runs through all pages in order']];
+const LANGUAGES = [['auto', 'Like the songs', 'the language of my wishes, otherwise the language of the song titles'], ['en', 'English', 'English'], ['de', 'Deutsch', 'German'], ['es', 'Español', 'Spanish'], ['fr', 'Français', 'French']];
+const LENGTHS = [['short', 'Short', '80 to 150'], ['medium', 'Medium', '180 to 260'], ['long', 'Long', '280 to 380']];
+const choice = { scope:'all', style:'photo', voice:'warm', language:'auto', length:'medium' };
+try { Object.assign(choice, JSON.parse(localStorage.getItem('album.choice') || '{}')); } catch (error) { }
+function choices(holder, key, options, build) {
+  $(holder).replaceChildren(...options.map(option => {
+    const b = el('button');
+    b.type = 'button';
+    build(b, option);
+    b.setAttribute('aria-pressed', String(choice[key] === option[0]));
+    b.onclick = () => {
+      choice[key] = option[0];
+      localStorage.setItem('album.choice', JSON.stringify(choice));
+      for (const other of $(holder).children) other.setAttribute('aria-pressed', String(other === b));
+      if (key === 'scope') picks();
+    };
+    return b;
+  }));
+}
+choices('scopes', 'scope', SCOPES, (b, o) => b.append(el('b', '', o[1]), el('small', '', o[2])));
+choices('styles', 'style', STYLES, (b, o) => {
+  const thumb = el('span', 'chip-art');
+  thumb.style.background = o[4] + ' center/cover';
+  b.append(thumb, el('b', '', o[1]), el('small', '', o[2]));
+});
+for (const [holder, key, options] of [['voices', 'voice', VOICES], ['languages', 'language', LANGUAGES], ['lengths', 'length', LENGTHS]])
+  choices(holder, key, options, (b, o) => b.textContent = o[1]);
+function picks() {
+  $('picks').hidden = choice.scope !== 'pick';
+  if ($('picks').hidden) return;
+  $('picks').replaceChildren(...['Foreword', ...book.songs.map(s => s.name)].map((name, i) => {
+    const label = el('label');
+    const box = Object.assign(document.createElement('input'), { type:'checkbox', value:i, checked:i === current + 1 });
+    label.append(box, el('span', '', name));
+    return label;
+  }));
+}
+const picked = () => [...$('picks').querySelectorAll('input:checked')].map(i => +i.value);
+
+let step = 0;
+let proposals = null;
+function goStep(next) {
+  step = Math.max(0, Math.min(proposals ? 2 : 1, next));
+  document.querySelectorAll('.step').forEach(page => page.hidden = +page.dataset.page !== step);
+  document.querySelectorAll('#rail button').forEach(b => { b.toggleAttribute('aria-current', false); if (+b.dataset.step === step) b.setAttribute('aria-current', 'step'); b.disabled = +b.dataset.step === 2 && !proposals; });
+  $('back').disabled = step === 0;
+  $('forward').textContent = step === 0 ? 'Next' : step === 1 ? 'Review the pages' : 'Put into the book';
+  $('forward').disabled = step === 1 && !proposals;
+}
+function openStudio() {
+  $('studio').classList.remove('closing');
+  $('studio').hidden = false;
+  picks();
+  goStep(step);
+  $('closeStudio').focus();
+}
+function closeStudio() {
+  if (still) { $('studio').hidden = true; return; }
+  $('studio').classList.add('closing');
+  setTimeout(() => { if ($('studio').classList.contains('closing')) $('studio').hidden = true; }, 240);
+}
+$('openStudio').onclick = openStudio;
+$('closeStudio').onclick = closeStudio;
+document.querySelectorAll('#rail button').forEach(b => b.onclick = () => goStep(+b.dataset.step));
+$('back').onclick = () => goStep(step - 1);
+$('forward').onclick = () => step === 2 ? putIn() : goStep(step + 1);
+
+const wanted = () => choice.scope === 'pick' ? picked() : [0, ...book.songs.map((s, i) => i + 1)];
+function prompt() {
+  const chosen = wanted();
+  const songs = book.songs.map((s, i) => {
+    const written = book.notes[s.id];
+    return (i + 1) + '. ' + s.name + (written?.text ? ' (my text so far: ' + written.text.replace(/\s+/g, ' ') + ')' : '');
+  }).join('\n');
+  const style = STYLES.find(s => s[0] === choice.style) || STYLES[0];
+  const paint = style[0] !== 'none';
+  const photos = style[0] === 'photo';
+  const words = choice.scope !== 'design';
+  const which = choice.scope === 'pick' ? chosen.map(i => i === 0 ? 'the foreword' : 'song ' + i).join(', ') : 'the foreword and every song';
+  const length = (LENGTHS.find(l => l[0] === choice.length) || LENGTHS[1])[2];
+  return `You are the art director, writer and illustrator of a small, beautiful vinyl booklet that lives inside a game. It must feel hand-made and specific, never like a generated list.
+
+ALBUM
+Name: "${book.title || book.album}" (${(TIERS[book.tier] || TIERS.gold)[3]} album, ${book.songs.length} songs)
+Foreword so far: ${book.intro || 'none'}
+Songs:
+${songs}
+
+MY WISHES (they beat every rule below except the answer format): ${$('wishes').value.trim() || 'none'}
+
+TASK: ${words ? 'Write and design' : 'Do not write any text. Only design'} these pages: ${which}.
+
+STEP 1 - RESEARCH. If you can search the web, look up every song: artist, year, album, what it is about, its mood, the colours and motifs of its cover or video. If you are not sure which song is meant, go by the title and invent no facts. Never quote lyrics.
+
+STEP 2 - ART DIRECTION. Before anything else, decide for yourself on one colour family and one recurring motif that ties the pages together. Then give every song its own scene.
+${words ? `
+STEP 3 - WRITE. Language: ${LANGUAGES.find(l => l[0] === choice.language)[2]}. Voice: ${VOICES.find(v => v[0] === choice.voice)[2]}.
+- Heading: a short phrase of your own, not the song name, at most 48 characters.
+- Text: ${length} characters. One true, concrete thing about this song and one thing about how it feels. Every page begins differently. No filler such as "a must-listen", "timeless" or "takes you on a journey".
+` : ''}${paint ? `
+STEP ${words ? 4 : 3} - ${photos ? 'FIND PHOTOS' : 'PAINT'}. Picture style: ${style[3]}.
+${photos ? `For every page find ONE real photograph that fits its song and give a direct link to the image file in the field "photo".
+- Search the web for it: an album or single cover, a photo of the artist, or a real place, object or mood from the song. Real photographs only, no drawings.
+- The link must point straight at the image file (it ends in .jpg, .jpeg, .png or .webp) and start with https://. Best sources: upload.wikimedia.org (Wikimedia Commons), images.unsplash.com, images.pexels.com, official press or cover images.
+- Only give links you have really seen in a search result. Never guess or invent a link. If you find no good photo for a page, leave "photo" out for that page.
+- Portrait or square photos work best. They are cut to the middle, and writing is printed over them.
+- "color" is the main tone of that photo, very light or very dark, so that writing stays readable.
+` : `For every page draw its background as an SVG in the field "art".`}
+${photos ? '' : `- Start with <svg viewBox='0 0 264 344'> and cover the whole portrait page with a background rect or gradient.
+- Use SINGLE quotes for every attribute and no line breaks inside the string.
+- Compose in layers: sky or base, large shapes far away, a clear subject that belongs to this song in the lower half, a few small details in front. 25 to 70 shapes. Gradients and opacity are welcome.
+- Text is printed on top: keep the middle of the page calm and low in contrast, put the detail near the bottom and the edges.
+- No letters or words, no <image>, <script>, <style>, links or outside fonts. Every gradient id is unique. Each SVG under 5000 characters.
+- "color" is the main tone of that picture, very light or very dark, so that writing stays readable.
+`}` : ''}
+CHECK your answer before you send it: valid JSON, no comments, no trailing commas, every requested page present.
+
+ANSWER with exactly one JSON code block and nothing else. Leave out fields you were not asked to change. If it gets too long, send fewer pages rather than cutting the JSON off.
+\`\`\`json
+{"title":"at most 32 characters","theme":0,
+ "intro":"foreword","introColor":"#rrggbb","introPattern":""${paint ? (photos ? `,"introPhoto":"https://.../photo.jpg"` : `,"introArt":"<svg viewBox='0 0 264 344'>...</svg>"`) : ''},
+ "songs":[{"number":1,"heading":"...","text":"...","color":"#rrggbb","pattern":""${paint ? (photos ? `,"photo":"https://.../photo.jpg"` : `,"art":"<svg viewBox='0 0 264 344'>...</svg>"`) : ''}}]}
+\`\`\`
+pattern is one of "", "lines", "dots", "stars", "waves"${paint ? ' (leave it "" on pages with a picture)' : ''}. theme is the paper of the book: 0 parchment, 1 white, 2 night, 3 rose.`;
+}
+function ready() {
+  if (!book.songs.length) { problem('Put discs into the album first.'); return false; }
+  if (choice.scope === 'pick' && !picked().length) { problem('Tick at least one page in step 1.'); return false; }
+  problem('');
+  return true;
+}
+function problem(message) { $('problem').textContent = message; if (message) say(message); }
+$('wishes').value = localStorage.getItem('album.wishes') ?? '';
+$('wishes').onchange = () => localStorage.setItem('album.wishes', $('wishes').value);
+$('copy').onclick = async () => {
+  if (!ready()) return;
+  const text = prompt();
+  $('prompt').value = text;
+  try { await navigator.clipboard.writeText(text); say('Prompt copied. Paste it into your AI.'); sparks($('copy')); }
+  catch (error) { $('prompt').hidden = false; $('prompt').select(); say('Copy the text in the box.'); }
+};
+
+// reads an answer even when the AI added words around it, left a comma too many or stopped half way
+function read(answer) {
+  const fenced = answer.match(/```(?:json)?\s*([\s\S]*?)(?:```|$)/);
+  let text = fenced ? fenced[1] : answer;
+  text = text.slice(text.indexOf('{'));
+  const tidy = t => t.replace(/,\s*([}\]])/g, '$1').replace(/[“”]/g, '"');
+  const whole = text.slice(0, text.lastIndexOf('}') + 1);
+  for (const attempt of [whole, tidy(whole)]) {
+    try { return JSON.parse(attempt); } catch (error) { }
+  }
+  // cut off: keep every song that is complete
+  const songs = [];
+  let depth = 0, start = -1, quoted = false;
+  for (let i = Math.max(0, text.indexOf('"songs"')); i < text.length; i++) {
+    const c = text[i];
+    if (quoted) { if (c === '\\') i++; else if (c === '"') quoted = false; continue; }
+    if (c === '"') quoted = true;
+    else if (c === '{') { if (!depth++) start = i; }
+    else if (c === '}' && !--depth) { try { songs.push(JSON.parse(tidy(text.slice(start, i + 1)))); } catch (error) { } }
+  }
+  return songs.length ? { songs, partial:true } : null;
+}
+const cut = (value, max) => typeof value === 'string' ? value.slice(0, max) : '';
+const isPhoto = value => typeof value === 'string' && /^https:\/\/[^\s"'<>]{6,600}$/.test(value.trim());
+const isArt = value => typeof value === 'string' && value.trim().startsWith('<svg');
+const isPrint = value => PRINTS.some(p => p[0] === value);
+function propose(answer) {
+  const data = read(answer);
+  if (!data) { proposals = null; problem('I cannot find any pages in that. Copy the whole code block and paste it again.'); goStep(1); return false; }
+  const words = choice.scope !== 'design';
+  const only = choice.scope === 'pick' ? picked() : null;
+  const may = i => !only || only.includes(i);
+  const pages = [];
+  const page = (index, heading, text, color, pattern, picture, photo) => {
+    const entry = { index, heading:words ? cut(heading, 48) : '', text:words ? cut(text, 400) : '', color:isColour(color) ? color : '',
+                    pattern:isPrint(pattern) ? pattern : null, art:isArt(picture) ? picture.trim() : '', photo:isPhoto(photo) ? photo.trim() : '', use:true };
+    if (entry.heading || entry.text || entry.color || entry.art || entry.photo || entry.pattern) pages.push(entry);
+  };
+  if (may(0)) page(-1, '', data.intro, data.introColor, data.introPattern, data.introArt, data.introPhoto);
+  for (const s of Array.isArray(data.songs) ? data.songs : []) {
+    const number = Number(s?.number);
+    if (book.songs[number - 1] && may(number)) page(number - 1, s.heading, s.text, s.color, s.pattern, s.art, s.photo);
+  }
+  if (!pages.length) { proposals = null; problem('That answer has no page for this album.'); goStep(1); return false; }
+  proposals = { pages, title:!only && words ? cut(data.title, 32) : '', theme:!only && [0, 1, 2, 3].includes(data.theme) ? data.theme : null };
+  problem('');
+  cards();
+  $('found').textContent = pages.length + (pages.length === 1 ? ' page ready' : ' pages ready') + (data.partial ? ' (the answer was cut off, ask for the rest)' : '');
+  goStep(2);
+  return true;
+}
+function cards() {
+  $('cards').replaceChildren(...proposals.pages.map((p, i) => {
+    const card = el('label', 'card');
+    card.style.animationDelay = i * 70 + 'ms';
+    for (const [k, v] of Object.entries(colours(p.color))) card.style.setProperty('--' + k, v);
+    if (p.photo) {
+      // through the game, like the real download: what shows here is what lands in the book
+      const picture = Object.assign(document.createElement('img'), { src:'/fetch' + query + '&u=' + encodeURIComponent(p.photo), alt:'' });
+      picture.onerror = () => { picture.remove(); p.photo = ''; card.append(el('small', 'missing', 'Photo not found')); };
+      card.append(picture);
+    } else if (p.art) {
+      try { card.append(Object.assign(document.createElement('img'), { src:drawing(p.art), alt:'' })); }
+      catch (error) { p.art = ''; }
+    }
+    const words = el('div', 'words');
+    words.append(el('b', '', p.heading || (p.index < 0 ? 'Foreword' : book.songs[p.index].name)), document.createTextNode(p.text || 'New colours' + (p.art || p.photo ? ' and picture' : '')));
+    const box = Object.assign(document.createElement('input'), { type:'checkbox', checked:p.use });
+    box.onchange = () => { p.use = box.checked; card.classList.toggle('off', !p.use); };
+    card.append(words, box);
+    return card;
+  }));
+}
+async function putIn() {
+  if (!proposals) return;
+  const chosen = proposals.pages.filter(p => p.use);
+  if (!chosen.length) { say('Every page is left out.'); return; }
+  $('forward').disabled = true;
+  if (proposals.title) { book.title = proposals.title; $('title').value = book.title; }
+  if (proposals.theme !== null) book.theme = proposals.theme;
+  const bar = $('progress');
+  bar.hidden = false;
+  let broken = 0;
+  for (let n = 0; n < chosen.length; n++) {
+    const p = chosen[n];
+    bar.firstElementChild.style.width = (n + .5) / chosen.length * 100 + '%';
+    say('Putting in page ' + (n + 1) + ' of ' + chosen.length + '...');
+    if (p.index < 0) {
+      if (p.text) book.intro = p.text;
+      if (p.color) book.introColor = p.color;
+      if (p.pattern !== null) book.introPattern = p.pattern;
+    } else {
+      const target = note(book.songs[p.index].id);
+      if (p.heading) target.heading = p.heading;
+      if (p.text) target.text = p.text;
+      if (p.color) target.color = p.color;
+      if (p.pattern !== null) target.pattern = p.pattern;
+    }
+    if (p.photo) {
+      try { setPicture(p.index, await send(await download(p.photo))); } catch (error) { broken++; }
+    } else if (p.art) {
+      try { setPicture(p.index, await send(drawing(p.art))); } catch (error) { broken++; }
+    }
+  }
+  bar.firstElementChild.style.width = '100%';
+  dirty = true;
+  shownLeft = null;
+  show();
+  bar.hidden = true;
+  $('forward').disabled = false;
+  closeStudio();
+  say('The book is filled' + (broken ? ', ' + broken + ' pictures did not work' : '') + '. Now save.');
+  sparks($('save'));
+}
+$('answer').oninput = () => { if ($('answer').value.trim().length > 20) propose($('answer').value); };
+
+// ---- your own AI server
+for (const id of ['base', 'model', 'key']) {
+  $(id).value = localStorage.getItem('album.' + id) ?? '';
+  $(id).onchange = () => localStorage.setItem('album.' + id, $(id).value);
+}
+const address = () => ($('base').value.trim() || 'http://localhost:11434/v1').replace(/\/+$/, '');
+const headers = () => ({ 'Content-Type':'application/json', ...($('key').value ? { Authorization:'Bearer ' + $('key').value } : {}) });
+const unreachable = 'The AI server did not answer. Is it running, and may this page talk to it?';
+async function models() {
+  try {
+    const answer = await (await fetch(address() + '/models', { headers:headers() })).json();
+    const names = answer.data.map(m => m.id);
+    $('models').replaceChildren(...names.map(n => Object.assign(document.createElement('option'), { value:n })));
+    if (!$('model').value && names.length) { $('model').value = names[0]; localStorage.setItem('album.model', names[0]); }
+    say(names.length ? names.length + ' models found' : 'The server has no models yet');
+  } catch (error) { problem(unreachable); }
+}
+$('find').onclick = models;
+let stopper = null;
+$('generate').onclick = async () => {
+  if (!ready()) return;
+  if (!$('model').value) await models();
+  if (!$('model').value) return;
+  stopper = new AbortController();
+  $('generate').disabled = true;
+  $('wait').hidden = false;
+  const began = Date.now();
+  const clock = setInterval(() => $('waiting').textContent = 'Writing your book... ' + Math.round((Date.now() - began) / 1000) + ' s', 1000);
+  try {
+    const response = await fetch(address() + '/chat/completions', { method:'POST', headers:headers(), signal:stopper.signal,
+      body:JSON.stringify({ model:$('model').value, messages:[{ role:'user', content:prompt() }] }) });
+    if (!response.ok) throw new Error(response.status);
+    propose((await response.json()).choices[0].message.content.replace(/<think>[\s\S]*?<\/think>/g, ''));
+  } catch (error) { problem(error.name === 'AbortError' ? 'Stopped.' : unreachable); }
+  finally { clearInterval(clock); $('wait').hidden = true; $('generate').disabled = false; }
+};
+$('stop').onclick = () => stopper?.abort();
+
+fetch('/data' + query).then(r => r.json()).then(data => {
+  book = { ...book, ...data };
+  const metal = TIERS[book.tier] || TIERS.gold;
+  ['--metal', '--metal-hi', '--metal-lo'].forEach((name, i) => document.documentElement.style.setProperty(name, metal[i]));
+  $('albumName').textContent = metal[3] + ' album';
+  $('title').value = book.title;
+  book.theme = book.theme || 0;
+  current = book.songs.length ? 0 : -1;
+  show();
+}).catch(() => say('Open the editor from the album in the game.'));
+</script>
+</body>
+</html>

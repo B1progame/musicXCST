@@ -68,7 +68,11 @@ input[type=text]{font:inherit;color:var(--text);background:var(--well);border:1p
 #spin{width:190px;height:190px;border-radius:50%;animation:spin 1.8s linear infinite;box-shadow:0 10px 28px rgba(0,0,0,.45)}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#spin{animation:none}}
-footer{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;color:var(--faint);padding:0 6px;min-height:19px}
+footer{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--faint);padding:0 2px;min-height:34px;font-size:16px}
+#note{color:var(--text);background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent);padding:6px 12px}
+.patterns{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.patterns button{padding:2px;aspect-ratio:1;min-width:0;background:var(--well)}
+.patterns canvas{width:100%;height:100%}
 #note.bad{color:#ff9b8a}#note.good{color:#8fe3a8}
 /* the drawn look: checkered wood, tan text fields with black outlines and orange strokes, inventory slots */
 body.classic{--note:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='10' viewBox='0 0 8 10' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M4 0h1v1h-1z'/%3E%3Cpath fill='%23000' d='M5 0h1v1h-1z'/%3E%3Cpath fill='%23000' d='M4 1h1v1h-1z'/%3E%3Cpath fill='%23000' d='M5 1h1v1h-1z'/%3E%3Cpath fill='%23000' d='M6 1h1v1h-1z'/%3E%3Cpath fill='%23000' d='M4 2h1v1h-1z'/%3E%3Cpath fill='%23000' d='M6 2h1v1h-1z'/%3E%3Cpath fill='%23000' d='M7 2h1v1h-1z'/%3E%3Cpath fill='%23000' d='M4 3h1v1h-1z'/%3E%3Cpath fill='%23000' d='M7 3h1v1h-1z'/%3E%3Cpath fill='%23000' d='M4 4h1v1h-1z'/%3E%3Cpath fill='%23000' d='M4 5h1v1h-1z'/%3E%3Cpath fill='%23000' d='M1 6h1v1h-1z'/%3E%3Cpath fill='%23000' d='M2 6h1v1h-1z'/%3E%3Cpath fill='%23000' d='M3 6h1v1h-1z'/%3E%3Cpath fill='%23000' d='M4 6h1v1h-1z'/%3E%3Cpath fill='%23000' d='M0 7h1v1h-1z'/%3E%3Cpath fill='%23000' d='M1 7h1v1h-1z'/%3E%3Cpath fill='%23000' d='M2 7h1v1h-1z'/%3E%3Cpath fill='%23000' d='M3 7h1v1h-1z'/%3E%3Cpath fill='%23000' d='M4 7h1v1h-1z'/%3E%3Cpath fill='%23000' d='M0 8h1v1h-1z'/%3E%3Cpath fill='%23000' d='M1 8h1v1h-1z'/%3E%3Cpath fill='%23000' d='M2 8h1v1h-1z'/%3E%3Cpath fill='%23000' d='M3 8h1v1h-1z'/%3E%3Cpath fill='%23000' d='M4 8h1v1h-1z'/%3E%3Cpath fill='%23000' d='M1 9h1v1h-1z'/%3E%3Cpath fill='%23000' d='M2 9h1v1h-1z'/%3E%3Cpath fill='%23000' d='M3 9h1v1h-1z'/%3E%3C/svg%3E");--pair:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='10' viewBox='0 0 11 10' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' d='M3 0h1v1h-1z'/%3E%3Cpath fill='%23000' d='M4 0h1v1h-1z'/%3E%3Cpath fill='%23000' d='M5 0h1v1h-1z'/%3E%3Cpath fill='%23000' d='M6 0h1v1h-1z'/%3E%3Cpath fill='%23000' d='M7 0h1v1h-1z'/%3E%3Cpath fill='%23000' d='M8 0h1v1h-1z'/%3E%3Cpath fill='%23000' d='M9 0h1v1h-1z'/%3E%3Cpath fill='%23000' d='M10 0h1v1h-1z'/%3E%3Cpath fill='%23000' d='M3 1h1v1h-1z'/%3E%3Cpath fill='%23000' d='M4 1h1v1h-1z'/%3E%3Cpath fill='%23000' d='M5 1h1v1h-1z'/%3E%3Cpath fill='%23000' d='M6 1h1v1h-1z'/%3E%3Cpath fill='%23000' d='M7 1h1v1h-1z'/%3E%3Cpath fill='%23000' d='M8 1h1v1h-1z'/%3E%3Cpath fill='%23000' d='M9 1h1v1h-1z'/%3E%3Cpath fill='%23000' d='M10 1h1v1h-1z'/%3E%3Cpath fill='%23000' d='M3 2h1v1h-1z'/%3E%3Cpath fill='%23000' d='M10 2h1v1h-1z'/%3E%3Cpath fill='%23000' d='M3 3h1v1h-1z'/%3E%3Cpath fill='%23000' d='M10 3h1v1h-1z'/%3E%3Cpath fill='%23000' d='M3 4h1v1h-1z'/%3E%3Cpath fill='%23000' d='M10 4h1v1h-1z'/%3E%3Cpath fill='%23000' d='M3 5h1v1h-1z'/%3E%3Cpath fill='%23000' d='M10 5h1v1h-1z'/%3E%3Cpath fill='%23000' d='M1 6h1v1h-1z'/%3E%3Cpath fill='%23000' d='M2 6h1v1h-1z'/%3E%3Cpath fill='%23000' d='M3 6h1v1h-1z'/%3E%3Cpath fill='%23000' d='M8 6h1v1h-1z'/%3E%3Cpath fill='%23000' d='M9 6h1v1h-1z'/%3E%3Cpath fill='%23000' d='M10 6h1v1h-1z'/%3E%3Cpath fill='%23000' d='M0 7h1v1h-1z'/%3E%3Cpath fill='%23000' d='M1 7h1v1h-1z'/%3E%3Cpath fill='%23000' d='M2 7h1v1h-1z'/%3E%3Cpath fill='%23000' d='M3 7h1v1h-1z'/%3E%3Cpath fill='%23000' d='M7 7h1v1h-1z'/%3E%3Cpath fill='%23000' d='M8 7h1v1h-1z'/%3E%3Cpath fill='%23000' d='M9 7h1v1h-1z'/%3E%3Cpath fill='%23000' d='M10 7h1v1h-1z'/%3E%3Cpath fill='%23000' d='M0 8h1v1h-1z'/%3E%3Cpath fill='%23000' d='M1 8h1v1h-1z'/%3E%3Cpath fill='%23000' d='M2 8h1v1h-1z'/%3E%3Cpath fill='%23000' d='M3 8h1v1h-1z'/%3E%3Cpath fill='%23000' d='M7 8h1v1h-1z'/%3E%3Cpath fill='%23000' d='M8 8h1v1h-1z'/%3E%3Cpath fill='%23000' d='M9 8h1v1h-1z'/%3E%3Cpath fill='%23000' d='M10 8h1v1h-1z'/%3E%3Cpath fill='%23000' d='M1 9h1v1h-1z'/%3E%3Cpath fill='%23000' d='M2 9h1v1h-1z'/%3E%3Cpath fill='%23000' d='M8 9h1v1h-1z'/%3E%3Cpath fill='%23000' d='M9 9h1v1h-1z'/%3E%3C/svg%3E");--tan:#a89186;--ink:#1c0f09;
@@ -110,7 +114,8 @@ body.classic input[type=range]::-moz-range-track{height:6px;background:#8b8b8b;b
 body.classic input[type=range]::-moz-range-thumb{width:8px;height:16px;border-radius:0;background:var(--tan);border:2px solid #000}
 body.classic .looks button{background:#8b8b8b;border:2px solid;border-color:#373737 #fff #fff #373737;box-shadow:none;color:#000;text-shadow:none}
 body.classic .looks button[aria-pressed=true]{background:var(--tan);box-shadow:inset 0 0 0 3px #c37751}
-body.classic footer{align-items:center}
+body.classic footer{font-size:15px}
+body.classic #note{border:3px solid #000;border-left:8px solid var(--accent)}
 body.classic #spin,body.classic .gloss{width:164px;height:164px}
 body.classic .turn{padding:0}
 body.classic #note::before{content:"";display:inline-block;width:11px;height:14px;margin-right:8px;vertical-align:-2px;background:var(--note) center/contain no-repeat}
@@ -168,8 +173,13 @@ body.classic svg.px{display:block}
   <div class="row" data-for="rect ellipse"><span>Shape</span><div class="seg" id="solid"><button data-v="1" aria-pressed="true">Filled</button><button data-v="" aria-pressed="false">Outline</button></div></div>
   <label class="row" data-for="text"><span>Words</span><input type="text" id="words" value="XCST" maxlength="40"></label>
   <label class="row" data-for="text"><span>Height</span><input type="range" id="textsize" min="5" max="60" value="18"><output></output></label>
+  <div class="row" data-for="text"><span>Line</span><div class="seg" id="curve"><button data-v="" aria-pressed="true">Straight</button><button data-v="1" aria-pressed="false" title="Follows the edge of the disc: click where the words should be">Round the disc</button></div></div>
   <div class="row"><span>Mirror</span><div class="seg" id="mirror"><button data-v="off" aria-pressed="true">Off</button><button data-v="x" aria-pressed="false" title="Left and right">↔</button><button data-v="y" aria-pressed="false" title="Top and bottom">↕</button><button data-v="xy" aria-pressed="false" title="Four ways">✛</button><button data-v="8" aria-pressed="false" title="Eight ways around">✳</button></div></div>
   <div class="row"><button id="grid" aria-pressed="false">Pixel grid</button><button id="clear">Erase everything</button></div>
+ </section>
+ <section class="card">
+  <h2>Patterns in your colour</h2>
+  <div class="patterns" id="patterns"></div>
  </section>
  <section class="card">
   <h2>How it looks in the game</h2>
@@ -242,7 +252,7 @@ function setTool(t){
  overlay();
 }
 for(const c of COLORS){const b=document.createElement('button');b.style.setProperty('--c',c);b.dataset.c=c;b.setAttribute('aria-label',c);b.onclick=()=>setColor(c);$('swatches').append(b)}
-function setColor(c){color=c.toLowerCase();$('any').value=color;$('hex').value=color;
+function setColor(c){color=c.toLowerCase();$('any').value=color;$('hex').value=color;if($('patterns').children.length)swatchPatterns();
  for(const b of document.querySelectorAll('.swatches button'))b.setAttribute('aria-pressed',b.dataset.c===color)}
 function used(){
  if(recent[0]===color)return;recent=[color,...recent.filter(c=>c!==color)].slice(0,8);
@@ -266,9 +276,18 @@ function copy(source,n=source.width){const c=make(n);const x=c.getContext('2d');
 function resize(n){const old=copy(art);const smooth=n<old.width;setSize(n);actx.imageSmoothingEnabled=smooth;actx.imageSmoothingQuality='high';actx.drawImage(old,0,0,n,n)}
 /* big pictures keep fewer steps, so the tab does not run out of memory */
 const steps=()=>Math.max(8,Math.min(50,Math.floor(3e8/(size()*size()*4))));
-function remember(){undo.push(copy(art));while(undo.length>steps())undo.shift();redo=[];history()}
+function remember(){undo.push(copy(art));while(undo.length>steps())undo.shift();redo=[];unsent=true;history()}
 function restore(from,to){commitFloating();const c=from.pop();if(!c)return;to.push(copy(art));setSize(c.width);actx.drawImage(c,0,0);history();changed()}
 function history(){$('undo').disabled=!undo.length;$('redo').disabled=!redo.length}
+const DRAFT='musicxcst-draft';
+let unsent=false,draftTimer=0;
+function keepDraft(){
+ clearTimeout(draftTimer);
+ if(!unsent)return;
+ draftTimer=setTimeout(()=>{try{localStorage.setItem(DRAFT,JSON.stringify({name:$('name').textContent,picture:composed(size()).toDataURL()}))}
+  catch{/* a very big picture does not fit in the browser's store */}},700);
+}
+addEventListener('beforeunload',e=>{if(unsent)e.preventDefault()});
 $('undo').onclick=()=>restore(undo,redo);$('redo').onclick=()=>restore(redo,undo);
 $('size').onchange=e=>{commitFloating();remember();resize(+e.target.value);changed()};
 $('clear').onclick=()=>{cancelFloating();remember();actx.clearRect(0,0,size(),size());changed()};
@@ -304,7 +323,36 @@ function shape(ctx,a,b){
 }
 function words(ctx,p){
  const h=Math.round(size()*$('textsize').value/100);
- ctx.font=`800 ${h}px "Segoe UI",system-ui,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText($('words').value,p.x,p.y);
+ ctx.font=`800 ${h}px "Segoe UI",system-ui,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+ if(!chosen('curve')){ctx.fillText($('words').value,p.x,p.y);return}
+ /* letter by letter round the middle; in the lower half it runs the other way, so it still reads upright */
+ const c=size()/2,r=Math.max(h*.6,Math.min(c-h*.55,Math.hypot(p.x-c,p.y-c))),way=p.y>c?-1:1;
+ const letters=[...$('words').value],widths=letters.map(l=>ctx.measureText(l).width);
+ let a=Math.atan2(p.y-c,p.x-c)-way*widths.reduce((sum,w)=>sum+w,0)/r/2;
+ letters.forEach((l,i)=>{
+  const mid=a+way*widths[i]/r/2;
+  ctx.save();ctx.translate(c+Math.cos(mid)*r,c+Math.sin(mid)*r);ctx.rotate(mid+way*Math.PI/2);ctx.fillText(l,0,0);ctx.restore();
+  a+=way*widths[i]/r;
+ });
+}
+
+/* ---------- ready-made patterns ---------- */
+const PATTERNS={
+ Rings(x,n){x.lineWidth=n*.035;for(const r of [.27,.36,.45]){x.beginPath();x.arc(n/2,n/2,n*r,0,7);x.stroke()}},
+ Rays(x,n){for(let i=0;i<12;i++){x.beginPath();x.moveTo(n/2,n/2);x.arc(n/2,n/2,n,i*Math.PI/6,i*Math.PI/6+Math.PI/12);x.fill()}},
+ Stripes(x,n){for(let i=0;i<8;i+=2)x.fillRect(0,i*n/8+n/16,n,n/12)},
+ Swirl(x,n){x.lineWidth=n*.05;for(let k=0;k<3;k++){x.beginPath();for(let t=0;t<=60;t++){const a=k*2.094+t/14,r=n*(.08+.42*t/60);x.lineTo(n/2+Math.cos(a)*r,n/2+Math.sin(a)*r)}x.stroke()}},
+ Checks(x,n){for(let i=0;i<8;i++)for(let j=0;j<8;j++)if((i+j)%2)x.fillRect(i*n/8,j*n/8,n/8+.5,n/8+.5)},
+ Dots(x,n){for(const [r,count] of [[.3,8],[.43,16]])for(let i=0;i<count;i++){const a=i*Math.PI*2/count;x.beginPath();x.arc(n/2+Math.cos(a)*n*r,n/2+Math.sin(a)*n*r,n*.04,0,7);x.fill()}}};
+function pattern(ctx,name,n){ctx.fillStyle=ctx.strokeStyle=color;ctx.lineCap='round';PATTERNS[name](ctx,n)}
+for(const name in PATTERNS){
+ const b=document.createElement('button');b.title=name;b.setAttribute('aria-label',name+' pattern');b.append(make(48));$('patterns').append(b);
+ b.onclick=()=>{cancelFloating();remember();used();
+  actx.save();actx.beginPath();actx.arc(size()/2,size()/2,size()/2,0,7);actx.clip();pattern(actx,name,size());actx.restore();changed()};
+}
+function swatchPatterns(){
+ Object.keys(PATTERNS).forEach((name,i)=>{const c=$('patterns').children[i].firstChild,x=c.getContext('2d');
+  x.clearRect(0,0,48,48);x.save();x.beginPath();x.arc(24,24,24,0,7);x.clip();pattern(x,name,48);x.restore()});
 }
 /* a stroke is drawn on its own layer so that see-through paint does not pile up on itself */
 function showLayer(){layer.style.opacity=$('alpha').value/100}
@@ -539,6 +587,7 @@ function previews(){
 let waiting=false,lastPreview=0;
 /* at most ten previews a second, so painting stays smooth on big pictures */
 function changed(){
+ keepDraft();
  if(waiting)return;waiting=true;
  setTimeout(()=>requestAnimationFrame(()=>{waiting=false;lastPreview=performance.now();previews()}),Math.max(0,100-(performance.now()-lastPreview)));
 }
@@ -562,9 +611,20 @@ $('done').onclick=async()=>{
  if(body.size>20000000){note('This picture is too large. Pick a smaller size.','bad');$('done').disabled=false;return}
  const r=await fetch('/finish'+location.search+'&style='+look,{method:'POST',body}).catch(()=>null);
  $('done').disabled=false;
+ if(r&&r.ok){unsent=false;clearTimeout(draftTimer);localStorage.removeItem(DRAFT)}
  note(r&&r.ok?'It is on the disc. Go back to Minecraft and press Write.':'Could not reach Minecraft. Keep the CD Writer open and try again.',r&&r.ok?'good':'bad');
 };
 
+/* what was not put on a disc last time; Undo brings the disc's own picture back */
+async function bringBack(){
+ try{
+  const draft=JSON.parse(localStorage.getItem(DRAFT));
+  if(!draft||draft.name!==$('name').textContent)return;
+  const img=await load(draft.picture);
+  remember();setSize(img.width);actx.drawImage(img,0,0);
+  note('Your unfinished drawing is back. Undo shows the disc as it was.','good');
+ }catch{}
+}
 async function start(){
  setSize(128);setColor(color);setTool('brush');history();
  const names={vinyl:'blueprint_cd',vinylLabel:'blueprint_cd_label',retro:'blueprint_cd_retro',retroLabel:'blueprint_cd_retro_label'};
@@ -576,8 +636,12 @@ async function start(){
   if(s.art){
    const img=await load('/art'+location.search);setSize(SIZES.find(v=>v>=img.width)||2048);actx.drawImage(img,0,0,size(),size());
    $('looks').children[s.style].click();
-  }else{actx.fillStyle=s.color;actx.beginPath();actx.arc(64,64,64,0,7);actx.fill()}
+  }else{actx.fillStyle=s.color;actx.beginPath();actx.arc(64,64,64,0,7);actx.fill();
+   /* paint in the disc's own colour would not show */
+   setColor('#ffffff')}
  }catch{note('Open the editor from the CD Writer to send your picture to the game.')}
+ await bringBack();
+ swatchPatterns();
  changed();
 }
 start();

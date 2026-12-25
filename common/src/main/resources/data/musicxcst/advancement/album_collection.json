@@ -1,0 +1,28 @@
+{
+  "parent": "musicxcst:album_netherite",
+  "display": {
+    "icon": {
+      "id": "musicxcst:album_netherite"
+    },
+    "title": {
+      "translate": "advancements.musicxcst.album_collection.title"
+    },
+    "description": {
+      "translate": "advancements.musicxcst.album_collection.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

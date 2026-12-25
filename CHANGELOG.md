@@ -1,15 +1,49 @@
 # Changelog
 
-## 1.0.0
+## 1.1.0
 
 Minecraft `26.3`, Fabric and NeoForge. Every player and the server must update together.
 
 ### Changed
 
+- Less lag with many speakers behind walls, Loop button and sound finder numbers no longer cut off or on top of each other, album editor AI studio and photo previews tidied.
+- Sound now finds its way through doors, windows and tunnels: it gets quieter and duller with the detour and seems to come from the opening.
+- Speakers, soundbars and subwoofers swell and shake with the bass while they play, new settings screen, Range button label updates on the DJ table, the stand on top is only for the subwoofer, sound through floors and walls is a bit louder.
+- Loop button on every device, real photos for album pages (AI studio), a film only shows on the screen that holds it, floating notes above blocks that play, clearer disc numbers in the album.
+- Left and right clicks fixed in all screens, DJ dials turn in circles, effects and sound pads on the DJ table, only the portable speaker is picked up by sneaking, songs stay quiet after a reload in the paused game, new album book and album editor with AI studio.
+- Walls and water muffle songs, distance is clearly heard, DJ knobs answer within a second, Cinema Projector with huge picture, more projector settings, background pictures for album pages (also drawn by an AI), subwoofer top and tower light fixed.
+- Films convert faster (sound and picture side by side), lighter sound processing for many boxes, a new finish on every screen.
+- The Sound Finder is a 3D radar.
+- Low devices grow a tiny speaker up to whatever is stacked on them; the big TV is placed around the block you click; records in the album are drawn flat and round.
+- Forty and more boxes can play together; a box joining a song no longer restarts the others.
+- Breaking a device drops its discs; only the small speaker (and albums) keep what is inside.
+- Bars to drag through songs and films, a bass strength slider on the subwoofer, DJ hot cues, beat repeat, kill switches and drag and drop onto the decks.
+- Every album page can have its own colour and print; a new album editor with a guide.
+- A placed subwoofer fills its block, so a speaker on top no longer floats above it.
+- Songs keep their direction and come back at once with Sound Physics Perfected installed; a long song is joined without decoding it from the start.
+- Album editor: copy one prompt for any AI and paste its answer to fill the whole book.
+- Album pages can be written: one song and its story per double page, four papers, and a browser editor with optional AI help from your own model.
+- Every screen playing the film shows it; speakers are louder in front; new Sound Finder shows where sound comes from; album book has a one-disc-per-page view; DJ knobs drag up and down; missing item names added.
+- Devices and the big TV now face you when placed, in steps of 15 degrees.
+- Right click with an album opens it as a book with turning pages; albums are upgraded at the smithing table without losing discs; five album advancements.
+- New albums (copper 3, iron 9, gold 12, diamond 18, netherite 30 discs) that play in random order in every device and jukebox; paint their cover in the CD Writer.
+- A linked speaker or turntable no longer takes the film picture away from the projector or TV.
+- The CD Writer offers only resolutions and fps the film has; converting uses the graphics card if possible and uploading is faster.
+- DJ table: drag the record to scratch, drag the bar, mouse wheel to skip, right click for a cue point.
+- The song card no longer covers menus.
+- Items look right in the main hand and off hand; the CD Writer and remote face the player.
+- Films are never decoded bigger than the film itself (much less lag at high quality) and show from farther away.
+- The soundbar on the big TV now uses the real soundbar model.
 - Rewritten playback: songs go through Minecraft's own sound engine, so volume sliders, pausing and audio mods apply to them.
 - Servers only tell players when something changes, and send files in the background with a speed limit.
 - Songs are converted on the player's computer; the server needs no FFmpeg.
-- Loudness is matched by measuring once, about twice as fast as before.
+- Every new song is made equally loud (converting takes a fraction of a second longer).
+- The server does much less work on the game thread: saving the song list and sending songs happen in the background.
+- Commands are colourful, with clickable buttons and suggestions while you type.
+- Songs are already running when you walk into hearing range: no more wait or restart.
+- Redrawn lower part of the CD Writer screen. The colour picker is gone: a disc takes its colour from its picture.
+- A jukebox or placed speaker keeps its song running in time while nobody is near.
+- The CD Writer shows how much of a song has been uploaded.
 - CD Writer and jukebox screens in the hand drawn design, with a modern design as a switch.
 - New web editor: shapes, text, move and scale, mirror, zoom, pictures up to 2048 px.
 - Three disc looks to choose from; erased parts of a picture disc are see-through.
@@ -18,7 +52,34 @@ Minecraft `26.3`, Fabric and NeoForge. Every player and the server must update t
 ### Added
 
 - Jukebox player with song position and equalizer.
-- Portable speaker: holds a disc and plays while carried, on the floor or placed; sneak and right click picks it up.
+- Portable speaker: a playlist of up to nine discs, volume and range; plays while carried, on the floor or placed; sneak and right click picks it up.
+- Soundbar: a wide speaker with nine disc slots. Empty speakers within 16 blocks play along from where they stand, in step, for real stereo sound around the room.
+- TV: put a film disc in and the picture plays on the screen, in step for everyone, with sound from the TV and from speakers near it. Any video file (MP4, WEBM, MKV, MOV) written in the CD Writer becomes a film disc; the picture is made small (480 x 270). Server admins can switch films off with `/cstmusic admin films off` and set a size limit (`maxFilmSizeBytes`, default 200 MB).
+- New picture window for the TV, big TV, video block and projector: a large preview, brightness, and the shape (fit, fill, stretch). The projector also has picture width (2 to 8 blocks), distance, height and mirror.
+- The DJ table (two decks, mixer with crossfader, dials, presets) and the remote control are part of this one mod now; the separate add-on is retired. The remote has a new 3D model.
+- Wrench shows a coloured box over devices (green chosen, blue linked, yellow can link, red cannot). CD Writer: film resolution up to 4K and 60 fps with time and size estimates. Films now keep showing pictures on slow computers. Achievement "Music Lover" for 2 hours of music.
+- Redstone pulse on every beat from placed devices, Party button (watch party with a 10 second countdown), searchable song list in the CD Writer, and a song/time tooltip when you look at a playing device.
+- New standing soundbar (one block high, leads speakers like the flat one). The small TV can no longer be crafted (placed ones still work). DJ table: echo dial, Drop button (build up, then release), fifth preset.
+- The wrench has a 3D model now. Films can be uploaded and shown up to 1440p (360p, 480p, 720p, 1080p, 1440p in the settings; 15, 24 or 30 pictures a second). The settings apply to the next film you upload.
+- Fixed: Minecraft's own background music now stops while one of our songs can be heard.
+- Fixed: films on TVs no longer have a red wash (the picture was drawn with the red hurt-flash overlay).
+- Fixed: the wrench now really connects devices (the speaker window used to open instead of the wrench getting the click); it also works on any part of the big TV.
+- Only one player at a time can have a device window open; others see who is using it.
+- Mixer engine for add-ons: eight knobs per device, a bass / treble / filter sound shaper that changes live for everyone who hears it, and a second deck that plays at the same time (volume = master x channel fader x crossfader). Used by the DJ Table.
+- Add-on hook (`de.coulees.B1progame.musicxcst.api.Extensions`): other mods can add music devices that use the speaker block and window. Used by MusicXCST Extra.
+- Wrench lights: with a wrench in the hand, lights run along every link, and the chosen device glows green.
+- Wrench: right click a device to choose it, then right click the other devices (even 64 blocks away). They play along from where they stand, so one disc plays on all of them. Sneak and right click cuts a link. The device you choose must hold the disc; linked devices must be empty.
+- Every device has its own window display: soundbar grille, subwoofer cone that pumps with the bass, and a picture screen for the TV, big TV, video block and projector. The window also shows how many devices play along.
+- Video block: a whole block that is a screen. It shows a picture of the film on its disc, and the film itself while it plays.
+- Big TV (3 x 2 blocks): craft it from a TV and iron. The picture is spread over six blocks; click any of them.
+- Films can be up to four hours long (`maxFilmDurationSeconds`); songs keep their own limit.
+- The CD Writer shows how far converting and uploading is, and about how long is left.
+- Bass shake: a subwoofer at high volume makes the screen tremble a little when you stand near it (can be switched off in the settings).
+- Subwoofer: a bass box. Put it near a playing soundbar, TV or projector and it plays only the deep sounds, so the room gets real bass. Also in black.
+- Portable projector: the same as the TV, but the film hangs in the air in front of it, 4 blocks wide.
+- Black versions of the speaker, soundbar, TV and projector: craft the normal one with black dye (white dye turns it back).
+- Copying a disc onto a blank one in the CD Writer.
+- Web editor: unfinished drawings are kept, ready-made patterns, text that curves round the disc.
 - Now playing popup like Minecraft's music popup, or a card that stays in the corner; progress bar can be hidden.
 - Settings in the mod list (NeoForge: Config, Fabric: Mod Menu).
 
@@ -27,7 +88,7 @@ Minecraft `26.3`, Fabric and NeoForge. Every player and the server must update t
 - The title screen FFmpeg banner, Design IDs, song previews.
 - `/cstmusic upload`, `createupload`, `download auto`, `admin ffmpeg`, `admin repairindex`.
 
-## 0.1.8
+## 0.1.7
 
 Release for Minecraft `26.1.2` on Fabric.
 
@@ -37,6 +98,7 @@ Release for Minecraft `26.1.2` on Fabric.
 - Added editor feedback after successful import with a blocking success overlay, progress bar, and auto-close countdown.
 - Added editor bootstrap loading so large custom designs reopen in the browser editor without hitting Windows URL length limits.
 - Added drag-and-drop reference-image loading in the Reference tab of the web editor.
+- Added colorful command help formatting so `/cstmusic help` and the admin help entries are easier to scan in chat without changing the command wording.
 
 ### Changed
 
@@ -44,6 +106,9 @@ Release for Minecraft `26.1.2` on Fabric.
 - CD Writer and custom item rendering now recognize larger design sizes, and the in-block preview can display normalized high-resolution designs.
 - Final PNG export in the web editor now follows the actual exported design size instead of always forcing `16x16`.
 - Blueprint CD renderer placement is now tunable per canvas size in code, making it easier to hand-adjust `16x16`, `32x32`, `64x64`, and `128x128` pixel scale/offset profiles.
+- Styled more command output, warnings, and status updates through the shared chat feedback formatter, including upload start/finish messages and FFmpeg/admin status feedback.
+- Upload actionbar progress now highlights the percentage and ETA with richer colors while keeping the existing wording.
+- Added local fake-platform `runClient` helper scripts to `.gitignore`.
 
 ### Fixed
 
@@ -52,23 +117,6 @@ Release for Minecraft `26.1.2` on Fabric.
 - Fixed oversized `MXC2` Design IDs crashing item sync/world save NBT serialization by avoiding unsafe large Design ID strings in item stack data.
 - Fixed CD Writer status checks showing the wrong “place a Blueprint CD” message when the real blocker was the occupied output slot.
 - Fixed the Reference tab lacking the same image drag-and-drop workflow available in the import/convert area.
-
-## 0.1.7
-
-Release for Minecraft `26.1.2` on Fabric.
-
-### Added
-
-- Added colorful command help formatting so `/cstmusic help` and the admin help entries are easier to scan in chat without changing the command wording.
-
-### Changed
-
-- Styled more command output, warnings, and status updates through the shared chat feedback formatter, including upload start/finish messages and FFmpeg/admin status feedback.
-- Upload actionbar progress now highlights the percentage and ETA with richer colors while keeping the existing wording.
-- Added local fake-platform `runClient` helper scripts to `.gitignore`.
-
-### Fixed
-
 - Command errors triggered from `/cstmusic` subcommands now route through MusicXCST's styled error output instead of falling back to plainer raw exception text.
 
 ## 0.1.6

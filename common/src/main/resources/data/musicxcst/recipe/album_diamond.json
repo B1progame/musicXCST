@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:smithing_transform",
+ "template": "minecraft:amethyst_shard",
+ "base": "musicxcst:album_gold",
+ "addition": "minecraft:diamond_block",
+ "result": {
+  "id": "musicxcst:album_diamond",
+  "count": 1
+ }
+}

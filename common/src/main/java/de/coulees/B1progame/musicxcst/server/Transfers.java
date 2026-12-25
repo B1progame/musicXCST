@@ -88,7 +88,7 @@ final class Transfers {
     void startUpload(ServerPlayer player, Packets.UploadStart start, Path tempFolder, long maxSize) {
         cancel(player.getUUID());
         boolean allowed = Hashes.isValid(start.hash()) && start.size() > 0 && start.size() <= maxSize
-                && (start.kind() == Packets.AUDIO || start.kind() == Packets.ART);
+                && (start.kind() == Packets.AUDIO || start.kind() == Packets.ART || start.kind() == Packets.VIDEO);
         if (!allowed) {
             Musicxcst.platform().send(player, new Packets.FileAck(start.hash(), -1));
             return;

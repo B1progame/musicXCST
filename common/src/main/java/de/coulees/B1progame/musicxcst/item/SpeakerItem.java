@@ -1,9 +1,11 @@
 package de.coulees.B1progame.musicxcst.item;
 
 import de.coulees.B1progame.musicxcst.data.DiscData;
+import de.coulees.B1progame.musicxcst.Musicxcst;
 import de.coulees.B1progame.musicxcst.data.SpeakerData;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.SlotAccess;
@@ -21,9 +23,9 @@ import net.minecraft.world.level.block.Block;
 import java.util.function.Consumer;
 
 /**
- * The speaker in the hand or the inventory. Disc in the other hand and right click puts it in, sneak and right
- * click takes it out, right click alone switches it on and off. In the inventory, click a disc onto it, or
- * right click it with an empty cursor to take the disc out.
+ * The speaker in the hand or the inventory. Disc in the other hand and right click puts it in a free slot,
+ * sneak and right click opens the speaker's screen, right click alone switches it on and off. In the inventory,
+ * click a disc onto it, or right click it with an empty cursor to take the current disc out.
  */
 public final class SpeakerItem extends BlockItem {
     public SpeakerItem(Block block, Item.Properties properties) {
@@ -39,17 +41,28 @@ public final class SpeakerItem extends BlockItem {
             return InteractionResult.SUCCESS;
         }
         if (SpeakerData.fits(other)) {
-            player.setItemInHand(otherHand, SpeakerData.swap(speaker, other));
+            insert(player, speaker, other);
+        } else if (player.isShiftKeyDown()) {
+            Musicxcst.SERVER.speakers().openHand((ServerPlayer) player, hand);
         } else if (SpeakerData.disc(speaker).isEmpty()) {
             player.sendOverlayMessage(Component.translatable("message.musicxcst.speaker.empty"));
-        } else if (player.isShiftKeyDown()) {
-            give(player, SpeakerData.swap(speaker, ItemStack.EMPTY));
         } else {
             boolean on = !SpeakerData.on(speaker);
             SpeakerData.setOn(speaker, on);
             player.sendOverlayMessage(Component.translatable(on ? "message.musicxcst.speaker.on" : "message.musicxcst.speaker.off"));
         }
         return InteractionResult.SUCCESS;
+    }
+
+    /** Puts the disc held in the hand at the end of the speaker's playlist. */
+    public static void insert(Player player, ItemStack speaker, ItemStack disc) {
+        if (SpeakerData.add(speaker, disc)) {
+            player.sendOverlayMessage(Component.translatable("message.musicxcst.speaker.added",
+                    SpeakerData.count(speaker), SpeakerData.MAX_DISCS));
+            disc.shrink(1);
+        } else {
+            player.sendOverlayMessage(Component.translatable("message.musicxcst.speaker.full"));
+        }
     }
 
     @Override
@@ -59,12 +72,14 @@ public final class SpeakerItem extends BlockItem {
             return false;
         }
         if (SpeakerData.fits(carried)) {
-            access.set(SpeakerData.swap(speaker, carried));
-            slot.setChanged();
+            if (SpeakerData.add(speaker, carried)) {
+                carried.shrink(1);
+                slot.setChanged();
+            }
             return true;
         }
         if (action == ClickAction.SECONDARY && carried.isEmpty() && !SpeakerData.disc(speaker).isEmpty()) {
-            access.set(SpeakerData.swap(speaker, ItemStack.EMPTY));
+            access.set(SpeakerData.remove(speaker, SpeakerData.track(speaker)));
             slot.setChanged();
             return true;
         }
@@ -83,6 +98,10 @@ public final class SpeakerItem extends BlockItem {
         DiscData disc = DiscData.fromStack(SpeakerData.disc(stack));
         tooltip.accept(disc == null ? Component.translatable("tooltip.musicxcst.speaker.empty").withStyle(ChatFormatting.GRAY)
                 : Component.literal(disc.displayName()).withStyle(ChatFormatting.AQUA));
+        if (SpeakerData.count(stack) > 1) {
+            tooltip.accept(Component.translatable("tooltip.musicxcst.speaker.playlist",
+                    SpeakerData.track(stack) + 1, SpeakerData.count(stack)).withStyle(ChatFormatting.GRAY));
+        }
         tooltip.accept(Component.translatable("tooltip.musicxcst.speaker.hint").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

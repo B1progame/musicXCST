@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "musicxcst:video_dark",
+    "minecraft:white_dye"
+  ],
+  "result": {
+    "id": "musicxcst:video",
+    "count": 1
+  }
+}

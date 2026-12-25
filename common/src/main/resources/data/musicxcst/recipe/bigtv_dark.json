@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "musicxcst:bigtv",
+    "minecraft:black_dye"
+  ],
+  "result": {
+    "id": "musicxcst:bigtv_dark",
+    "count": 1
+  }
+}

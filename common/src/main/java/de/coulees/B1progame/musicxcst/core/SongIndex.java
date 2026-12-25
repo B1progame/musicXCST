@@ -90,8 +90,8 @@ public final class SongIndex {
     public void save() {
         MusicIndexFile index = new MusicIndexFile();
         index.entries = new ArrayList<>(entries.values());
-        String json = GSON.toJson(index);
         io.execute(() -> {
+            String json = GSON.toJson(index);
             try {
                 Files.createDirectories(file.getParent());
                 Path temp = file.resolveSibling(file.getFileName() + ".tmp");

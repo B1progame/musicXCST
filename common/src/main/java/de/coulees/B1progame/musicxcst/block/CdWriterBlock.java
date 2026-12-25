@@ -33,17 +33,27 @@ public final class CdWriterBlock extends Block implements EntityBlock {
 
     public CdWriterBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(ACTIVE, false));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(ACTIVE, false).setValue(Turn.TURN, Turn.STRAIGHT)
+                .setValue(SpeakerBlock.ON_TOP, SpeakerBlock.OnTop.NONE));
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+        return Turn.facingPlayer(defaultBlockState(), context, FACING)
+                .setValue(SpeakerBlock.ON_TOP, SpeakerBlock.OnTop.NONE);
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, ACTIVE);
+        builder.add(FACING, ACTIVE, Turn.TURN, SpeakerBlock.ON_TOP);
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level,
+                                     net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction direction,
+                                     BlockPos neighbourPos, BlockState neighbour, net.minecraft.util.RandomSource random) {
+        return direction == Direction.UP ? state.setValue(SpeakerBlock.ON_TOP, SpeakerBlock.OnTop.NONE)
+                : super.updateShape(state, level, ticks, pos, direction, neighbourPos, neighbour, random);
     }
 
     @Nullable

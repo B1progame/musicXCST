@@ -10,7 +10,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -36,18 +35,9 @@ public abstract class JukeboxBlockEntityMixin extends BlockEntity {
         }
     }
 
+    /** Also what breaking the jukebox does. Unloading does not, so the song keeps its time. */
     @Inject(method = "popOutTheItem", at = @At("HEAD"))
     private void musicxcst$popped(CallbackInfo ci) {
-        musicxcst$stop();
-    }
-
-    @Inject(method = "setRemoved", at = @At("HEAD"))
-    private void musicxcst$removed(CallbackInfo ci) {
-        musicxcst$stop();
-    }
-
-    @Unique
-    private void musicxcst$stop() {
         if (getLevel() instanceof ServerLevel level) {
             Musicxcst.SERVER.jukeboxes().stop(level, getBlockPos());
         }

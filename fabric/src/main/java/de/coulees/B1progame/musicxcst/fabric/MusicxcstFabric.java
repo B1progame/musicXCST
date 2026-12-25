@@ -2,10 +2,8 @@ package de.coulees.B1progame.musicxcst.fabric;
 
 import de.coulees.B1progame.musicxcst.Musicxcst;
 import de.coulees.B1progame.musicxcst.Platform;
-import de.coulees.B1progame.musicxcst.block.entity.CdWriterBlockEntity;
 import de.coulees.B1progame.musicxcst.command.MusicCommands;
 import de.coulees.B1progame.musicxcst.init.Content;
-import de.coulees.B1progame.musicxcst.menu.CdWriterMenu;
 import de.coulees.B1progame.musicxcst.net.Packets;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -27,7 +25,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.Block;
@@ -50,6 +47,24 @@ public final class MusicxcstFabric implements ModInitializer, Platform {
             entries.accept(Content.BLUEPRINT_CD);
             entries.accept(Content.CD_WRITER_ITEM);
             entries.accept(Content.SPEAKER_ITEM);
+            entries.accept(Content.SOUNDBAR_ITEM);
+            entries.accept(Content.PROJECTOR_ITEM);
+            entries.accept(Content.CINEMA_ITEM);
+            entries.accept(Content.WRENCH);
+            entries.accept(Content.DJ_ITEM);
+            entries.accept(Content.TOWER_ITEM);
+            entries.accept(Content.SOUND_FINDER);
+            Content.ALBUMS.forEach(entries::accept);
+            entries.accept(Content.REMOTE);
+            entries.accept(Content.VIDEO_ITEM);
+            entries.accept(Content.VIDEO_DARK_ITEM);
+            entries.accept(Content.BIGTV_ITEM);
+            entries.accept(Content.BIGTV_DARK_ITEM);
+            entries.accept(Content.SUBWOOFER_ITEM);
+            entries.accept(Content.SUBWOOFER_DARK_ITEM);
+            entries.accept(Content.SPEAKER_DARK_ITEM);
+            entries.accept(Content.SOUNDBAR_DARK_ITEM);
+            entries.accept(Content.PROJECTOR_DARK_ITEM);
         });
         CommandRegistrationCallback.EVENT.register((dispatcher, context, environment) -> MusicCommands.register(dispatcher));
         ServerLifecycleEvents.SERVER_STARTED.register(Musicxcst.SERVER::started);
@@ -74,8 +89,8 @@ public final class MusicxcstFabric implements ModInitializer, Platform {
     }
 
     @Override
-    public <T extends BlockEntity> BlockEntityType<T> blockEntityType(BlockEntityFactory<T> factory, Block block) {
-        return FabricBlockEntityTypeBuilder.create(factory::create, block).build();
+    public <T extends BlockEntity> BlockEntityType<T> blockEntityType(BlockEntityFactory<T> factory, Block... blocks) {
+        return FabricBlockEntityTypeBuilder.create(factory::create, blocks).build();
     }
 
     @Override
@@ -84,7 +99,7 @@ public final class MusicxcstFabric implements ModInitializer, Platform {
     }
 
     @Override
-    public void openCdWriter(ServerPlayer player, CdWriterBlockEntity writer, BlockPos pos) {
+    public void openMenu(ServerPlayer player, Component title, BlockPos pos, ServerMenuFactory factory) {
         player.openMenu(new ExtendedMenuProvider<BlockPos>() {
             @Override
             public BlockPos getScreenOpeningData(ServerPlayer serverPlayer) {
@@ -93,12 +108,12 @@ public final class MusicxcstFabric implements ModInitializer, Platform {
 
             @Override
             public Component getDisplayName() {
-                return Component.translatable("block.musicxcst.cd_writer");
+                return title;
             }
 
             @Override
-            public CdWriterMenu createMenu(int containerId, Inventory inventory, Player menuPlayer) {
-                return new CdWriterMenu(containerId, inventory, writer, ContainerLevelAccess.create(menuPlayer.level(), pos), pos);
+            public AbstractContainerMenu createMenu(int containerId, Inventory inventory, Player menuPlayer) {
+                return factory.create(containerId, inventory);
             }
         });
     }

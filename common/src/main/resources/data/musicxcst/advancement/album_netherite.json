@@ -1,0 +1,35 @@
+{
+  "parent": "musicxcst:album_gold",
+  "display": {
+    "icon": {
+      "id": "musicxcst:album_netherite"
+    },
+    "title": {
+      "translate": "advancements.musicxcst.album_netherite.title"
+    },
+    "description": {
+      "translate": "advancements.musicxcst.album_netherite.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "netherite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "musicxcst:album_netherite"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "netherite"
+    ]
+  ]
+}

@@ -1,0 +1,76 @@
+{
+ "textures": {
+  "r": "musicxcst:block/subwoofer_dark",
+  "particle": "musicxcst:block/subwoofer_dark"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    15,
+    3
+   ],
+   "to": [
+    14,
+    16,
+    13
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      6.0,
+      0.5
+     ],
+     "texture": "#r"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      6.0,
+      0.5
+     ],
+     "texture": "#r"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      5.0,
+      0.5
+     ],
+     "texture": "#r"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      5.0,
+      0.5
+     ],
+     "texture": "#r"
+    },
+    "up": {
+     "uv": [
+      0,
+      8,
+      6.0,
+      13.0
+     ],
+     "texture": "#r"
+    },
+    "down": {
+     "uv": [
+      0,
+      8,
+      6.0,
+      13.0
+     ],
+     "texture": "#r"
+    }
+   }
+  }
+ ]
+}

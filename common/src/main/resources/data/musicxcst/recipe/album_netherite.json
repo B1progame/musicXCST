@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:smithing_transform",
+ "template": "minecraft:amethyst_shard",
+ "base": "musicxcst:album_diamond",
+ "addition": "minecraft:netherite_ingot",
+ "result": {
+  "id": "musicxcst:album_netherite",
+  "count": 1
+ }
+}

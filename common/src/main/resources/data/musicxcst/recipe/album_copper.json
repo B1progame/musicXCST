@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "CAC",
+  "LBL",
+  "CAC"
+ ],
+ "key": {
+  "C": "minecraft:copper_ingot",
+  "A": "minecraft:amethyst_shard",
+  "L": "minecraft:leather",
+  "B": "minecraft:book"
+ },
+ "result": {
+  "id": "musicxcst:album_copper",
+  "count": 1
+ }
+}

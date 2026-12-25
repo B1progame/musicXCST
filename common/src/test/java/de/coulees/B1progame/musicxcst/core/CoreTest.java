@@ -106,6 +106,30 @@ class CoreTest {
         assertTrue(Files.exists(dir.resolve("music-index.json.before-1.0")));
     }
 
+    @Test
+    void artIsAdoptedWithoutReadingItAll() throws IOException {
+        ArtStore store = new ArtStore(dir.resolve("art"));
+        Path upload = Files.write(dir.resolve("upload"), png(64));
+        String hash = Hashes.of(upload);
+        assertEquals(hash, store.adopt(upload, hash));
+        assertTrue(Files.exists(store.file(hash)));
+        assertTrue(Files.notExists(upload));
+        Path wrong = Files.write(dir.resolve("wrong"), new byte[100]);
+        assertThrows(IOException.class, () -> store.adopt(wrong, hash));
+    }
+
+    @Test
+    void longSongsAreMeasuredFromTheEndsOfTheFile() throws IOException {
+        // an ID header at the start, one last page near the end, much more in between than is read
+        byte[] data = new byte[600_000];
+        java.nio.ByteBuffer buffer = java.nio.ByteBuffer.wrap(data).order(java.nio.ByteOrder.LITTLE_ENDIAN);
+        buffer.put(0, "OggS".getBytes()).put(28, "\u0001vorbis".getBytes()).putInt(40, 48_000);
+        buffer.put(590_000, "OggS".getBytes()).putLong(590_006, 48_000L * 185);
+        Path file = Files.write(dir.resolve("song.ogg"), data);
+        assertEquals(185_000L, Ogg.durationMillis(file));
+        assertEquals(185_000L, Ogg.durationMillis(data));
+    }
+
     private static byte[] png(int size) {
         ByteBuffer buffer = ByteBuffer.allocate(33);
         buffer.putLong(0x89504E470D0A1A0AL).putInt(13).putInt(0x49484452).putInt(size).putInt(size);

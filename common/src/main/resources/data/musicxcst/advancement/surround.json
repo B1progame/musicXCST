@@ -1,0 +1,28 @@
+{
+  "parent": "musicxcst:first_disc",
+  "display": {
+    "icon": {
+      "id": "musicxcst:wrench"
+    },
+    "title": {
+      "translate": "advancements.musicxcst.surround.title"
+    },
+    "description": {
+      "translate": "advancements.musicxcst.surround.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ]
+}

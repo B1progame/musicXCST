@@ -1,0 +1,79 @@
+{
+  "parent": "musicxcst:first_disc",
+  "display": {
+    "icon": {
+      "id": "musicxcst:album_copper"
+    },
+    "title": {
+      "translate": "advancements.musicxcst.album_first.title"
+    },
+    "description": {
+      "translate": "advancements.musicxcst.album_first.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "copper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "musicxcst:album_copper"
+          }
+        ]
+      }
+    },
+    "iron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "musicxcst:album_iron"
+          }
+        ]
+      }
+    },
+    "gold": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "musicxcst:album_gold"
+          }
+        ]
+      }
+    },
+    "diamond": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "musicxcst:album_diamond"
+          }
+        ]
+      }
+    },
+    "netherite": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "musicxcst:album_netherite"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "copper",
+      "iron",
+      "gold",
+      "diamond",
+      "netherite"
+    ]
+  ]
+}

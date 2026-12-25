@@ -50,7 +50,7 @@ public final class CdWriterMenu extends AbstractContainerMenu {
         addSlot(new Slot(cdSlots, INPUT_SLOT, 58, 125) {
             @Override
             public boolean mayPlace(ItemStack stack) {
-                return stack.is(Content.BLUEPRINT_CD);
+                return stack.is(Content.BLUEPRINT_CD) || de.coulees.B1progame.musicxcst.item.Albums.is(stack);
             }
 
             @Override
@@ -100,6 +100,13 @@ public final class CdWriterMenu extends AbstractContainerMenu {
         broadcastChanges();
     }
 
+    /** A copy lands in the output; the original stays where it is. */
+    public void putOutput(ItemStack stack) {
+        cdSlots.setItem(OUTPUT_SLOT, stack);
+        cdSlots.setChanged();
+        broadcastChanges();
+    }
+
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
         ItemStack result = ItemStack.EMPTY;
@@ -116,7 +123,7 @@ public final class CdWriterMenu extends AbstractContainerMenu {
                 if (!moveItemStackTo(stack, PLAYER_INVENTORY_START, HOTBAR_END, true)) {
                     return ItemStack.EMPTY;
                 }
-            } else if (stack.is(Content.BLUEPRINT_CD) && !hasOutput()) {
+            } else if ((stack.is(Content.BLUEPRINT_CD) || de.coulees.B1progame.musicxcst.item.Albums.is(stack)) && !hasOutput()) {
                 if (!moveItemStackTo(stack, INPUT_SLOT, INPUT_SLOT + 1, false)) {
                     return ItemStack.EMPTY;
                 }

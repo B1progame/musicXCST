@@ -31,6 +31,9 @@ public record DiscData(String musicId, String displayName, String ownerUuid, Str
 
     /** The disc data of a stack, or null for a blank disc. */
     public static DiscData fromStack(ItemStack stack) {
+        if (de.coulees.B1progame.musicxcst.item.Albums.is(stack)) {
+            return de.coulees.B1progame.musicxcst.item.Albums.current(stack);
+        }
         CompoundTag tag = tag(stack);
         if (tag == null || tag.getStringOr("musicId", "").isBlank()) {
             return null;

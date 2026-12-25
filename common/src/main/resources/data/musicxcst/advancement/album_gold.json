@@ -1,0 +1,35 @@
+{
+  "parent": "musicxcst:album_first",
+  "display": {
+    "icon": {
+      "id": "musicxcst:album_gold"
+    },
+    "title": {
+      "translate": "advancements.musicxcst.album_gold.title"
+    },
+    "description": {
+      "translate": "advancements.musicxcst.album_gold.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "gold": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "musicxcst:album_gold"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "gold"
+    ]
+  ]
+}

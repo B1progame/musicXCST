@@ -31,7 +31,7 @@ public final class Downloads {
     }
 
     public static Path path(int kind, String hash) {
-        return folder().resolve(hash + (kind == Packets.ART ? ".png" : ".ogg"));
+        return folder().resolve(hash + (kind == Packets.ART ? ".png" : kind == Packets.VIDEO ? ".mp4" : ".ogg"));
     }
 
     public static boolean has(int kind, String hash) {
@@ -117,7 +117,7 @@ public final class Downloads {
     private static void finished(String hash) {
         ACTIVE.remove(hash);
         SIZES.remove(hash);
-        prune();
+        net.minecraft.util.Util.nonCriticalIoPool().execute(Downloads::prune);
     }
 
     static void refused(Packets.FileAck ack) {

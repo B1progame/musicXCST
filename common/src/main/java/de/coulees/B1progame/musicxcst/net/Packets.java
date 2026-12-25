@@ -16,6 +16,7 @@ import java.util.function.Function;
 public final class Packets {
     public static final int AUDIO = 0;
     public static final int ART = 1;
+    public static final int VIDEO = 2;
 
     private Packets() {
     }
@@ -98,16 +99,37 @@ public final class Packets {
 
     /** Server to client: a jukebox near you plays this. */
     public record Play(BlockPos pos, String name, String hash, long size, long elapsedMillis,
-                       int radius, boolean looping, int volume, String artHash, long durationMillis, int entity) implements CustomPacketPayload {
+                       int radius, boolean looping, int volume, String artHash, long durationMillis, int entity,
+                       int mode, String videoHash, long tone) implements CustomPacketPayload {
+        /** How the speaker shapes the sound: everything, with extra bass (soundbar), or without the lows (linked speaker). */
+        public static final int FULL = 0;
+        public static final int BASS = 1;
+        public static final int LIGHT = 2;
+        /** Only the deep sounds (subwoofer). */
+        public static final int LOW = 3;
+
         /** A jukebox or a placed speaker: the sound stays at the block. */
         public Play(BlockPos pos, String name, String hash, long size, long elapsedMillis, int radius, boolean looping,
                     int volume, String artHash, long durationMillis) {
-            this(pos, name, hash, size, elapsedMillis, radius, looping, volume, artHash, durationMillis, -1);
+            this(pos, name, hash, size, elapsedMillis, radius, looping, volume, artHash, durationMillis, -1, FULL, "", 0);
         }
 
         /** The same, heard from an entity that carries the speaker; -1 for the block. */
         public Play from(int entityId) {
-            return new Play(pos, name, hash, size, elapsedMillis, radius, looping, volume, artHash, durationMillis, entityId);
+            return new Play(pos, name, hash, size, elapsedMillis, radius, looping, volume, artHash, durationMillis, entityId, mode, videoHash, tone);
+        }
+
+        public Play withMode(int newMode) {
+            return new Play(pos, name, hash, size, elapsedMillis, radius, looping, volume, artHash, durationMillis, entity, newMode, videoHash, tone);
+        }
+
+        public Play withVideo(String video) {
+            return new Play(pos, name, hash, size, elapsedMillis, radius, looping, volume, artHash, durationMillis, entity, mode, video == null ? "" : video, tone);
+        }
+
+        /** Bass, treble and filter as {@link de.coulees.B1progame.musicxcst.data.DeviceData#tone}. */
+        public Play withTone(long newTone) {
+            return new Play(pos, name, hash, size, elapsedMillis, radius, looping, volume, artHash, durationMillis, entity, mode, videoHash, newTone);
         }
 
         public static final Type<Play> TYPE = id("play");
@@ -123,8 +145,11 @@ public final class Packets {
             b.writeUtf(p.artHash, 64);
             b.writeVarLong(p.durationMillis);
             b.writeInt(p.entity);
+            b.writeByte(p.mode);
+            b.writeUtf(p.videoHash, 64);
+            b.writeLong(p.tone);
         }, b -> new Play(b.readBlockPos(), b.readUtf(64), b.readUtf(64), b.readVarLong(), b.readVarLong(),
-                b.readVarInt(), b.readBoolean(), b.readVarInt(), b.readUtf(64), b.readVarLong(), b.readInt()));
+                b.readVarInt(), b.readBoolean(), b.readVarInt(), b.readUtf(64), b.readVarLong(), b.readInt(), b.readByte(), b.readUtf(64), b.readLong()));
 
         @Override
         public Type<Play> type() {
@@ -180,9 +205,23 @@ public final class Packets {
         }
     }
 
+    /** Client to server: jump to a second of the song a jukebox plays. */
+    public record JukeboxSeek(BlockPos pos, int seconds) implements CustomPacketPayload {
+        public static final Type<JukeboxSeek> TYPE = id("jukebox_seek");
+        public static final StreamCodec<RegistryFriendlyByteBuf, JukeboxSeek> CODEC = codec((p, b) -> {
+            b.writeBlockPos(p.pos);
+            b.writeVarInt(p.seconds);
+        }, b -> new JukeboxSeek(b.readBlockPos(), b.readVarInt()));
+
+        @Override
+        public Type<JukeboxSeek> type() {
+            return TYPE;
+        }
+    }
+
     /** Client to server: write the disc in the open CD Writer. The files must be uploaded already. */
     public record WriteDisc(BlockPos pos, String name, String hexColor, String songHash, String artHash,
-                            boolean replaceOldest, int style) implements CustomPacketPayload {
+                            boolean replaceOldest, int style, String videoHash) implements CustomPacketPayload {
         public static final Type<WriteDisc> TYPE = id("write_disc");
         public static final StreamCodec<RegistryFriendlyByteBuf, WriteDisc> CODEC = codec((p, b) -> {
             b.writeBlockPos(p.pos);
@@ -192,7 +231,8 @@ public final class Packets {
             b.writeUtf(p.artHash, 64);
             b.writeBoolean(p.replaceOldest);
             b.writeVarInt(p.style);
-        }, b -> new WriteDisc(b.readBlockPos(), b.readUtf(64), b.readUtf(7), b.readUtf(64), b.readUtf(64), b.readBoolean(), b.readVarInt()));
+            b.writeUtf(p.videoHash, 64);
+        }, b -> new WriteDisc(b.readBlockPos(), b.readUtf(64), b.readUtf(7), b.readUtf(64), b.readUtf(64), b.readBoolean(), b.readVarInt(), b.readUtf(64)));
 
         @Override
         public Type<WriteDisc> type() {
@@ -247,18 +287,78 @@ public final class Packets {
         public static final Type<Warm> TYPE = id("warm");
         public static final StreamCodec<RegistryFriendlyByteBuf, Warm> CODEC = codec((p, b) -> {
             b.writeVarInt(p.hashes.size());
-            p.hashes.forEach(hash -> b.writeUtf(hash, 64));
+            p.hashes.forEach(hash -> b.writeUtf(hash, 70));
         }, b -> {
             int count = Math.min(400, b.readVarInt());
             List<String> hashes = new ArrayList<>(count);
             for (int i = 0; i < count; i++) {
-                hashes.add(b.readUtf(64));
+                hashes.add(b.readUtf(70));
             }
             return new Warm(hashes);
         });
 
         @Override
         public Type<Warm> type() {
+            return TYPE;
+        }
+    }
+
+    /** Server to client: a playing sound got louder or quieter. */
+    public record SoundVolume(BlockPos pos, int entity, int volume, long tone) implements CustomPacketPayload {
+        public static final Type<SoundVolume> TYPE = id("sound_volume");
+        public static final StreamCodec<RegistryFriendlyByteBuf, SoundVolume> CODEC = codec((p, b) -> {
+            b.writeBlockPos(p.pos);
+            b.writeInt(p.entity);
+            b.writeVarInt(p.volume);
+            b.writeLong(p.tone);
+        }, b -> new SoundVolume(b.readBlockPos(), b.readInt(), b.readVarInt(), b.readLong()));
+
+        @Override
+        public Type<SoundVolume> type() {
+            return TYPE;
+        }
+    }
+
+    /** Client to server: the bass of the song at this device just hit (drives redstone and beat lights). */
+    public record Beat(BlockPos pos) implements CustomPacketPayload {
+        public static final Type<Beat> TYPE = id("beat");
+        public static final StreamCodec<RegistryFriendlyByteBuf, Beat> CODEC = codec((p, b) -> b.writeBlockPos(p.pos),
+                b -> new Beat(b.readBlockPos()));
+
+        @Override
+        public Type<Beat> type() {
+            return TYPE;
+        }
+    }
+
+    /** A click in the open album book. */
+    public record AlbumAction(boolean offhand, int action, int index) implements CustomPacketPayload {
+        public static final int SELECT = 0;
+        public static final int TAKE = 1;
+        public static final int PUT = 2;
+        public static final Type<AlbumAction> TYPE = id("album_action");
+        public static final StreamCodec<RegistryFriendlyByteBuf, AlbumAction> CODEC = codec((p, b) -> {
+            b.writeBoolean(p.offhand);
+            b.writeVarInt(p.action);
+            b.writeVarInt(p.index);
+        }, b -> new AlbumAction(b.readBoolean(), b.readVarInt(), b.readVarInt()));
+
+        @Override
+        public Type<AlbumAction> type() {
+            return TYPE;
+        }
+    }
+
+    /** What a player wrote into the album in their hand. */
+    public record AlbumWrite(boolean offhand, String json) implements CustomPacketPayload {
+        public static final Type<AlbumWrite> TYPE = id("album_write");
+        public static final StreamCodec<RegistryFriendlyByteBuf, AlbumWrite> CODEC = codec((p, b) -> {
+            b.writeBoolean(p.offhand);
+            b.writeUtf(p.json, de.coulees.B1progame.musicxcst.data.AlbumBook.MAX_BYTES);
+        }, b -> new AlbumWrite(b.readBoolean(), b.readUtf(de.coulees.B1progame.musicxcst.data.AlbumBook.MAX_BYTES)));
+
+        @Override
+        public Type<AlbumWrite> type() {
             return TYPE;
         }
     }
@@ -273,7 +373,11 @@ public final class Packets {
             new Entry<>(FileChunk.TYPE, FileChunk.CODEC),
             new Entry<>(FileAck.TYPE, FileAck.CODEC),
             new Entry<>(JukeboxSettings.TYPE, JukeboxSettings.CODEC),
-            new Entry<>(WriteDisc.TYPE, WriteDisc.CODEC));
+            new Entry<>(JukeboxSeek.TYPE, JukeboxSeek.CODEC),
+            new Entry<>(WriteDisc.TYPE, WriteDisc.CODEC),
+            new Entry<>(Beat.TYPE, Beat.CODEC),
+            new Entry<>(AlbumAction.TYPE, AlbumAction.CODEC),
+            new Entry<>(AlbumWrite.TYPE, AlbumWrite.CODEC));
 
     public static final List<Entry<?>> TO_CLIENT = List.of(
             new Entry<>(FileChunk.TYPE, FileChunk.CODEC),
@@ -284,6 +388,7 @@ public final class Packets {
             new Entry<>(JukeboxState.TYPE, JukeboxState.CODEC),
             new Entry<>(WriteResult.TYPE, WriteResult.CODEC),
             new Entry<>(Songs.TYPE, Songs.CODEC),
+            new Entry<>(SoundVolume.TYPE, SoundVolume.CODEC),
             new Entry<>(Warm.TYPE, Warm.CODEC));
 
     private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> id(String path) {

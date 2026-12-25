@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "GLG",
+    "III"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "L": "minecraft:redstone_lamp"
+  },
+  "result": {
+    "id": "musicxcst:projector",
+    "count": 1
+  }
+}

@@ -50,13 +50,20 @@ public final class ClientMusic {
                     minecraft.setScreenAndShow(new JukeboxScreen(state.pos(), state.looping(), state.volume()));
                 }
             }
+            case Packets.SoundVolume sound -> Playback.volume(sound.pos(), sound.entity(), sound.volume(), sound.tone());
             case Packets.FileChunk chunk -> Downloads.chunk(chunk);
             case Packets.FileAck ack -> {
                 if (!Uploads.ack(ack)) {
                     Downloads.refused(ack);
                 }
             }
-            case Packets.Warm warm -> warm.hashes().forEach(hash -> Downloads.request(Packets.AUDIO, hash, -1));
+            case Packets.Warm warm -> warm.hashes().forEach(hash -> {
+                if (hash.startsWith("v:")) {
+                    Downloads.request(Packets.VIDEO, hash.substring(2), -1);
+                } else {
+                    Downloads.request(Packets.AUDIO, hash, -1);
+                }
+            });
             case Packets.Songs list -> {
                 songs = List.copyOf(list.songs());
                 if (minecraft.gui.screen() instanceof CdWriterScreen screen) {
