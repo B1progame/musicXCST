@@ -126,6 +126,7 @@
   "screen.musicxcst.speaker.range": "Weite %s",
   "screen.musicxcst.speaker.range.tip": "Wie weit der Lautsprecher zu hören ist",
   "screen.musicxcst.speaker.empty": "Leg eine Disc in einen Platz. Der Lautsprecher spielt sie nacheinander.",
+  "screen.musicxcst.speaker.empty.short": "Leg eine Disc in einen Platz.",
   "screen.musicxcst.speaker.previous": "Vorherige Disc",
   "screen.musicxcst.speaker.next": "Nächste Disc",
   "screen.musicxcst.speaker.stop": "Pause",

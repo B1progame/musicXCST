@@ -126,6 +126,7 @@
   "screen.musicxcst.speaker.range": "Range %s",
   "screen.musicxcst.speaker.range.tip": "How far away the speaker can be heard",
   "screen.musicxcst.speaker.empty": "Put a disc into a slot. The speaker plays them one after the other.",
+  "screen.musicxcst.speaker.empty.short": "Put a disc into a slot.",
   "screen.musicxcst.speaker.previous": "Previous disc",
   "screen.musicxcst.speaker.next": "Next disc",
   "screen.musicxcst.speaker.stop": "Pause",

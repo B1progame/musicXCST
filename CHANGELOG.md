@@ -6,6 +6,7 @@ Minecraft `26.3`, Fabric and NeoForge. Every player and the server must update t
 
 ### Changed
 
+- The empty subwoofer window no longer has its text under the Bass slider.
 - Less lag with many speakers behind walls, Loop button and sound finder numbers no longer cut off or on top of each other, album editor AI studio and photo previews tidied.
 - Sound now finds its way through doors, windows and tunnels: it gets quieter and duller with the detour and seems to come from the opening.
 - Speakers, soundbars and subwoofers swell and shake with the bass while they play, new settings screen, Range button label updates on the DJ table, the stand on top is only for the subwoofer, sound through floors and walls is a bit louder.

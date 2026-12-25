@@ -466,7 +466,7 @@ public final class SpeakerScreen extends AbstractContainerScreen<SpeakerMenu> {
         int x = left + 76;
         if (disc == null) {
             Component empty = menu.follows() ? Component.translatable("screen.musicxcst.speaker.follows")
-                    : Component.translatable("screen.musicxcst.speaker.empty");
+                    : Component.translatable(is(Content.SUBWOOFER) ? "screen.musicxcst.speaker.empty.short" : "screen.musicxcst.speaker.empty");
             g.textWithWordWrap(font, empty, x, top + 34, WIDTH - 88, 0xFFC9A283, false);
             return;
         }
